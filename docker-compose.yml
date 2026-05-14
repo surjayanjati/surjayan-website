@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+      - ./backend/.env.docker
+
+  app:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    env_file:
+      - ./frontend/.env.docker
+
+  frontend:
+    build:
+      context: ./infra/nginx
+    depends_on:
+      - app
+      - backend
+    ports:
+      - "3000:80"

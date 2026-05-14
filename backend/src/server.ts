@@ -1,0 +1,18 @@
+import { createApp } from "./app";
+import { env } from "./config/env";
+import { connectToDatabase } from "./storage/mongo";
+
+const app = createApp();
+
+async function start() {
+  await connectToDatabase();
+
+  app.listen(env.port, () => {
+    console.log(`Portfolio backend running on port ${env.port}`);
+  });
+}
+
+start().catch((error) => {
+  console.error("Failed to start backend", error);
+  process.exit(1);
+});
