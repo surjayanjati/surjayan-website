@@ -20,6 +20,28 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Write environment files for Compose and Next build
+        run: ./scripts/write-env-files.sh
+        env:
+          BACKEND_PORT: ${{ vars.BACKEND_PORT || '5001' }}
+          BACKEND_CLIENT_URLS: ${{ vars.BACKEND_CLIENT_URLS || 'http://localhost:3000' }}
+          BACKEND_NODE_ENV: production
+          FRONTEND_PORT: ${{ vars.FRONTEND_PORT || '3000' }}
+          FRONTEND_API_URL: ${{ vars.FRONTEND_API_URL || 'http://backend:5001' }}
+          FRONTEND_NODE_ENV: production
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'surjojati@gmail.com' }}
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB_NAME: ${{ vars.MONGODB_DB_NAME || 'surjayan' }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_TOKEN_SECRET: ${{ secrets.ADMIN_TOKEN_SECRET }}
+          UPLOAD_MAX_FILE_SIZE_MB: ${{ vars.UPLOAD_MAX_FILE_SIZE_MB || '8' }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_FOLDER: ${{ vars.CLOUDINARY_FOLDER || 'surjayan/projects' }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
