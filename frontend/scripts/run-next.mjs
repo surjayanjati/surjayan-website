@@ -2,7 +2,7 @@ import net from "node:net";
 import { spawn } from "node:child_process";
 
 const mode = process.argv[2] ?? "dev";
-const preferredPort = Number(process.env.PORT ?? 3000);
+const preferredPort = Number(process.env.FrontendPort ?? 3000);
 const maxAttempts = 10;
 
 function isPortAvailable(port) {

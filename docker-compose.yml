@@ -1,5 +1,6 @@
 services:
   backend:
+    image: ${DOCKER_USERNAME:-surjayanjati}/portfolio-backend:${IMAGE_TAG:-latest}
     build:
       context: ./backend
     env_file:
@@ -7,6 +8,7 @@ services:
       - ./backend/.env.docker
 
   app:
+    image: ${DOCKER_USERNAME:-surjayanjati}/portfolio-app:${IMAGE_TAG:-latest}
     build:
       context: ./frontend
     depends_on:
@@ -15,6 +17,7 @@ services:
       - ./frontend/.env.docker
 
   frontend:
+    image: ${DOCKER_USERNAME:-surjayanjati}/portfolio-frontend-proxy:${IMAGE_TAG:-latest}
     build:
       context: ./infra/nginx
     depends_on:
