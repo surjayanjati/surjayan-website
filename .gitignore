@@ -3,6 +3,7 @@ node_modules
 dist
 .DS_Store
 .env
+testing-vm_key.pem
 frontend/.env.production
 coverage
 npm-debug.log*
