@@ -22,6 +22,7 @@ import {
   normalizeProjectLink
 } from "@/lib/projectLinks";
 import { getApiUrl } from "@/lib/api-base-url";
+import { getApiErrorMessage, readApiResponse } from "@/lib/api-response";
 import { fallbackPortfolio } from "@/data/fallbackPortfolio";
 import styles from "./admin.module.css";
 const TOKEN_STORAGE_KEY = "surjayan_admin_token";
@@ -523,10 +524,10 @@ export function AdminPanel() {
         }
       });
 
-      const payload = (await response.json()) as {
+      const payload = await readApiResponse<{
         content?: SiteContent;
         message?: string;
-      };
+      }>(response, "Unable to load admin content.");
 
       if (!response.ok || !payload.content) {
         throw new Error(payload.message || "Unable to load admin content.");
@@ -537,8 +538,7 @@ export function AdminPanel() {
       setRawJson(toPrettyJson(normalizedContent));
       toast.success("Content loaded.");
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unable to load admin content.";
+      const message = getApiErrorMessage(error, "Unable to load admin content.");
 
       if (message.toLowerCase().includes("authentication")) {
         localStorage.removeItem(TOKEN_STORAGE_KEY);
@@ -573,10 +573,10 @@ export function AdminPanel() {
         body: JSON.stringify(authForm)
       });
 
-      const payload = (await response.json()) as {
+      const payload = await readApiResponse<{
         token?: string;
         message?: string;
-      };
+      }>(response, "Unable to log in.");
 
       if (!response.ok || !payload.token) {
         throw new Error(payload.message || "Unable to log in.");
@@ -586,7 +586,7 @@ export function AdminPanel() {
       setToken(payload.token);
       await fetchAdminContent(payload.token);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unable to log in.");
+      toast.error(getApiErrorMessage(error, "Unable to log in."));
     } finally {
       setIsLoading(false);
     }
@@ -631,11 +631,11 @@ export function AdminPanel() {
         body: JSON.stringify(normalizeSiteContent(nextContent))
       });
 
-      const payload = (await response.json()) as {
+      const payload = await readApiResponse<{
         success?: boolean;
         content?: SiteContent;
         message?: string;
-      };
+      }>(response, "Unable to save content.");
 
       if (!response.ok || !payload.content) {
         throw new Error(payload.message || "Unable to save content.");
@@ -646,7 +646,7 @@ export function AdminPanel() {
       setRawJson(toPrettyJson(normalizedContent));
       toast.success("Changes saved.");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Unable to save content.");
+      toast.error(getApiErrorMessage(error, "Unable to save content."));
     } finally {
       setIsSaving(false);
     }
@@ -688,11 +688,11 @@ export function AdminPanel() {
       })
     });
 
-    const payload = (await response.json()) as {
+    const payload = await readApiResponse<{
       success?: boolean;
       url?: string;
       message?: string;
-    };
+    }>(response, "Unable to upload image.");
 
     if (!response.ok || !payload.url) {
       throw new Error(payload.message || "Unable to upload image.");

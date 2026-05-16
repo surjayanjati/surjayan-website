@@ -3,6 +3,7 @@
 import { FormEvent, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { getApiUrl } from "@/lib/api-base-url";
+import { getApiErrorMessage, readApiResponse } from "@/lib/api-response";
 import { FooterUiContent } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
 
@@ -32,7 +33,10 @@ export function ContactForm({ ui, className }: ContactFormProps) {
           body: JSON.stringify(form)
         });
 
-        const payload = (await response.json()) as { message?: string };
+        const payload = await readApiResponse<{ message?: string }>(
+          response,
+          "Unable to submit your query right now."
+        );
 
         if (!response.ok) {
           throw new Error(payload.message || "Unable to submit your query right now.");
@@ -45,7 +49,7 @@ export function ContactForm({ ui, className }: ContactFormProps) {
         });
         toast.success(payload.message || "Query submitted successfully.");
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Unable to submit your query right now.");
+        toast.error(getApiErrorMessage(error, "Unable to submit your query right now."));
       }
     });
   }

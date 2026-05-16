@@ -81,7 +81,7 @@ export default async function HomePage() {
               <PlanningShowcaseSection
                 items={content.planningShowcase}
                 ui={content.ui.planningSection}
-                sectionIndex={sections.projects.index}
+                sectionIndex="02"
                 sectionLabel="Planning"
               />
               <ProjectsSection

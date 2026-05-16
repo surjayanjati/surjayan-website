@@ -31,8 +31,9 @@ function normalizeSiteContent(content: SiteContent): SiteContent {
 
   next.sections.experience.index = "00";
   next.sections.about.index = "01";
-  next.sections.projects.index = "02";
-  next.sections.contact.index = "03";
+  next.sections.projects.index = "03";
+  next.sections.skills.index = "05";
+  next.sections.contact.index = "04";
   next.ui.projectsSection.galleryEyebrow =
     next.ui.projectsSection.galleryEyebrow || "Mobile Product Views";
   next.ui.planningSection = next.ui.planningSection ?? portfolioData.ui.planningSection;

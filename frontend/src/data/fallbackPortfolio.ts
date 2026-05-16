@@ -81,7 +81,7 @@ export const fallbackPortfolio: SiteContent = {
       guide: "The timeline below gives the quickest read on scope and impact."
     },
     projects: {
-      index: "02",
+      index: "03",
       eyebrow: "Projects",
       title: "Case studies that show how I build product systems, not just isolated screens or endpoints.",
       description:
@@ -89,7 +89,7 @@ export const fallbackPortfolio: SiteContent = {
       guide: "Open any project to see the full breakdown."
     },
     skills: {
-      index: "03",
+      index: "05",
       eyebrow: "Skills",
       title: "A working stack shaped around shipping dependable products fast.",
       description:
@@ -97,7 +97,7 @@ export const fallbackPortfolio: SiteContent = {
       guide: "Useful for matching product needs with implementation strength."
     },
     contact: {
-      index: "03",
+      index: "04",
       eyebrow: "Contact",
       title: "A straightforward way to continue the conversation.",
       description:

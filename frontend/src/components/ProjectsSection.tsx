@@ -13,6 +13,7 @@ interface ProjectsSectionProps {
   browseAllCta: string;
   showBrowseAllCta?: boolean;
   cardLayout?: "sideBySide" | "stacked";
+  stackOnMobile?: boolean;
 }
 
 function getProjectCardHighlights(highlights: string[], isStackedLayout: boolean) {
@@ -31,7 +32,8 @@ export function ProjectsSection({
   caseStudyCta,
   browseAllCta,
   showBrowseAllCta = true,
-  cardLayout = "sideBySide"
+  cardLayout = "sideBySide",
+  stackOnMobile = false
 }: ProjectsSectionProps) {
   const projectCopy = [section.description, section.guide].filter(Boolean).join(" ");
   const isStackedLayout = cardLayout === "stacked";
@@ -52,7 +54,11 @@ export function ProjectsSection({
         <div className={`${styles.projectsScroller} ${styles.projectsGrid}`}>
           <div
             className={`${styles.projectsRail} ${
-              isStackedLayout ? styles.projectsRailStacked : styles.projectsRailScrollable
+              isStackedLayout
+                ? styles.projectsRailStacked
+                : stackOnMobile
+                  ? styles.projectsRailResponsiveStack
+                  : styles.projectsRailScrollable
             }`}
           >
             {projects.map((project) => {
