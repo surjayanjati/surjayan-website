@@ -201,6 +201,7 @@ interface FieldProps {
   value: string;
   onChange: (value: string) => void;
   type?: string;
+  autoComplete?: string;
   multiline?: boolean;
   rows?: number;
   placeholder?: string;
@@ -220,6 +221,7 @@ function Field({
   value,
   onChange,
   type = "text",
+  autoComplete,
   multiline = false,
   rows = 4,
   placeholder,
@@ -239,6 +241,7 @@ function Field({
         <input
           type={type}
           value={value}
+          autoComplete={autoComplete}
           placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
         />
@@ -474,8 +477,8 @@ function SectionPanel({ title, actions, children }: SectionPanelProps) {
 
 export function AdminPanel() {
   const [authForm, setAuthForm] = useState({
-    email: "surjojati@gmail.com",
-    password: "darkknight@0007"
+    email: "",
+    password: ""
   });
   const [showPassword, setShowPassword] = useState(false);
   const [token, setToken] = useState<string | null>(null);
@@ -921,17 +924,19 @@ export function AdminPanel() {
               <p>Sign in to edit the live Mongo-backed portfolio content.</p>
             </div>
 
-            <form className={styles.authForm} onSubmit={handleLogin}>
+            <form className={styles.authForm} autoComplete="off" onSubmit={handleLogin}>
               <Field
                 label="Email"
                 type="email"
                 value={authForm.email}
+                autoComplete="off"
                 onChange={(value) => setAuthForm((current) => ({ ...current, email: value }))}
               />
               <Field
                 label="Password"
                 type={showPassword ? "text" : "password"}
                 value={authForm.password}
+                autoComplete="new-password"
                 onChange={(value) => setAuthForm((current) => ({ ...current, password: value }))}
               />
 
