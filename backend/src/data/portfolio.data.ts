@@ -34,7 +34,7 @@ export const portfolioData: SiteContent = {
   },
   sections: {
     about: {
-      index: "00",
+      index: "01",
       eyebrow: "About",
       title: "Building modern product experiences that stay clear for users and sturdy for teams.",
       description:
@@ -73,7 +73,7 @@ export const portfolioData: SiteContent = {
       ]
     },
     experience: {
-      index: "01",
+      index: "00",
       eyebrow: "Experience",
       title: "Roles that moved from implementation into product ownership and production responsibility.",
       description:
@@ -97,7 +97,7 @@ export const portfolioData: SiteContent = {
       guide: "Useful for matching product needs with implementation strength."
     },
     contact: {
-      index: "04",
+      index: "03",
       eyebrow: "Contact",
       title: "A straightforward way to continue the conversation.",
       description:
@@ -429,8 +429,8 @@ export const portfolioData: SiteContent = {
   ],
   ui: {
     headerHomeLabel: "Home",
-    headerBrandCaption: "Full-stack developer crafting polished product systems",
-    headerCta: "Start a Project",
+    headerBrandCaption: "Full-stack developer",
+    headerCta: "Let's Talk",
     homeHero: {
       primaryCta: "View Projects",
       secondaryCta: "Contact Me",

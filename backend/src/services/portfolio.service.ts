@@ -29,9 +29,15 @@ function normalizeSiteContent(content: SiteContent): SiteContent {
       ? next.planningShowcase
       : portfolioData.planningShowcase;
 
+  next.sections.experience.index = "00";
+  next.sections.about.index = "01";
+  next.sections.projects.index = "02";
+  next.sections.contact.index = "03";
   next.ui.projectsSection.galleryEyebrow =
     next.ui.projectsSection.galleryEyebrow || "Mobile Product Views";
   next.ui.planningSection = next.ui.planningSection ?? portfolioData.ui.planningSection;
+  next.ui.headerBrandCaption = "Full-stack developer";
+  next.ui.headerCta = "Let's Talk";
 
   delete next.ui.projectDetail.servicesLabel;
 

@@ -27,6 +27,8 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
+For local development, the frontend talks to `http://localhost:5001` by default. You only need to set `NEXT_PUBLIC_API_URL` if you want to point it somewhere else.
+
 The frontend prefers `http://localhost:3000`. If that port is already in use, it automatically moves to the next open port and prints the chosen URL in the terminal. The backend runs on `http://localhost:5001`.
 
 ## Run With Docker

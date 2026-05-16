@@ -134,6 +134,228 @@
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
 }
 
+.mobileMenuButton,
+.mobileDrawer,
+.mobileDrawerBackdrop,
+.mobileDrawerBackdropActive {
+  display: none;
+}
+
+.mobileMenuButton {
+  min-height: 3.2rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(24, 21, 17, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink-strong);
+  align-items: center;
+  gap: 0.8rem;
+  justify-self: end;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.mobileMenuButtonLabel {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mobileMenuIcon {
+  display: grid;
+  gap: 0.24rem;
+}
+
+.mobileMenuLine,
+.mobileMenuLineOpenTop,
+.mobileMenuLineOpenBottom,
+.mobileMenuLineHidden {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.mobileMenuLineOpenTop {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobileMenuLineOpenBottom {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobileMenuLineHidden {
+  opacity: 0;
+}
+
+.mobileDrawerBackdrop,
+.mobileDrawerBackdropActive {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(9, 9, 9, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.mobileDrawerBackdropActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobileDrawer,
+.mobileDrawerOpen {
+  position: fixed;
+  top: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 80;
+  width: min(23rem, calc(100vw - 1.6rem));
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 0.95rem;
+  border: 1px solid rgba(24, 21, 17, 0.08);
+  border-radius: 1.7rem;
+  background:
+    radial-gradient(circle at top left, rgba(255, 209, 102, 0.12), transparent 30%),
+    rgba(255, 255, 255, 0.98);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.18);
+  overflow-y: auto;
+  transform: translateX(calc(100% + 1rem));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.mobileDrawerOpen {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobileDrawerHeader,
+.mobileDrawerBrand,
+.mobileDrawerNav {
+  display: grid;
+}
+
+.mobileDrawerHeader {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: start;
+}
+
+.mobileDrawerBrand {
+  gap: 0.35rem;
+}
+
+.mobileDrawerBrand strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mobileDrawerBrand span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.mobileDrawerClose {
+  min-height: 2.85rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(24, 21, 17, 0.08);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--ink-strong);
+  font-weight: 700;
+}
+
+.mobileDrawerNav {
+  gap: 0.5rem;
+}
+
+.mobileDrawerLink,
+.mobileDrawerLinkActive,
+.mobileDrawerCta {
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  border-radius: 0.95rem;
+  padding: 0 0.9rem;
+  font-weight: 700;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.mobileDrawerLink,
+.mobileDrawerLinkActive {
+  border: 1px solid rgba(24, 21, 17, 0.08);
+}
+
+.mobileDrawerLink {
+  background: rgba(250, 250, 250, 0.72);
+  color: var(--ink-soft);
+}
+
+.mobileDrawerLinkActive {
+  background: linear-gradient(135deg, #111111, #000000);
+  color: #ffffff;
+}
+
+.mobileDrawerCta {
+  justify-content: center;
+  background: linear-gradient(135deg, #1c1c1c, #000000);
+  color: #ffffff;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+}
+
+.mobileDrawerForm {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgba(24, 21, 17, 0.08);
+  background: rgba(250, 250, 250, 0.78);
+}
+
+.mobileDrawerFormHeader {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.mobileDrawerFormHeader h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.mobileDrawerFormHeader p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.mobileDrawerSubmit {
+  min-height: 3rem;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1a1a1a, #000000);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mobileDrawerSubmit:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
 .headerCta:hover,
 .primaryButton:hover,
 .secondaryButton:hover,
@@ -725,6 +947,7 @@
 .planningShowcaseSection {
   display: grid;
   gap: clamp(2.35rem, 4vw, 3rem);
+  padding-bottom: 1rem;
 }
 
 .planningProjectsStack {
@@ -746,6 +969,11 @@
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 248, 248, 0.94));
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.05);
   text-align: center;
+}
+
+.planningShowcaseThoughtStrip {
+  margin-bottom: 0.65rem;
+  padding-bottom: 1.55rem;
 }
 
 .sectionThoughtEyebrow {
@@ -794,6 +1022,7 @@
   display: grid;
   gap: 1rem;
   padding-top: 0.2rem;
+  padding-bottom: 1.85rem;
 }
 
 .planningShowcaseMiniEyebrow {
@@ -1116,6 +1345,7 @@
   gap: 1.65rem;
   width: max-content;
   min-width: 100%;
+  align-items: stretch;
 }
 
 .projectsRailScrollable {
@@ -1295,16 +1525,19 @@
 }
 
 .projectRailCard {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
-  padding: 2.25rem;
+  padding: 1.95rem;
 }
 
 .projectRailLayout {
   display: grid;
   grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
-  gap: 2rem;
+  gap: 1.6rem;
   align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 100%;
 }
 
 .projectRailLayoutStacked {
@@ -1332,9 +1565,9 @@
 
 .projectRailMedia .projectGalleryPanel,
 .projectRailMedia .projectFallbackVisual {
-  flex: 0 0 32rem;
-  height: 32rem;
-  min-height: 32rem;
+  flex: 0 0 28.5rem;
+  height: 28.5rem;
+  min-height: 28.5rem;
 }
 
 .projectRailMediaStacked {
@@ -1345,11 +1578,37 @@
 .projectRailMediaStacked .projectGalleryPanel,
 .projectRailMediaStacked .projectFallbackVisual {
   width: 100%;
+  height: auto;
+  min-height: 0;
 }
 
 .projectRailMediaStacked .projectGalleryFrame {
   display: block;
   width: 100%;
+}
+
+.projectRailMediaStacked .projectGalleryPanel {
+  padding: 1.1rem;
+}
+
+.projectRailMediaStacked .projectGalleryGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.projectRailMediaStacked .projectGalleryFigure {
+  gap: 0.7rem;
+}
+
+.projectRailMediaStacked .projectGalleryFrameGrid {
+  min-height: 18.5rem;
+  align-items: center;
+  padding: 1rem 0.9rem 0.95rem;
+}
+
+.projectRailMediaStacked .projectGalleryFrameGrid .projectGalleryImage {
+  max-width: min(100%, 14rem);
+  max-height: 16.5rem;
 }
 
 .projectRailHeaderStacked {
@@ -1363,12 +1622,15 @@
   align-items: stretch;
   gap: 1rem;
   min-height: 100%;
+  flex: 1 1 auto;
 }
 
 .projectRailBody {
   display: grid;
   align-content: start;
-  gap: 1rem;
+  gap: 0.85rem;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .projectRailContentStacked {
@@ -1806,7 +2068,7 @@
 }
 
 .projectGalleryModalShellSingle {
-  width: min(96vw, 720px);
+  width: min(97vw, 1100px);
 }
 
 .projectGalleryModal[data-state="open"] {
@@ -1922,14 +2184,14 @@
 }
 
 .projectGalleryModalFrame {
-  width: min(100%, 23rem);
+  width: min(100%, 30rem);
   transform: none;
   border-radius: 2rem;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
 }
 
 .projectGalleryModalFrame .projectGalleryImage {
-  max-height: min(62vh, 42rem);
+  max-height: min(74vh, 54rem);
   width: auto;
   margin: 0 auto;
 }
@@ -2020,8 +2282,8 @@
 
 .projectGalleryModalImageSolo {
   width: auto;
-  max-width: min(90vw, 33rem);
-  max-height: calc(86vh - 4rem);
+  max-width: min(96vw, 54rem);
+  max-height: calc(92vh - 4rem);
   margin: 0 auto;
   object-fit: contain;
 }
@@ -2130,6 +2392,13 @@
 
 .detailList li + li {
   margin-top: 0.8rem;
+}
+
+.detailListItemClamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .linkRow {
@@ -3223,23 +3492,56 @@
 
 
 @media (max-width: 780px) {
+  .contentContainer {
+    padding: 0 0.95rem;
+  }
+
+  .heroBand {
+    padding: 1rem 0 2.2rem;
+  }
+
+  .sectionBand {
+    padding: 1.75rem 0;
+  }
+
   .header {
-    padding-top: 0.7rem;
+    padding: 0.7rem 0.9rem 0;
   }
 
   .headerInner {
-    padding: 1rem;
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    padding: 0.95rem 1rem;
     border-radius: 1.2rem;
   }
 
-  .nav {
-    width: 100%;
-    overflow-x: auto;
+  .brand {
+    font-size: 0.88rem;
+    letter-spacing: 0.14em;
   }
 
-  .navLink,
-  .navLinkActive {
-    white-space: nowrap;
+  .brandCaption {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    max-width: 16rem;
+  }
+
+  .nav,
+  .headerCta {
+    display: none;
+  }
+
+  .mobileMenuButton,
+  .mobileDrawer,
+  .mobileDrawerBackdrop,
+  .mobileDrawerBackdropActive {
+    display: flex;
+  }
+
+  .mobileDrawer,
+  .mobileDrawerOpen {
+    display: grid;
   }
 
   .heroContent,
@@ -3260,6 +3562,29 @@
     font-size: clamp(2.6rem, 14vw, 4.3rem);
   }
 
+  .heroSummary,
+  .pageLead,
+  .projectTaglineLarge,
+  .aboutCopy,
+  .experienceCopy,
+  .projectsCopy,
+  .skillsCopy,
+  .contactCopy {
+    font-size: 0.98rem;
+    line-height: 1.72;
+  }
+
+  .heroActions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
   .footerHeading {
     max-width: none;
   }
@@ -3270,7 +3595,7 @@
   }
 
   .planningShowcaseGrid {
-    grid-auto-columns: minmax(26rem, 95vw);
+    grid-auto-columns: minmax(19rem, 95vw);
   }
 
   .planningShowcaseCard {
@@ -3315,8 +3640,23 @@
     width: 100%;
   }
 
+  .heroSocialLinks {
+    justify-content: flex-start;
+  }
+
+  .sectionThoughtStrip {
+    width: 100%;
+    padding: 1rem 1rem 1.05rem;
+    border-radius: 1.2rem;
+  }
+
+  .sectionThoughtStrip p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
   .projectsRailScrollable {
-    grid-auto-columns: minmax(20rem, 92vw);
+    grid-auto-columns: minmax(18.5rem, 92vw);
   }
 
   .projectRailLayout {
@@ -3340,6 +3680,16 @@
 
   .projectRailCard {
     padding: 1.45rem;
+  }
+
+  .projectRailActions {
+    justify-content: flex-start;
+    align-self: stretch;
+    gap: 0.8rem;
+  }
+
+  .linkRow a {
+    min-height: 2.85rem;
   }
 
   .projectGalleryModal {
@@ -3411,5 +3761,234 @@
 
   .projectGalleryRail {
     grid-auto-columns: minmax(6.8rem, 7.6rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .headerInner {
+    align-items: start;
+  }
+
+  .brandBlock {
+    gap: 0.32rem;
+  }
+
+  .brandCaption {
+    max-width: 11.5rem;
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+
+  .mobileMenuButton {
+    min-height: 3rem;
+    padding: 0 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .mobileDrawer,
+  .mobileDrawerOpen {
+    top: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: calc(100vw - 1.2rem);
+    padding: 0.85rem;
+    border-radius: 1.3rem;
+  }
+
+  .mobileDrawerLink,
+  .mobileDrawerLinkActive,
+  .mobileDrawerCta,
+  .mobileDrawerSubmit {
+    min-height: 2.85rem;
+  }
+
+  .mobileMenuButtonLabel {
+    font-size: 0.8rem;
+  }
+
+  .heroContent,
+  .heroPanel,
+  .pageHeroContent,
+  .pageHeroAside,
+  .contentCard,
+  .projectCard,
+  .timelineCard,
+  .contactCard,
+  .skillCard,
+  .stickyPanel,
+  .projectRailCard,
+  .contactMethodCard,
+  .contactSupportCard,
+  .contactProcessCard,
+  .contactFormPanel,
+  .contactHeroStat {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .heroContent,
+  .pageHeroContent {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .heroPanel,
+  .pageHeroAside,
+  .stickyPanel {
+    padding-top: 1.35rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .hero h1,
+  .pageTitle {
+    font-size: clamp(2.25rem, 13vw, 3.1rem);
+  }
+
+  .sectionEyebrowRow,
+  .projectMeta,
+  .breadcrumbs {
+    gap: 0.45rem;
+  }
+
+  .sectionIndex {
+    min-width: 2.2rem;
+    min-height: 2.2rem;
+    padding: 0 0.7rem;
+    font-size: 0.76rem;
+  }
+
+  .eyebrow,
+  .projectMeta span {
+    padding: 0.38rem 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .heroSummary,
+  .pageLead,
+  .projectTaglineLarge,
+  .aboutCopy,
+  .experienceCopy,
+  .projectsCopy,
+  .skillsCopy,
+  .contactCopy,
+  .planningShowcaseCopy,
+  .planningShowcaseCardCopy p {
+    font-size: 0.94rem;
+    line-height: 1.68;
+  }
+
+  .heroPanel h2,
+  .aboutHeading,
+  .experienceHeading,
+  .projectsHeading,
+  .skillsHeading,
+  .contactHeading,
+  .footerHeading {
+    font-size: clamp(1.7rem, 9vw, 2.2rem);
+  }
+
+  .statGrid,
+  .metricGrid {
+    gap: 0.85rem;
+  }
+
+  .statCard,
+  .metricCard {
+    padding: 0.9rem;
+  }
+
+  .heroContactLinks a,
+  .heroLinks a,
+  .contactList a {
+    padding: 0.85rem;
+  }
+
+  .footerBottom {
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .planningShowcaseGrid {
+    grid-auto-columns: minmax(16.5rem, 94vw);
+  }
+
+  .planningShowcaseCard {
+    padding: 1rem;
+    border-radius: 1.35rem;
+  }
+
+  .planningShowcaseImageShell {
+    min-height: 17.5rem;
+  }
+
+  .planningShowcaseCardCopy {
+    gap: 0.65rem;
+    padding-top: 0.65rem;
+    padding-right: 0;
+  }
+
+  .planningShowcaseCardCopy h3 {
+    font-size: 1.18rem;
+  }
+
+  .projectsRailScrollable {
+    grid-auto-columns: minmax(16.5rem, 94vw);
+  }
+
+  .projectRailCard {
+    padding: 1.1rem;
+  }
+
+  .projectRailLayout {
+    gap: 1rem;
+  }
+
+  .projectRailMedia .projectGalleryPanel,
+  .projectRailMedia .projectFallbackVisual {
+    height: 19rem;
+    min-height: 19rem;
+  }
+
+  .projectRailMediaStacked .projectGalleryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectRailMediaStacked .projectGalleryFrameGrid {
+    min-height: 16.5rem;
+  }
+
+  .projectRailActions {
+    padding-top: 1rem;
+    gap: 0.65rem;
+  }
+
+  .linkRow a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .projectDetailHeader,
+  .detailLayout {
+    gap: 1.2rem;
+  }
+
+  .projectMediaRail {
+    grid-auto-columns: minmax(14rem, 82vw);
+  }
+
+  .projectMediaRailArchitecture {
+    grid-auto-columns: minmax(15.5rem, 86vw);
+  }
+
+  .projectMediaFrameScreen {
+    min-height: 18.5rem;
+    padding: 0.9rem;
+  }
+
+  .footerShellCompact .footerMeta,
+  .footerShellCompact .footerLinks {
+    justify-items: start;
+    text-align: left;
+    margin-left: 0;
   }
 }

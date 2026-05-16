@@ -1,11 +1,40 @@
+import fs from "node:fs";
+import path from "node:path";
 import dotenv from "dotenv";
 
-dotenv.config();
+const backendEnvPathCandidates = [
+  path.resolve(process.cwd(), ".env"),
+  path.resolve(process.cwd(), "backend/.env")
+];
+const backendEnvPath = backendEnvPathCandidates.find((candidate) => fs.existsSync(candidate));
 
-const clientUrls = (process.env.CLIENT_URLS ?? process.env.CLIENT_URL ?? "http://localhost:3000")
-  .split(",")
-  .map((value) => value.trim())
-  .filter(Boolean);
+dotenv.config(backendEnvPath ? { path: backendEnvPath } : undefined);
+
+function getDefaultClientUrls() {
+  if (process.env.NODE_ENV !== "development") {
+    return ["http://localhost:3000"];
+  }
+
+  return Array.from({ length: 10 }, (_, index) => 3000 + index).flatMap((port) => [
+    `http://localhost:${port}`,
+    `http://127.0.0.1:${port}`
+  ]);
+}
+
+function getClientUrls() {
+  const configured = (process.env.CLIENT_URLS ?? process.env.CLIENT_URL ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  if (process.env.NODE_ENV !== "development") {
+    return configured.length ? configured : ["http://localhost:3000"];
+  }
+
+  return Array.from(new Set([...configured, ...getDefaultClientUrls()]));
+}
+
+const clientUrls = getClientUrls();
 
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",

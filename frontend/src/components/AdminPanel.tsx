@@ -21,10 +21,9 @@ import {
   inferProjectLinkKind,
   normalizeProjectLink
 } from "@/lib/projectLinks";
+import { getApiUrl } from "@/lib/api-base-url";
 import { fallbackPortfolio } from "@/data/fallbackPortfolio";
 import styles from "./admin.module.css";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 const TOKEN_STORAGE_KEY = "surjayan_admin_token";
 const PROJECT_IMAGE_UPLOAD_TOAST_ID = "project-image-upload";
 const PLANNING_IMAGE_UPLOAD_TOAST_ID = "planning-image-upload";
@@ -515,7 +514,7 @@ export function AdminPanel() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/admin/site-content`, {
+      const response = await fetch(getApiUrl("/api/admin/site-content"), {
         headers: {
           Authorization: `Bearer ${currentToken}`
         }
@@ -563,7 +562,7 @@ export function AdminPanel() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/admin/login`, {
+      const response = await fetch(getApiUrl("/api/admin/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -620,7 +619,7 @@ export function AdminPanel() {
     setIsSaving(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/admin/site-content`, {
+      const response = await fetch(getApiUrl("/api/admin/site-content"), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -673,7 +672,7 @@ export function AdminPanel() {
     }
 
     const imageData = await readFileAsDataUrl(file);
-    const response = await fetch(`${API_URL}/api/admin/project-images/upload`, {
+    const response = await fetch(getApiUrl("/api/admin/project-images/upload"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

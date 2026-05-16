@@ -11,18 +11,23 @@ type SiteContentDocument = SiteContent & {
 
 class PortfolioRepository {
   async getSiteContent(): Promise<SiteContent | null> {
-    const collection = await getCollection<SiteContentDocument>(SITE_CONTENT_COLLECTION);
-    const document = await collection.findOne({ _id: SITE_CONTENT_ID });
+    try {
+      const collection = await getCollection<SiteContentDocument>(SITE_CONTENT_COLLECTION);
+      const document = await collection.findOne({ _id: SITE_CONTENT_ID });
 
-    if (!document) {
+      if (!document) {
+        return null;
+      }
+
+      const { _id, updatedAt, ...content } = document;
+      void _id;
+      void updatedAt;
+
+      return content;
+    } catch (error) {
+      console.warn("Falling back to bundled site content because MongoDB is unavailable.", error);
       return null;
     }
-
-    const { _id, updatedAt, ...content } = document;
-    void _id;
-    void updatedAt;
-
-    return content;
   }
 
   async upsertSiteContent(content: SiteContent) {

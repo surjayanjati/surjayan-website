@@ -1,14 +1,10 @@
 import { Education, Profile, Project, SectionContent, SiteContent, SiteSections, SiteUiContent } from "@/types/portfolio";
 import { fallbackPortfolio } from "@/data/fallbackPortfolio";
-
-const API_URL =
-  process.env.API_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "";
+import { getApiUrl } from "@/lib/api-base-url";
 
 async function fetchJson<T>(path: string, fallback: T): Promise<T> {
   try {
-    const response = await fetch(`${API_URL}${path}`, {
+    const response = await fetch(getApiUrl(path), {
       cache: "no-store"
     });
 

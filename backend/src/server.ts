@@ -5,7 +5,11 @@ import { connectToDatabase } from "./storage/mongo";
 const app = createApp();
 
 async function start() {
-  await connectToDatabase();
+  try {
+    await connectToDatabase();
+  } catch (error) {
+    console.warn("MongoDB is unavailable. Starting backend with bundled content only.", error);
+  }
 
   app.listen(env.port, () => {
     console.log(`Portfolio backend running on port ${env.port}`);

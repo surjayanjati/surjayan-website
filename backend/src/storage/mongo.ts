@@ -3,6 +3,7 @@ import { env } from "../config/env";
 
 let client: MongoClient | null = null;
 let dbInstance: Db | null = null;
+let connectError: Error | null = null;
 
 function getRequiredMongoUri() {
   if (!env.mongodbUri) {
@@ -17,9 +18,20 @@ export async function connectToDatabase() {
     return dbInstance;
   }
 
-  client = new MongoClient(getRequiredMongoUri());
-  await client.connect();
-  dbInstance = client.db(env.mongodbDbName);
+  if (connectError) {
+    throw connectError;
+  }
+
+  try {
+    client = new MongoClient(getRequiredMongoUri());
+    await client.connect();
+    dbInstance = client.db(env.mongodbDbName);
+    connectError = null;
+  } catch (error) {
+    client = null;
+    connectError = error instanceof Error ? error : new Error("Failed to connect to MongoDB.");
+    throw connectError;
+  }
 
   return dbInstance;
 }
@@ -41,4 +53,5 @@ export async function closeDatabase() {
   await client.close();
   client = null;
   dbInstance = null;
+  connectError = null;
 }

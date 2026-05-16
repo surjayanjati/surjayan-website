@@ -28,6 +28,7 @@ export default async function ProjectsPage() {
         homeLabel={content.ui.headerHomeLabel}
         brandCaption={content.ui.headerBrandCaption}
         ctaLabel={content.ui.headerCta}
+        drawerFormUi={content.ui.footer}
       />
       <main className="pageShell">
         <div className={styles.heroBand}>
@@ -59,7 +60,6 @@ export default async function ProjectsPage() {
               caseStudyCta={content.ui.projectsSection.caseStudyCta}
               browseAllCta={content.ui.projectsSection.browseAllCta}
               showBrowseAllCta={false}
-              cardLayout="stacked"
             />
           </div>
         </div>

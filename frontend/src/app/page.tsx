@@ -31,6 +31,7 @@ export default async function HomePage() {
         homeLabel={content.ui.headerHomeLabel}
         brandCaption={content.ui.headerBrandCaption}
         ctaLabel={content.ui.headerCta}
+        drawerFormUi={content.ui.footer}
       />
       <main className="pageShell">
         <div className={styles.heroBand}>
@@ -81,7 +82,7 @@ export default async function HomePage() {
                 items={content.planningShowcase}
                 ui={content.ui.planningSection}
                 sectionIndex={sections.projects.index}
-                sectionLabel={sections.projects.eyebrow}
+                sectionLabel="Planning"
               />
               <ProjectsSection
                 projects={content.projects}

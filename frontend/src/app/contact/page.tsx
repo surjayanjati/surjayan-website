@@ -36,6 +36,7 @@ export default async function ContactPage() {
         homeLabel={content.ui.headerHomeLabel}
         brandCaption={content.ui.headerBrandCaption}
         ctaLabel={content.ui.headerCta}
+        drawerFormUi={content.ui.footer}
       />
       <main className="pageShell">
         <div className={`${styles.sectionBand} ${styles.contactSectionBand}`}>

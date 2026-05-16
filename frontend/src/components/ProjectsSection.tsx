@@ -132,8 +132,17 @@ export function ProjectsSection({
                         <p>{project.summary}</p>
 
                         <ul className={styles.detailList}>
-                          {visibleHighlights.map((highlight) => (
-                            <li key={highlight}>{highlight}</li>
+                          {visibleHighlights.map((highlight, index) => (
+                            <li
+                              key={highlight}
+                              className={
+                                !isStackedLayout && index === visibleHighlights.length - 1
+                                  ? styles.detailListItemClamp
+                                  : undefined
+                              }
+                            >
+                              {highlight}
+                            </li>
                           ))}
                         </ul>
 
