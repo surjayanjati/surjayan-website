@@ -1001,6 +1001,42 @@
   text-wrap: balance;
 }
 
+.sectionRailHint {
+  display: none;
+}
+
+.sectionRailLabel,
+.sectionRailHintText {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sectionRailLabel {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sectionRailHintText {
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.38rem 0.74rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--ink-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sectionRailHintArrow {
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
 .planningShowcaseQuote {
   width: 100%;
   margin: 0;
@@ -3490,6 +3526,10 @@
     grid-template-columns: 1fr;
   }
 
+  .footerShellCompact {
+    display: grid;
+  }
+
   .contactFormPanel {
     position: static;
   }
@@ -3507,6 +3547,16 @@
 
   .sectionBand {
     padding: 1.75rem 0;
+  }
+
+  .aboutSection,
+  .experienceSection,
+  .projectsSection,
+  .skillsSection,
+  .contactSection,
+  .planningShowcaseSection,
+  .planningProjectsStack {
+    gap: 1.45rem;
   }
 
   .header {
@@ -3585,6 +3635,10 @@
     gap: 0.8rem;
   }
 
+  .sectionActionRow {
+    margin-top: 1.4rem;
+  }
+
   .primaryButton,
   .secondaryButton {
     width: 100%;
@@ -3600,11 +3654,15 @@
   }
 
   .planningShowcaseGrid {
-    grid-auto-columns: minmax(19rem, 95vw);
+    grid-auto-columns: minmax(20.5rem, 93vw);
+    gap: 0.95rem;
+    padding: 0.25rem 0.95rem 0.35rem 0;
+    scroll-snap-type: x mandatory;
   }
 
   .planningShowcaseCard {
     grid-template-columns: 1fr;
+    scroll-snap-align: start;
   }
 
   .planningShowcaseImageButton {
@@ -3649,6 +3707,28 @@
     justify-content: flex-start;
   }
 
+  .simpleProjectsIntro {
+    gap: 1.15rem;
+  }
+
+  .simpleProjectsIntroCopy {
+    gap: 0.75rem;
+  }
+
+  .simpleProjectsCards {
+    width: 100%;
+    gap: 0.85rem;
+  }
+
+  .simpleProjectsCard {
+    padding: 1.05rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  .simpleProjectsCard strong {
+    font-size: 1.05rem;
+  }
+
   .sectionThoughtStrip {
     width: 100%;
     padding: 1rem 1rem 1.05rem;
@@ -3662,14 +3742,14 @@
 
   .aboutThemeGrid {
     grid-auto-flow: column;
-    grid-auto-columns: minmax(18.5rem, 92vw);
+    grid-auto-columns: minmax(16.75rem, 84vw);
     grid-template-columns: none;
-    gap: 1rem;
+    gap: 0.85rem;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
-    padding-bottom: 0.35rem;
+    padding: 0.15rem 0.95rem 0.35rem 0;
     scrollbar-width: none;
   }
 
@@ -3726,7 +3806,7 @@
     position: relative;
     z-index: 1;
     gap: 0.65rem;
-    margin-top: 1rem;
+    margin-top: 0.85rem;
   }
 
   .aboutThemeItem {
@@ -3740,7 +3820,7 @@
   }
 
   .projectsRailScrollable {
-    grid-auto-columns: minmax(18.5rem, 92vw);
+    grid-auto-columns: minmax(17.25rem, 86vw);
   }
 
   .projectsRailResponsiveStack {
@@ -3753,13 +3833,14 @@
 
   .projectRailLayout {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .projectRailMedia .projectGalleryPanel,
   .projectRailMedia .projectFallbackVisual {
     flex-basis: auto;
-    height: 24rem;
-    min-height: 24rem;
+    height: 21.5rem;
+    min-height: 21.5rem;
   }
 
   .contactMethodCard,
@@ -3771,17 +3852,71 @@
   }
 
   .projectRailCard {
-    padding: 1.45rem;
+    padding: 1.2rem;
   }
 
   .projectRailActions {
     justify-content: flex-start;
     align-self: stretch;
-    gap: 0.8rem;
+    gap: 0.7rem;
+    padding-top: 0.85rem;
   }
 
   .linkRow a {
     min-height: 2.85rem;
+  }
+
+  .projectsScroller {
+    position: relative;
+    padding: 0.15rem 0.95rem 0.35rem 0;
+    scroll-snap-type: x mandatory;
+  }
+
+  .projectsRail {
+    gap: 0.95rem;
+  }
+
+  .projectRailCard,
+  .planningShowcaseCard {
+    border-radius: 1.5rem;
+  }
+
+  .projectRailCard {
+    scroll-snap-align: start;
+  }
+
+  .projectRailContent,
+  .projectRailBody {
+    gap: 0.75rem;
+  }
+
+  .timelineStep {
+    gap: 0.95rem;
+  }
+
+  .timelineRail {
+    width: 1.7rem;
+  }
+
+  .timelineCardHead {
+    gap: 0.8rem;
+  }
+
+  .planningShowcaseIntro {
+    gap: 0.8rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .sectionRailHint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: -0.1rem;
+  }
+
+  .sectionRailHintText {
+    white-space: nowrap;
   }
 
   .projectGalleryModal {
@@ -3802,6 +3937,17 @@
   .projectGalleryModalShellGallery,
   .projectGalleryModalShellSingle {
     width: 100%;
+  }
+
+  .projectGalleryModalFrameSolo {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .projectGalleryModalFrameSolo::before {
+    display: none;
   }
 
   .projectGalleryModalRail {
@@ -4000,17 +4146,21 @@
     font-size: 0.8rem;
   }
 
+  .breadcrumbs {
+    font-size: 0.82rem;
+  }
+
   .planningShowcaseGrid {
-    grid-auto-columns: minmax(16.5rem, 94vw);
+    grid-auto-columns: minmax(18.25rem, 93vw);
   }
 
   .planningShowcaseCard {
-    padding: 1rem;
+    padding: 0.95rem;
     border-radius: 1.35rem;
   }
 
   .planningShowcaseImageShell {
-    min-height: 17.5rem;
+    min-height: 16.5rem;
   }
 
   .planningShowcaseCardCopy {
@@ -4024,25 +4174,25 @@
   }
 
   .projectsRailScrollable {
-    grid-auto-columns: minmax(16.5rem, 94vw);
+    grid-auto-columns: minmax(15.75rem, 85vw);
   }
 
   .projectsRailResponsiveStack {
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .projectRailCard {
-    padding: 1.1rem;
+    padding: 1rem;
   }
 
   .projectRailLayout {
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .projectRailMedia .projectGalleryPanel,
   .projectRailMedia .projectFallbackVisual {
-    height: 19rem;
-    min-height: 19rem;
+    height: 17.25rem;
+    min-height: 17.25rem;
   }
 
   .projectRailMediaStacked .projectGalleryGrid {
@@ -4054,8 +4204,9 @@
   }
 
   .projectRailActions {
-    padding-top: 1rem;
-    gap: 0.65rem;
+    padding-top: 0.75rem;
+    gap: 0.55rem;
+    padding-bottom: 0.35rem;
   }
 
   .linkRow a {
@@ -4063,17 +4214,92 @@
     justify-content: center;
   }
 
+  .projectsRail,
+  .aboutThemeGrid,
+  .planningShowcaseGrid {
+    gap: 0.75rem;
+  }
+
+  .projectsScroller,
+  .aboutThemeGrid,
+  .planningShowcaseGrid {
+    padding-right: 0.75rem;
+  }
+
+  .sectionRailHint {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .sectionRailHintText {
+    min-height: 1.85rem;
+    padding: 0.34rem 0.68rem;
+    font-size: 0.74rem;
+  }
+
   .projectDetailHeader,
   .detailLayout {
     gap: 1.2rem;
   }
 
+  .projectDetailHero,
+  .projectCaseStudyLayout {
+    gap: 1.35rem;
+  }
+
+  .projectCaseStudyStack,
+  .projectStoryStack {
+    gap: 1rem;
+  }
+
+  .projectSectionIntro {
+    gap: 0.45rem;
+  }
+
+  .projectSectionIntro h2,
+  .projectStoryTitle {
+    font-size: 1.08rem;
+  }
+
+  .projectStoryCard,
+  .projectInsightCard {
+    padding: 1.1rem 1.15rem;
+    border-radius: 1.3rem;
+  }
+
+  .projectSidebar .stickyPanel {
+    padding: 1.25rem;
+  }
+
+  .sidebarGroup {
+    gap: 0.55rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
+
+  .projectSidebar .sidebarGroup {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .projectSidebar .sidebarGroup strong {
+    text-align: left;
+  }
+
   .projectMediaRail {
     grid-auto-columns: minmax(14rem, 82vw);
+    gap: 0.85rem;
+    padding-right: 0.95rem;
+    scroll-snap-type: x mandatory;
   }
 
   .projectMediaRailArchitecture {
     grid-auto-columns: minmax(15.5rem, 86vw);
+  }
+
+  .projectMediaFigure {
+    scroll-snap-align: start;
   }
 
   .projectMediaFrameScreen {
@@ -4081,10 +4307,147 @@
     padding: 0.9rem;
   }
 
+  .contactPageGrid {
+    gap: 1.2rem;
+  }
+
+  .contactPageContent,
+  .contactMetaRow {
+    gap: 1rem;
+  }
+
+  .contactMethodGrid {
+    gap: 0.8rem;
+  }
+
+  .contactDetailRow {
+    gap: 0.25rem;
+    padding: 0.95rem 1rem;
+    border-bottom: 0;
+    border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(24, 21, 17, 0.08);
+    box-shadow: var(--shadow);
+  }
+
+  .contactDetailRow strong {
+    font-size: 1rem;
+  }
+
+  .contactIconRow {
+    justify-content: flex-start;
+    gap: 0.8rem;
+  }
+
+  .contactIconOnlyLink {
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+
+  .contactEducationCard {
+    padding: 0.85rem 0.9rem;
+    border-radius: 1.1rem;
+  }
+
+  .contactFormPanel {
+    gap: 0.65rem;
+    padding: 1.2rem;
+  }
+
+  .contactPageForm {
+    margin-top: 1rem;
+  }
+
+  .footerShell {
+    gap: 1rem;
+    padding-top: 1.4rem;
+  }
+
+  .footerMeta,
+  .footerLinks {
+    gap: 0.8rem;
+  }
+
+  .footerPageLinks {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .footerPageLinks a,
+  .footerLinks a {
+    min-height: 2.9rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(24, 21, 17, 0.08);
+    box-shadow: var(--shadow);
+  }
+
+  .footerLinks a {
+    gap: 0.7rem;
+  }
+
   .footerShellCompact .footerMeta,
   .footerShellCompact .footerLinks {
     justify-items: start;
     text-align: left;
     margin-left: 0;
+  }
+
+  .projectDetailHero,
+  .projectCaseStudyLayout {
+    gap: 1.1rem;
+  }
+
+  .projectStoryCard,
+  .projectInsightCard,
+  .contactDetailRow,
+  .footerPageLinks a,
+  .footerLinks a {
+    border-radius: 1rem;
+  }
+
+  .projectMediaRail {
+    grid-auto-columns: minmax(13.4rem, 80vw);
+    padding-right: 0.75rem;
+  }
+
+  .projectMediaRailArchitecture {
+    grid-auto-columns: minmax(14.4rem, 84vw);
+  }
+
+  .projectMediaFrameScreen {
+    min-height: 16.75rem;
+    padding: 0.78rem;
+  }
+
+  .projectMediaFrameArchitecture {
+    min-height: 14.25rem;
+    padding: 0.8rem;
+  }
+
+  .sidebarGroup {
+    margin-top: 0.72rem;
+    padding-top: 0.72rem;
+  }
+
+  .contactDetailRow {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .contactIconOnlyLink {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .footerShell,
+  .footerShellCompact {
+    gap: 0.9rem;
+  }
+
+  .footerPageLinks a,
+  .footerLinks a {
+    min-height: 2.7rem;
+    padding: 0.7rem 0.85rem;
   }
 }

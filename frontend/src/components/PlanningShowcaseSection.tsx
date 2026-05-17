@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ImageLightboxModal } from "@/components/ImageLightboxModal";
+import { SectionRailHint } from "@/components/SectionRailHint";
 import { PlanningShowcaseItem, SiteUiContent } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
 
@@ -108,6 +109,8 @@ export function PlanningShowcaseSection({
         </h2>
         <p className={styles.planningShowcaseCopy}>{ui.description}</p>
       </div>
+
+      {items.length > 1 ? <SectionRailHint label="Planning boards" /> : null}
 
       <div className={styles.planningShowcaseGrid}>
         {items.map((item) => {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProjectGalleryPreview } from "@/components/ProjectGalleryPreview";
+import { SectionRailHint } from "@/components/SectionRailHint";
 import { normalizeProjectLink } from "@/lib/projectLinks";
 import { Project, SectionContent } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
@@ -50,6 +51,10 @@ export function ProjectsSection({
           <h2 className={styles.projectsHeading}>{section.title}</h2>
           {projectCopy ? <p className={styles.projectsCopy}>{projectCopy}</p> : null}
         </div>
+
+        {!isStackedLayout && !stackOnMobile && projects.length > 1 ? (
+          <SectionRailHint label="Project snapshots" />
+        ) : null}
 
         <div className={`${styles.projectsScroller} ${styles.projectsGrid}`}>
           <div

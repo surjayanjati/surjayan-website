@@ -1,4 +1,5 @@
 import { SectionContent } from "@/types/portfolio";
+import { SectionRailHint } from "@/components/SectionRailHint";
 import styles from "./portfolio.module.css";
 
 interface AboutSectionProps {
@@ -21,6 +22,10 @@ export function AboutSection({ section }: AboutSectionProps) {
         </div>
 
         {aboutCopy ? <p className={styles.aboutCopy}>{aboutCopy}</p> : null}
+
+        {section.themes && section.themes.length > 1 ? (
+          <SectionRailHint label="Focus areas" />
+        ) : null}
 
         <div className={styles.aboutThemeGrid}>
           {(section.themes ?? []).map((theme) => (
