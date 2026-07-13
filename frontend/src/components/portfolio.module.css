@@ -4050,6 +4050,44 @@
   }
 }
 
+.projectsScrollerWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.projectsScrollArrow {
+  position: absolute;
+  top: 50%;
+  right: 1.5rem;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.projectsScrollArrow:hover {
+  transform: translateY(-50%) scale(1.06);
+  background: var(--nav-pill-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  border-color: var(--line);
+}
+
+.projectsScrollArrow svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
 .heroSkillsSection {
   display: grid;
   gap: 1.1rem;
