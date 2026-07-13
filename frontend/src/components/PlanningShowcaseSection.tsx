@@ -301,7 +301,7 @@ export function PlanningShowcaseSection({
         <div className={styles.sectionThoughtSingleQuote}>
           <blockquote className={styles.thoughtQuote}>
             <span className={styles.quoteText}>“{ui.quote}”</span>
-            <cite className={styles.quoteAuthor}>— Surjayan Jati</cite>
+            <cite className={styles.quoteAuthor}>— Elon Musk</cite>
           </blockquote>
         </div>
       </div>

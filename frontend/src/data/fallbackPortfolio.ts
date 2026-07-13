@@ -526,7 +526,7 @@ export const fallbackPortfolio: SiteContent = {
       browseAllCta: "Browse All Project Pages"
     },
     planningSection: {
-      quote: "The cleanest builds usually begin as clear diagrams, thoughtful trade-offs, and decisions made before the first line of code.",
+      quote: "The first step is to make it work. Then you optimize, then you scale.",
       eyebrow: "",
       title: "",
       description: ""
