@@ -366,6 +366,14 @@ export const fallbackPortfolio: SiteContent = {
       imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-ai-reports/1783960154088-weeklyreport-systemdesing-2.svg"
     },
     {
+      id: "planning-1783965887920",
+      projectName: "Background AI Meal Logging System Architecture",
+      title: "Background AI Meal Logging System Architecture",
+      description:
+        "**What it's about:**\nTransitioning the AI meal analysis from a synchronous, poll-heavy API model to a reliable, event-driven background processing pipeline using queues and workers.\n\n**What we changed:**\n• Replaced frontend HTTP polling with an asynchronous, background worker processing queue powered by RabbitMQ.\n• Implemented the Outbox Pattern in the backend to guarantee reliable event dispatching even in the event of partial database failures.\n• Configured a pipeline where the frontend uploads images to Azure Blob Storage and dispatches a lightweight metadata payload containing image keys and user prompts.\n• Developed a dedicated meal analysis worker service that consumes messages, calls OpenAI multi-modal vision APIs to parse macro/micronutrients, and extracts ingredients lists.\n• Integrated Firebase Cloud Messaging (FCM) to trigger background push notifications, alerting the user immediately once their meal statistics are calculated and ready for logging.\n\n**How it improved:**\n• Eradicated API timeouts and reduced server CPU spikes by offloading computationally heavy image and AI operations to isolated background workers.\n• Improved mobile user experience: users can upload a meal photo, immediately close the app or navigate away, and receive a push notification when their metrics are ready.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-1783965887920/1783965908613-prcoessin-background-ai-meal-log.svg"
+    },
+    {
       id: "planning-notifications",
       projectName: "Notification Engine",
       title: "Scalable Notification Processing and Delivery Flow",
@@ -384,10 +392,18 @@ export const fallbackPortfolio: SiteContent = {
     {
       id: "planning-release",
       projectName: "WhatsApp Integration",
-      title: "Multi-tenant WhatsApp campaigns and live chat webhooks",
+      title: "WhatsApp Integration ",
       description:
         "**What it's about:**\nDesigning a secure, real-time messaging and broadcast pipeline to connect the Reshape platform with WhatsApp's Cloud API.\n\n**What we changed:**\n• Engineered an Express-based webhook listener to parse inbound WhatsApp text, media, and location payloads.\n• Developed a message queuing mechanism to guarantee chronological message delivery during high-concurrency campaigns.\n• Created database schemas in MongoDB tracking user profiles, chat conversations, template logs, and read status counts.\n• Set up a real-time pub-sub layer to sync messages instantly between users and the admin chat interface.\n• Built a campaign template engine allowing admins to upload custom user lists via CSV and send structured broadcasts.\n\n**How it improved:**\n• Enabled support agents to manage all user chats in real-time from a single dashboard.\n• Automated offline email alerts to notify administrators when users sent messages during off-hours.\n• Standardized marketing campaigns with template parameters, attachments, and tracking metrics.",
       imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-release/1783960207954-whatsapp-intregation-system-image-2.svg"
+    },
+    {
+      id: "planning-1783966049193",
+      projectName: "Social Feed & Distribution System",
+      title: "Social Feed &  Distribution System",
+      description:
+        "**What it's about:**\nDesigning a high-throughput social feed and distribution pipeline capable of fanning out user activity posts (text, images, and videos) to friends' feeds in real-time with sub-second latency.\n\n**What we changed:**\n• Set up a hybrid database model utilizing PostgreSQL for structured relations (posts, comments, likes, and friendships) and MongoDB for flexible social profiles and app configuration documents.\n• Integrated RabbitMQ to distribute post creation events asynchronously to background workers for timeline generation.\n• Implemented a Fan-out-on-write strategy: when a user publishes a post, background workers lookup their active friends list and write the post reference directly into friends' pre-cached feeds.\n• Utilized Redis as a caching layer to store pre-generated feeds for quick timeline retrieval without hitting primary databases on every load.\n• Configured media uploads (images and videos) directly to Azure Storage accounts, passing reference links through the database.\n• Supported fine-grained visibility rules (open to all, friends-only, or private) evaluated dynamically during worker distribution.\n\n**How it improved:**\n• Allowed feeds to load instantly on client devices by decoupling post publishing from feed reading.\n• Maintained consistent, low-latency performance for timeline views even as user networks grow.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-1783966049193/1783966131556-feed-system-image-2.svg"
     }
   ],
   skillGroups: [
