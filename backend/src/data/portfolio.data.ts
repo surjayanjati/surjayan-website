@@ -75,7 +75,7 @@ export const portfolioData: SiteContent = {
     experience: {
       index: "00",
       eyebrow: "Experience",
-      title: "Roles that moved from implementation into product ownership and production responsibility.",
+      title: "Roles I have taken.",
       description:
         "I’ve worked across frontend delivery, backend architecture, integrations, reporting, and release workflows.",
       guide: "The timeline below gives the quickest read on scope and impact."
