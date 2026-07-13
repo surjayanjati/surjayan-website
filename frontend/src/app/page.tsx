@@ -20,7 +20,7 @@ export default async function HomePage() {
   const stats = [
     { label: "Years of experience", value: "3+" },
     { label: "Detailed project pages", value: String(content.projects.length) },
-    { label: "Core capability groups", value: String(content.skillGroups.length) }
+    { label: "Core capability groups", value: String(content.profile.skillGroups.length) }
   ];
 
   return (
@@ -40,7 +40,7 @@ export default async function HomePage() {
               aboutBio={sections.about.bio ?? []}
               stats={stats}
               ui={content.ui.homeHero}
-              skillGroups={content.skillGroups}
+              skillGroups={content.profile.skillGroups}
             />
           </div>
         </div>

@@ -15,7 +15,6 @@ export function validateSiteContent(content: unknown): asserts content is SiteCo
     "experiences",
     "projects",
     "planningShowcase",
-    "skillGroups",
     "education"
   ] as const;
 

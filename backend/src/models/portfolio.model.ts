@@ -20,6 +20,7 @@ export interface Profile {
   greeting: string;
   summary: string;
   links: LinkItem[];
+  skillGroups: SkillGroup[];
 }
 
 export interface SectionContent {
@@ -194,7 +195,6 @@ export interface SiteContent {
   experiences: Experience[];
   projects: Project[];
   planningShowcase: PlanningShowcaseItem[];
-  skillGroups: SkillGroup[];
   education: Education[];
   ui: SiteUiContent;
 }

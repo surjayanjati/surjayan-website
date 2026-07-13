@@ -30,6 +30,40 @@ export const portfolioData: SiteContent = {
         value: "github.com/surjayanjati",
         href: "https://github.com/surjayanjati"
       }
+    ],
+    skillGroups: [
+      {
+        category: "Frontend Craft",
+        items: ["React", "Next.js", "Redux"]
+      },
+      {
+        category: "Backend Systems",
+        items: [
+          "Node.js",
+          "Express.js",
+          "REST APIs",
+          "Microservices",
+          "MongoDB",
+          "SQL",
+          "Azure Functions",
+          "Queues"
+        ]
+      },
+      {
+        category: "Cloud Delivery",
+        items: [
+          "Azure Deployment",
+          "AWS Deployment",
+          "Amazon S3",
+          "Blob Storage",
+          "CI/CD",
+          "GitHub Actions"
+        ]
+      },
+      {
+        category: "Shipping Work",
+        items: ["Firebase", "RabbitMQ", "Play Store", "App Store"]
+      }
     ]
   },
   sections: {
@@ -402,37 +436,6 @@ export const portfolioData: SiteContent = {
       description:
         "**What it's about:**\nDesigning a high-throughput social feed and distribution pipeline capable of fanning out user activity posts (text, images, and videos) to friends' feeds in real-time with sub-second latency.\n\n**What we changed:**\n• Set up a hybrid database model utilizing PostgreSQL for structured relations (posts, comments, likes, and friendships) and MongoDB for flexible social profiles and app configuration documents.\n• Integrated RabbitMQ to distribute post creation events asynchronously to background workers for timeline generation.\n• Implemented a Fan-out-on-write strategy: when a user publishes a post, background workers lookup their active friends list and write the post reference directly into friends' pre-cached feeds.\n• Utilized Redis as a caching layer to store pre-generated feeds for quick timeline retrieval without hitting primary databases on every load.\n• Configured media uploads (images and videos) directly to Azure Storage accounts, passing reference links through the database.\n• Supported fine-grained visibility rules (open to all, friends-only, or private) evaluated dynamically during worker distribution.\n\n**How it improved:**\n• Allowed feeds to load instantly on client devices by decoupling post publishing from feed reading.\n• Maintained consistent, low-latency performance for timeline views even as user networks grow.",
       imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-1783966049193/1783966131556-feed-system-image-2.svg"
-    }
-  ],
-  skillGroups: [
-    {
-      category: "Frontend",
-      items: ["JavaScript", "TypeScript", "React", "Next.js", "Redux"]
-    },
-    {
-      category: "Backend",
-      items: ["Node.js", "Express.js", "REST APIs", "Microservices", "PHP", "SQL", "MongoDB"]
-    },
-    {
-      category: "Cloud & Delivery",
-      items: [
-        "Azure Functions",
-        "Azure Storage",
-        "Queues",
-        "Serverless Architecture",
-        "Microservices",
-        "Docker"
-      ]
-    },
-    {
-      category: "Operations",
-      items: [
-        "RabbitMQ",
-        "Firebase",
-        "CI/CD",
-        "App Store Deployment",
-        "Play Store Deployment"
-      ]
     }
   ],
   education: [

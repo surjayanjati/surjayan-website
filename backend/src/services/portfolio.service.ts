@@ -104,7 +104,7 @@ class PortfolioService {
   }
 
   async getSkills() {
-    return (await this.getSiteContent()).skillGroups;
+    return (await this.getSiteContent()).profile.skillGroups;
   }
 
   async getEducation() {

@@ -89,18 +89,6 @@ export function Hero({ profile, aboutBio, stats, ui, skillGroups }: HeroProps) {
       </div>
 
       <aside className={styles.heroPanel}>
-        <div className={styles.heroPortraitWrap}>
-          <div className={styles.heroPortrait}>
-            <Image
-              src="/main.jpeg"
-              alt={ui.portraitAlt}
-              width={420}
-              height={520}
-              priority
-            />
-          </div>
-        </div>
-        
         <div className={styles.heroSkillsSection}>
           <h3 className={styles.heroSkillsTitle}>Core Expertise</h3>
           <div className={styles.heroSkillsContainer}>
@@ -116,6 +104,18 @@ export function Hero({ profile, aboutBio, stats, ui, skillGroups }: HeroProps) {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className={styles.heroPortraitWrap}>
+          <div className={styles.heroPortrait}>
+            <Image
+              src="/main.jpeg"
+              alt={ui.portraitAlt}
+              width={420}
+              height={520}
+              priority
+            />
           </div>
         </div>
       </aside>

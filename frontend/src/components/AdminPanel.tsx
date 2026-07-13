@@ -907,7 +907,7 @@ export function AdminPanel() {
     { key: "experiences", label: "Experiences", hint: "Timeline roles and stacks" },
     { key: "planning", label: "Planning", hint: "Planning showcase section and cards" },
     { key: "projects", label: "Projects", hint: "Project pages and narratives" },
-    { key: "skill-groups", label: "Skill Groups", hint: "Capability categories" },
+    { key: "skill-groups", label: "Themes", hint: "Capability categories" },
     { key: "education", label: "Education", hint: "Degree and institution" },
     { key: "json", label: "Raw JSON", hint: "Full document editor" }
   ];
@@ -2217,32 +2217,35 @@ export function AdminPanel() {
           {activeView === "skill-groups" ? (
             <div className={styles.panelStack}>
               <SectionPanel
-                title="Skill Groups"
+                title="Themes"
                 actions={
                   <button
                     className={styles.smallButton}
                     type="button"
                     onClick={() =>
                       updateContent((draft) => {
-                        draft.skillGroups.push(createEmptySkillGroup());
+                        if (!draft.profile.skillGroups) {
+                          draft.profile.skillGroups = [];
+                        }
+                        draft.profile.skillGroups.push(createEmptySkillGroup());
                       })
                     }
                   >
-                    Add Group
+                    Add Theme
                   </button>
                 }
               >
                 <div className={styles.cardStack}>
-                  {content.skillGroups.map((group, index) => (
+                  {(content.profile.skillGroups || []).map((group, index) => (
                     <article key={`skill-group-${index}`} className={styles.itemCard}>
                       <div className={styles.cardToolbar}>
-                        <strong>{group.category || `Group ${index + 1}`}</strong>
+                        <strong>{group.category || `Theme ${index + 1}`}</strong>
                         <button
                           className={styles.deleteButton}
                           type="button"
                           onClick={() =>
                             updateContent((draft) => {
-                              draft.skillGroups.splice(index, 1);
+                              draft.profile.skillGroups.splice(index, 1);
                             })
                           }
                         >
@@ -2250,8 +2253,8 @@ export function AdminPanel() {
                         </button>
                       </div>
                       <div className={styles.grid}>
-                        <Field label="Category" value={group.category} onChange={(value) => updateContent((draft) => { draft.skillGroups[index].category = value; })} />
-                        <TagField className={styles.fullWidth} label="Items" items={group.items} placeholder="Add skill and press Enter" onChange={(items) => updateContent((draft) => { draft.skillGroups[index].items = items; })} />
+                        <Field label="Title" value={group.category} onChange={(value) => updateContent((draft) => { draft.profile.skillGroups[index].category = value; })} />
+                        <TagField className={styles.fullWidth} label="Items" items={group.items} placeholder="Add item and press Enter" onChange={(items) => updateContent((draft) => { draft.profile.skillGroups[index].items = items; })} />
                       </div>
                     </article>
                   ))}
