@@ -1,6 +1,3 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
 import { ProjectGalleryPreview } from "@/components/ProjectGalleryPreview";
 import { SectionRailHint } from "@/components/SectionRailHint";
@@ -39,21 +36,8 @@ export function ProjectsSection({
   cardLayout = "sideBySide",
   stackOnMobile = false
 }: ProjectsSectionProps) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
   const projectCopy = [section.description, section.guide].filter(Boolean).join(" ");
   const isStackedLayout = cardLayout === "stacked";
-
-  const handleScrollNext = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-
-    const maxScrollLeft = el.scrollWidth - el.clientWidth;
-    if (el.scrollLeft >= maxScrollLeft - 15) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
-    } else {
-      el.scrollBy({ left: 600, behavior: "smooth" });
-    }
-  };
 
   return (
     <section className={styles.section} id="projects">
@@ -72,10 +56,9 @@ export function ProjectsSection({
           <SectionRailHint label="Project snapshots" />
         ) : null}
 
-        <div className={styles.projectsScrollerWrapper}>
-          <div ref={scrollerRef} className={`${styles.projectsScroller} ${styles.projectsGrid}`}>
-            <div
-              className={`${styles.projectsRail} ${
+        <div className={`${styles.projectsScroller} ${styles.projectsGrid}`}>
+          <div
+            className={`${styles.projectsRail} ${
                 isStackedLayout
                   ? styles.projectsRailStacked
                   : stackOnMobile
@@ -205,20 +188,6 @@ export function ProjectsSection({
             })}
           </div>
         </div>
-
-        {!isStackedLayout && !stackOnMobile && projects.length > 1 && (
-          <button
-            type="button"
-            className={styles.projectsScrollArrow}
-            onClick={handleScrollNext}
-            aria-label="Scroll projects forward"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        )}
-      </div>
 
         {showBrowseAllCta ? (
           <div className={styles.sectionActionRow}>
