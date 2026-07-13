@@ -63,6 +63,6 @@ export const env = {
   s3AccessKeyId: requireInProduction("S3_ACCESS_KEY_ID", process.env.S3_ACCESS_KEY_ID) || "development-only-key",
   s3SecretAccessKey:
     requireInProduction("S3_SECRET_ACCESS_KEY", process.env.S3_SECRET_ACCESS_KEY) || "development-only-secret",
-  s3BucketName: process.env.S3_BUCKET_NAME ?? "portfolio",
+  s3BucketName: process.env.S3_BUCKET_NAME ?? "surjayan",
   s3PublicUrl: requireInProduction("S3_PUBLIC_URL", process.env.S3_PUBLIC_URL) || "http://localhost:5001"
 };
