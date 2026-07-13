@@ -4128,12 +4128,12 @@
 
 .heroSkillsContainer {
   display: grid;
-  gap: 1rem;
+  gap: 1.45rem;
 }
 
 .heroSkillGroup {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 .heroSkillCategory {
@@ -4147,7 +4147,7 @@
 .heroSkillChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.58rem;
 }
 
 .heroSkillChip {
