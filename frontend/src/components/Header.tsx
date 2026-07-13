@@ -91,10 +91,31 @@ export function Header({ currentPath, homeLabel, brandCaption, ctaLabel, drawerF
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.brandBlock}>
-            <Link className={styles.brand} href="/">
-              Surjayan Jati
+            <Link className={styles.brandLogo} href="/" aria-label="Home">
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 40 40"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  width="40"
+                  height="40"
+                  rx="10"
+                  fill="var(--tag-bg)"
+                  stroke="var(--card-border)"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M26 13.5H18C15.2 13.5 13.5 15.2 13.5 18C13.5 20.8 15.2 22 18 22H22C24.8 22 26.5 23.2 26.5 26C26.5 28.8 24.8 30.5 22 30.5H14"
+                  stroke="var(--ink-strong)"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </Link>
-            <span className={styles.brandCaption}>{brandCaption}</span>
           </div>
 
           <nav className={styles.nav} aria-label="Primary">

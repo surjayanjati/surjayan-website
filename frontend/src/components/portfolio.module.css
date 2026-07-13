@@ -81,6 +81,17 @@
   color: var(--ink-soft);
 }
 
+.brandLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease;
+}
+
+.brandLogo:hover {
+  transform: scale(1.06);
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;
