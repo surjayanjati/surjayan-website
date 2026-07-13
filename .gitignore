@@ -4,7 +4,6 @@ node_modules
 .wrangler
 dist
 .DS_Store
-.env
-frontend/.env.production
+.env*
 coverage
 npm-debug.log*
