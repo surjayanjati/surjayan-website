@@ -298,9 +298,8 @@ export function PlanningShowcaseSection({
   return (
     <div className={styles.planningShowcaseSection} aria-labelledby="planning-showcase-title">
       <div className={`${styles.sectionThoughtStrip} ${styles.planningShowcaseThoughtStrip}`}>
-        <span className={styles.sectionThoughtEyebrow}>Before Build</span>
         <blockquote className={styles.planningShowcaseQuote}>
-          <p>{ui.quote}</p>
+          <p>“{ui.quote}”</p>
         </blockquote>
       </div>
 

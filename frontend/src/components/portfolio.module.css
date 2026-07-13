@@ -1016,6 +1016,14 @@
   margin-top: 0.5rem;
 }
 
+.sectionThoughtSingleQuote {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
 .thoughtQuote {
   display: flex;
   flex-direction: column;

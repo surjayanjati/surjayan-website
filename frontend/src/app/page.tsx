@@ -49,14 +49,10 @@ export default async function HomePage() {
           <div className={styles.contentContainer}>
             <div className={styles.sectionThoughtStrip}>
               <span className={styles.sectionThoughtEyebrow}>Delivery Thinking</span>
-              <div className={styles.sectionThoughtQuotes}>
+              <div className={styles.sectionThoughtSingleQuote}>
                 <blockquote className={styles.thoughtQuote}>
                   <span className={styles.quoteText}>“Simple things should be simple, complex things should be possible.”</span>
                   <cite className={styles.quoteAuthor}>— Alan Kay</cite>
-                </blockquote>
-                <blockquote className={styles.thoughtQuote}>
-                  <span className={styles.quoteText}>“Make it work, make it right, make it fast.”</span>
-                  <cite className={styles.quoteAuthor}>— Kent Beck</cite>
                 </blockquote>
               </div>
             </div>
