@@ -1223,21 +1223,21 @@
 .imageLightboxBackdrop {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 1000;
   display: grid;
   place-items: center;
-  padding: clamp(0.85rem, 1.8vw, 1.4rem);
-  background: rgba(7, 7, 7, 0.82);
+  background: rgba(10, 10, 10, 0.95);
   opacity: 0;
   transition: opacity 220ms ease;
+  backdrop-filter: blur(12px);
 }
 
 .imageLightboxPanel {
-  width: min(98vw, 1680px);
-  max-height: min(96vh, 1400px);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 0.9rem;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
   transform: translateY(18px) scale(0.985);
   opacity: 0;
   transition:
@@ -1255,21 +1255,23 @@
 }
 
 .imageLightboxHeader {
-  display: flex;
-  justify-content: flex-end;
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1010;
 }
 
 .imageLightboxClose {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.95rem;
-  height: 2.95rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--cta-text);
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -1278,9 +1280,9 @@
 }
 
 .imageLightboxClose:hover {
-  transform: scale(1.03);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.05);
+  background: rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .imageLightboxClose span {
@@ -1291,20 +1293,23 @@
 }
 
 .imageLightboxBody {
-  display: grid;
-  place-items: center;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
   min-height: 0;
 }
 
 .imageLightboxImage {
   display: block;
+  max-width: 100%;
+  max-height: 100%;
   width: auto;
-  max-width: min(97vw, 104rem);
-  max-height: calc(96vh - 6.6rem);
-  margin: 0 auto;
+  height: auto;
   object-fit: contain;
-  border-radius: 1.35rem;
-  box-shadow: 0 34px 82px rgba(0, 0, 0, 0.38);
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
 .planningShowcaseModalShell {
