@@ -41,9 +41,6 @@ export function Hero({ profile, aboutBio, stats, ui, skillGroups }: HeroProps) {
           <Link className={styles.primaryButton} href="/projects">
             {ui.primaryCta}
           </Link>
-          <Link className={styles.secondaryButton} href="/contact">
-            {ui.secondaryCta}
-          </Link>
         </div>
 
         <div className={styles.heroLinks}>

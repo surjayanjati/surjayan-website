@@ -784,7 +784,13 @@
   background: var(--surface);
 }
 
-.statCard strong,
+.statCard strong {
+  display: block;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  line-height: 1.08;
+  color: var(--ink-body);
+}
+
 .metricCard strong {
   display: block;
   font-size: clamp(1.2rem, 2vw, 1.8rem);
