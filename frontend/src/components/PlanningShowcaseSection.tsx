@@ -202,12 +202,29 @@ function ImageLightboxModal({ item, isOpen, onClose }: ImageLightboxModalProps) 
   );
 }
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  return isMobile;
+}
+
 export function PlanningShowcaseSection({
   items,
   ui,
   sectionIndex,
   sectionLabel
 }: PlanningShowcaseSectionProps) {
+  const isMobile = useIsMobile();
   const [activeItem, setActiveItem] = useState<PlanningShowcaseItem | null>(null);
   const [activeImageItem, setActiveImageItem] = useState<PlanningShowcaseItem | null>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -341,10 +358,13 @@ export function PlanningShowcaseSection({
           const cardHeading = title || projectName;
           const imageAlt = cardHeading || "Planning visual";
 
-          const isLongDescription = item.description.length > 380;
+          const limit = isMobile ? 180 : 380;
+          const sliceVal = isMobile ? 150 : 350;
+
+          const isLongDescription = item.description.length > limit;
           const isExpanded = !!expandedCards[item.id];
           const displayedDescription = isLongDescription && !isExpanded
-            ? `${item.description.slice(0, 350).trim()}...`
+            ? `${item.description.slice(0, sliceVal).trim()}...`
             : item.description;
 
           return (

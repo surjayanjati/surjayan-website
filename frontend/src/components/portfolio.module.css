@@ -3772,7 +3772,7 @@
   }
 
   .planningShowcaseGrid {
-    grid-auto-columns: minmax(20.5rem, 93vw);
+    grid-auto-columns: minmax(18.5rem, 80vw);
     gap: 0.95rem;
     padding: 0.25rem 0.95rem 0.35rem 0;
     scroll-snap-type: x mandatory;
@@ -4371,7 +4371,7 @@
   }
 
   .planningShowcaseGrid {
-    grid-auto-columns: minmax(18.25rem, 93vw);
+    grid-auto-columns: minmax(16.5rem, 78vw);
   }
 
   .planningShowcaseCard {
