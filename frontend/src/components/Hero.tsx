@@ -31,7 +31,7 @@ export function Hero({ profile, aboutBio, stats, ui, skillGroups }: HeroProps) {
       <div className={styles.heroContent}>
         <div className={styles.kickerRow}>
           <span className={styles.kicker}>{profile.title}</span>
-          <span className={styles.heroLocation}>{profile.location}</span>
+          {profile.location ? <span className={styles.heroLocation}>{profile.location}</span> : null}
         </div>
         <h1>{profile.name}</h1>
         <p className={styles.heroSummary}>{profile.summary}</p>

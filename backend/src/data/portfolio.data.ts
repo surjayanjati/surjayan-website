@@ -4,7 +4,7 @@ export const portfolioData: SiteContent = {
   profile: {
     name: "Surjayan Jati",
     title: "Software Developer",
-    location: "India",
+    location: "",
     availability: "Available for product builds, platform work, and modern frontend refreshes.",
     greeting: "Hi, Surjayan Jati here.",
     summary:
