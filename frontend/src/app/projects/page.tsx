@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { PlanningShowcaseSection } from "@/components/PlanningShowcaseSection";
 import { getSiteContent } from "@/lib/api";
 import styles from "@/components/portfolio.module.css";
 
@@ -52,15 +53,23 @@ export default async function ProjectsPage() {
 
         <div className={`${styles.sectionBand} ${styles.highlightBand}`} id="project-library">
           <div className={styles.contentContainer}>
-            <ProjectsSection
-              projects={projects}
-              section={sections.projects}
-              galleryEyebrow={content.ui.projectsSection.galleryEyebrow}
-              caseStudyCta={content.ui.projectsSection.caseStudyCta}
-              browseAllCta={content.ui.projectsSection.browseAllCta}
-              showBrowseAllCta={false}
-              stackOnMobile
-            />
+            <div className={styles.planningProjectsStack}>
+              <PlanningShowcaseSection
+                items={content.planningShowcase}
+                ui={content.ui.planningSection}
+                sectionIndex="02"
+                sectionLabel="Planning"
+              />
+              <ProjectsSection
+                projects={projects}
+                section={sections.projects}
+                galleryEyebrow={content.ui.projectsSection.galleryEyebrow}
+                caseStudyCta={content.ui.projectsSection.caseStudyCta}
+                browseAllCta={content.ui.projectsSection.browseAllCta}
+                showBrowseAllCta={false}
+                stackOnMobile
+              />
+            </div>
           </div>
         </div>
 
