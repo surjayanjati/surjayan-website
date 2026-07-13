@@ -67,8 +67,7 @@ class MediaStorageService {
         Bucket: env.s3BucketName,
         Key: key,
         Body: input.buffer,
-        ContentType: input.contentType,
-        CacheControl: "public, max-age=31536000, immutable"
+        ContentType: input.contentType
       });
 
       await client.send(command);
