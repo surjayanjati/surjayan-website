@@ -5,7 +5,7 @@ import { getApiUrl } from "@/lib/api-base-url";
 async function fetchJson<T>(path: string, fallback: T): Promise<T> {
   try {
     const response = await fetch(getApiUrl(path), {
-      cache: "no-store"
+      next: { revalidate: 60 }
     });
 
     if (!response.ok) {

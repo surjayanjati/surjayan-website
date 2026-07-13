@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   description: "Contact Surjayan Jati for product builds, frontend work, and backend systems."
 };
 
-export const dynamic = "force-dynamic";
 
 export default async function ContactPage() {
   const content = await getSiteContent();

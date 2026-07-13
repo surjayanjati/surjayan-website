@@ -8,7 +8,6 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { getSiteContent } from "@/lib/api";
 import styles from "@/components/portfolio.module.css";
 
-export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const content = await getSiteContent();
@@ -81,6 +80,7 @@ export default async function HomePage() {
           </div>
         </div>
 
+        {/* Commented out About Us section as requested
         <div className={styles.sectionBand}>
           <div className={styles.contentContainer}>
             <div className={styles.sectionThoughtStrip}>
@@ -95,6 +95,7 @@ export default async function HomePage() {
             <AboutSection section={sections.about} />
           </div>
         </div>
+        */}
 
         <div className={`${styles.sectionBand} ${styles.contactBand}`}>
           <div className={styles.contentContainer}>

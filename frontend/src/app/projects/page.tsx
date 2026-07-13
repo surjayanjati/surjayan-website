@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   description: "Detailed project pages and case studies for Surjayan Jati's product and platform work."
 };
 
-export const dynamic = "force-dynamic";
 
 export default async function ProjectsPage() {
   const content = await getSiteContent();
