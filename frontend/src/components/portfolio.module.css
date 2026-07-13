@@ -4961,3 +4961,32 @@
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+
+.expandButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  margin: 0.75rem 0 0.5rem 1rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.expandButton:hover {
+  color: var(--ink-strong);
+}
+
+.expandIcon {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 200ms ease;
+}
+
+.expandIconExpanded {
+  transform: rotate(180deg);
+}
