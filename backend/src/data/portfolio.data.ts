@@ -101,7 +101,7 @@ export const portfolioData: SiteContent = {
       eyebrow: "Contact",
       title: "A straightforward way to continue the conversation.",
       description:
-        "Reach out for full-stack product work, frontend modernization, backend systems, or collaborative engineering roles.",
+        "Reach out to discuss building end-to-end systems—from clean database schemas and worker queues to performant, responsive interfaces designed for long-term production stability.",
       guide: "You can use the form or contact links below."
     }
   },

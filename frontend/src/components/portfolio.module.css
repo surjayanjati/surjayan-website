@@ -3338,10 +3338,10 @@
 }
 
 .footerHeading {
-  max-width: 15ch;
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  max-width: 25ch;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .footerCopy,
