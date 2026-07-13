@@ -15,9 +15,9 @@ export default async function ProjectsPage() {
   const content = await getSiteContent();
   const { sections, projects } = content;
   const introCards = content.ui.projectsPage.metrics ?? [
-    { label: "Selected Work", value: `${projects.length} case studies` },
+    { label: "Selected Work", value: `${projects.length} projects` },
     { label: "Coverage", value: "Product, frontend, backend" },
-    { label: "Approach", value: "Case studies with clear build context" }
+    { label: "Approach", value: "Production systems with clear build context" }
   ];
 
   return (

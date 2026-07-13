@@ -83,10 +83,10 @@ export const fallbackPortfolio: SiteContent = {
     projects: {
       index: "03",
       eyebrow: "Projects",
-      title: "Case studies that show how I build product systems, not just isolated screens or endpoints.",
+      title: "Production systems and features I have built or managed.",
       description:
-        "Each project page goes deeper into the problem, delivery approach, and the systems behind the outcome.",
-      guide: "Open any project to see the full breakdown."
+        "These projects show the backend systems, APIs, and interfaces I owned or contributed to.",
+      guide: "Open any project to see what I handled."
     },
     skills: {
       index: "05",
@@ -506,13 +506,13 @@ export const fallbackPortfolio: SiteContent = {
     },
     projectsSection: {
       galleryEyebrow: "Mobile Product Views",
-      caseStudyCta: "Open Case Study",
+      caseStudyCta: "View Details",
       browseAllCta: "Browse All Project Pages"
     },
     planningSection: {
       quote: "\"The cleanest builds usually begin as clear diagrams, thoughtful trade-offs, and decisions made before the first line of code.\"",
       eyebrow: "Planning Before Build",
-      title: "70% planning, 30% code. Defining clear architecture before writing a single line.",
+      title: "Design first, code second. Structuring clear architecture before writing a single line.",
       description:
         "These snapshots show how I think through flows, architecture, sequencing, and delivery decisions early so the build phase moves faster with less rework."
     },
