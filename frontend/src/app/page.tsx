@@ -74,6 +74,17 @@ export default async function HomePage() {
                 sectionIndex="02"
                 sectionLabel="Planning"
               />
+
+              <div className={styles.sectionThoughtStrip} style={{ margin: "2rem auto" }}>
+                <span className={styles.sectionThoughtEyebrow}>Build Thinking</span>
+                <div className={styles.sectionThoughtSingleQuote}>
+                  <blockquote className={styles.thoughtQuote}>
+                    <span className={styles.quoteText}>“Make it work, make it right, make it fast.”</span>
+                    <cite className={styles.quoteAuthor}>— Kent Beck</cite>
+                  </blockquote>
+                </div>
+              </div>
+
               <ProjectsSection
                 projects={content.projects}
                 section={sections.projects}
@@ -86,22 +97,19 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Commented out About Us section as requested
         <div className={styles.sectionBand}>
           <div className={styles.contentContainer}>
             <div className={styles.sectionThoughtStrip}>
-              <span className={styles.sectionThoughtEyebrow}>Build Thinking</span>
-              <p>{sectionThoughts.about}</p>
+              <span className={styles.sectionThoughtEyebrow}>Code Thinking</span>
+              <div className={styles.sectionThoughtSingleQuote}>
+                <blockquote className={styles.thoughtQuote}>
+                  <span className={styles.quoteText}>“Any fool can write code that a computer can understand. Good programmers write code that humans can understand.”</span>
+                  <cite className={styles.quoteAuthor}>— Martin Fowler</cite>
+                </blockquote>
+              </div>
             </div>
           </div>
         </div>
-
-        <div className={`${styles.sectionBand} ${styles.aboutBand}`}>
-          <div className={styles.contentContainer}>
-            <AboutSection section={sections.about} />
-          </div>
-        </div>
-        */}
 
         <div className={`${styles.sectionBand} ${styles.contactBand}`}>
           <div className={styles.contentContainer}>

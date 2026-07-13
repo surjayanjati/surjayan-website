@@ -60,6 +60,17 @@ export default async function ProjectsPage() {
                 sectionIndex="02"
                 sectionLabel="Planning"
               />
+
+              <div className={styles.sectionThoughtStrip} style={{ margin: "2rem auto" }}>
+                <span className={styles.sectionThoughtEyebrow}>Build Thinking</span>
+                <div className={styles.sectionThoughtSingleQuote}>
+                  <blockquote className={styles.thoughtQuote}>
+                    <span className={styles.quoteText}>“Make it work, make it right, make it fast.”</span>
+                    <cite className={styles.quoteAuthor}>— Kent Beck</cite>
+                  </blockquote>
+                </div>
+              </div>
+
               <ProjectsSection
                 projects={projects}
                 section={sections.projects}
