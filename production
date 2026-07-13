@@ -1,0 +1,12 @@
+NODE_ENV=production
+MONGODB_DB_NAME=surjayan
+MONGODB_URI=mongodb+srv://surjayan:darkknight0007@cluster0.78ui3i9.mongodb.net/?appName=Cluster0
+ADMIN_EMAIL=surjojati@gmail.com
+ADMIN_PASSWORD=darkknight@0007
+ADMIN_TOKEN_SECRET=my-vercel-secret-key
+S3_ENDPOINT=https://daodlmhjfxasqlhhuyix.storage.supabase.co/storage/v1/s3
+S3_REGION=ap-northeast-2
+S3_ACCESS_KEY_ID=40a82af4286fed48d7ac38984a022f9c
+S3_SECRET_ACCESS_KEY=cc46e8d2b583c2d6392875287ed7e9896905f18bebf7a82762c7778b73de47a1
+S3_BUCKET_NAME=portfolio
+S3_PUBLIC_URL=https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/portfolio
