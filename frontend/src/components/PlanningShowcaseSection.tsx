@@ -137,17 +137,6 @@ export function PlanningShowcaseSection({
                     sizes="(max-width: 780px) 100vw, (max-width: 1180px) 58vw, 36vw"
                     className={styles.planningShowcaseImage}
                   />
-                  <span className={styles.planningShowcaseImageHint} aria-hidden="true">
-                    <svg viewBox="0 0 20 20" fill="none" role="presentation">
-                      <path
-                        d="M7 3H3v4M13 3h4v4M17 13v4h-4M3 13v4h4"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
                 </div>
               </button>
 

@@ -360,18 +360,18 @@ export const fallbackPortfolio: SiteContent = {
     {
       id: "planning-reshop-flow",
       projectName: "Reshope Fitness Platform",
-      title: "Flow diagrams before feature branching",
+      title: "Solving Reshape Multi-modal Architecture",
       description:
-        "Mapped the trainer, user, and reporting touchpoints first so backend endpoints and UI states were aligned before implementation started.",
-      imageSrc: "/main.jpeg"
+        "Designed a shared-modal repository released as a GitHub package to resolve sync issues between support-backend and nutribook-backend, reducing redundancy and tracking errors.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/reshape-multimodal.jpg"
     },
     {
       id: "planning-ai-reports",
       projectName: "AI Weekly Reports Engine",
-      title: "Report orchestration and output planning",
+      title: "AI weekly report generation and sending flow",
       description:
-        "Outlined the queue flow, data checkpoints, and output stages ahead of coding so the weekly reporting system had a stable backbone from day one.",
-      imageSrc: "/main.jpeg"
+        "Outlined the Azure Functions trigger orchestration, data pulling from MongoDB, OpenAI API integrations, chart generation, and storage flow before execution.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/ai-weekly-report-flow.jpg"
     },
     {
       id: "planning-automation",
@@ -512,7 +512,7 @@ export const fallbackPortfolio: SiteContent = {
     planningSection: {
       quote: "\"The cleanest builds usually begin as clear diagrams, thoughtful trade-offs, and decisions made before the first line of code.\"",
       eyebrow: "Planning Before Build",
-      title: "Project planning artifacts that made delivery sharper before implementation even started.",
+      title: "70% planning, 30% code. Defining clear architecture before writing a single line.",
       description:
         "These snapshots show how I think through flows, architecture, sequencing, and delivery decisions early so the build phase moves faster with less rework."
     },
