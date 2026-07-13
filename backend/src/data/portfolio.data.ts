@@ -34,7 +34,7 @@ export const portfolioData: SiteContent = {
     skillGroups: [
       {
         category: "Frontend Craft",
-        items: ["React", "Next.js", "Redux"]
+        items: ["React", "Next.js", "Redux", "Microfrontend"]
       },
       {
         category: "Backend Systems",
@@ -46,23 +46,25 @@ export const portfolioData: SiteContent = {
           "MongoDB",
           "SQL",
           "Azure Functions",
-          "Queues"
+          "Serverless Architecture"
         ]
       },
       {
-        category: "Cloud Delivery",
+        category: "Cloud Work",
         items: [
           "Azure Deployment",
-          "AWS Deployment",
-          "Amazon S3",
-          "Blob Storage",
-          "CI/CD",
-          "GitHub Actions"
+          "Azure Storage",
+          "Azure queue",
+          "ACA",
+          "S3",
+          "EC2",
+          "Azure Service Bus",
+          "Azure Pub Sub"
         ]
       },
       {
-        category: "Shipping Work",
-        items: ["Firebase", "RabbitMQ", "Play Store", "App Store"]
+        category: "Tools",
+        items: ["Firebase", "Redis", "Rabbitmq", "Docker", "Expo"]
       }
     ]
   },
