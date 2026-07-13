@@ -4596,11 +4596,11 @@
 .modalFrame {
   position: relative;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  width: 90vw;
-  max-width: 82rem;
-  height: 82vh;
-  max-height: 48rem;
+  grid-template-columns: 1.65fr 1fr;
+  width: 95vw;
+  max-width: 92rem;
+  height: 90vh;
+  max-height: 56rem;
   background: var(--surface-strong);
   border: 1px solid var(--card-border);
   border-radius: 1.85rem;
@@ -4667,7 +4667,7 @@
 .modalImage {
   object-fit: contain;
   object-position: center;
-  padding: 1.5rem;
+  padding: 0.5rem;
 }
 
 /* Modal Right (Content) */
@@ -4773,8 +4773,8 @@
 @media (max-width: 780px) {
   .modalFrame {
     grid-template-columns: 1fr;
-    grid-template-rows: 18rem auto;
-    height: 88vh;
+    grid-template-rows: 24rem auto;
+    height: 92vh;
     max-height: none;
     width: 95vw;
     border-radius: 1.35rem;
