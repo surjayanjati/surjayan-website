@@ -4854,3 +4854,104 @@
     line-height: 1.75;
   }
 }
+
+/* Lightbox Modal (Only Image Preview) */
+.lightboxBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  background: rgba(8, 8, 8, 0.93);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  cursor: zoom-out;
+}
+
+.lightboxBackdropActive {
+  opacity: 1;
+}
+
+.lightboxCloseButton {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 10010;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.lightboxCloseButton:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.lightboxCloseButton svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lightboxFrame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 95vw;
+  height: 86vh;
+  max-width: 95rem;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.lightboxFrameActive {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.lightboxImageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.lightboxImage {
+  object-fit: contain;
+  object-position: center;
+}
+
+.lightboxCaption {
+  margin-top: 1.25rem;
+  text-align: center;
+  padding: 0.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  max-width: 80%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.lightboxCaption h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
