@@ -121,7 +121,6 @@ export function Header({ currentPath, homeLabel, brandCaption, ctaLabel, drawerF
             aria-label={isDrawerOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setIsDrawerOpen((current) => !current)}
           >
-            <span className={styles.mobileMenuButtonLabel}>Menu</span>
             <span className={styles.mobileMenuIcon} aria-hidden="true">
               <span className={isDrawerOpen ? styles.mobileMenuLineOpenTop : styles.mobileMenuLine} />
               <span className={isDrawerOpen ? styles.mobileMenuLineHidden : styles.mobileMenuLine} />
