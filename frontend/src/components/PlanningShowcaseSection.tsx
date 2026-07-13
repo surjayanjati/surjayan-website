@@ -396,7 +396,13 @@ export function PlanningShowcaseSection({
                       <button
                         type="button"
                         className={styles.readMoreButton}
-                        onClick={() => toggleExpand(item.id)}
+                        onClick={() => {
+                          if (isMobile) {
+                            setActiveItem(item);
+                          } else {
+                            toggleExpand(item.id);
+                          }
+                        }}
                       >
                         {isExpanded ? "Show less" : "see more..."}
                       </button>
