@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroUiContent, Profile } from "@/types/portfolio";
+import { HeroUiContent, Profile, SkillGroup } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
 
 interface HeroProps {
@@ -8,6 +8,7 @@ interface HeroProps {
   aboutBio: string[];
   stats: Array<{ label: string; value: string }>;
   ui: HeroUiContent;
+  skillGroups: SkillGroup[];
 }
 
 const iconMap: Record<string, string> = {
@@ -21,7 +22,7 @@ const iconMap: Record<string, string> = {
     "M12 3.75a8.25 8.25 0 0 0-2.61 16.08c.41.08.56-.18.56-.4v-1.4c-2.27.5-2.75-.96-2.75-.96-.37-.94-.9-1.19-.9-1.19-.74-.5.05-.49.05-.49.82.06 1.24.84 1.24.84.73 1.24 1.91.88 2.38.67.07-.53.29-.88.52-1.08-1.81-.2-3.71-.9-3.71-4.03 0-.89.32-1.61.84-2.18-.08-.2-.36-1.02.08-2.12 0 0 .68-.22 2.22.83A7.7 7.7 0 0 1 12 7.7c.68 0 1.37.09 2.01.27 1.54-1.05 2.22-.83 2.22-.83.44 1.1.16 1.92.08 2.12.52.57.84 1.29.84 2.18 0 3.14-1.91 3.82-3.73 4.02.3.26.57.76.57 1.53v2.27c0 .22.15.48.57.4A8.25 8.25 0 0 0 12 3.75"
 };
 
-export function Hero({ profile, aboutBio, stats, ui }: HeroProps) {
+export function Hero({ profile, aboutBio, stats, ui, skillGroups }: HeroProps) {
   const contactLinks = profile.links.filter((link) => ["Email", "Phone"].includes(link.label));
   const socialLinks = profile.links.filter((link) => ["LinkedIn", "GitHub"].includes(link.label));
 
@@ -102,19 +103,23 @@ export function Hero({ profile, aboutBio, stats, ui }: HeroProps) {
             />
           </div>
         </div>
-        <div className={styles.heroPanelContent}>
-          <p className={styles.heroPanelLead}>{ui.panelLead}</p>
-          {aboutBio.slice(0, 1).map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        <div className={styles.heroMiniList}>
-          {ui.panelCards.map((item) => (
-            <div key={item.label} className={styles.heroMiniCard}>
-              <span>{item.label}</span>
-              <strong>{item.value}</strong>
-            </div>
-          ))}
+        
+        <div className={styles.heroSkillsSection}>
+          <h3 className={styles.heroSkillsTitle}>Core Expertise</h3>
+          <div className={styles.heroSkillsContainer}>
+            {skillGroups.map((group) => (
+              <div key={group.category} className={styles.heroSkillGroup}>
+                <span className={styles.heroSkillCategory}>{group.category}</span>
+                <div className={styles.heroSkillChips}>
+                  {group.items.map((skill) => (
+                    <span key={skill} className={styles.heroSkillChip}>
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </aside>
     </section>

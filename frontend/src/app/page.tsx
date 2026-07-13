@@ -40,6 +40,7 @@ export default async function HomePage() {
               aboutBio={sections.about.bio ?? []}
               stats={stats}
               ui={content.ui.homeHero}
+              skillGroups={content.skillGroups}
             />
           </div>
         </div>
