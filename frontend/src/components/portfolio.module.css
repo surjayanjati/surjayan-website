@@ -3834,7 +3834,7 @@
   }
 
   .heroContactLinks a span {
-    font-size: 0.58rem;
+    display: none;
   }
 
   .heroContactLinks a strong:last-child {
