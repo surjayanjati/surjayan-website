@@ -143,16 +143,16 @@
 }
 
 .mobileMenuButton {
-  width: 3.2rem;
-  height: 3.2rem;
-  border: 1px solid var(--card-border);
-  border-radius: 999px;
-  background: var(--surface-strong);
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: transparent;
   color: var(--ink-strong);
   align-items: center;
   justify-content: center;
   justify-self: end;
-  box-shadow: 0 16px 32px var(--nav-active-bg);
+  box-shadow: none;
+  padding: 0;
 }
 
 .mobileMenuButtonLabel {
@@ -4222,11 +4222,7 @@
     line-height: 1.35;
   }
 
-  .mobileMenuButton {
-    min-height: 3rem;
-    padding: 0 0.85rem;
-    gap: 0.6rem;
-  }
+
 
   .mobileDrawer,
   .mobileDrawerOpen {
