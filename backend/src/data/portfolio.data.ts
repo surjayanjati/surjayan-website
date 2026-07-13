@@ -163,6 +163,7 @@ export const portfolioData: SiteContent = {
       ],
       achievements: [
         "Worked closely with leadership on product planning, backend architecture, and delivery strategy.",
+        "Engineered downstream conversion tracking pipelines integrating Meta Conversions API (CAPI), mapping trial conversions back to ad-attributions to optimize ad-targeting scopes, helping scale organizational revenue by up to 3x.",
         "Built APIs for campaigns, lead automation, payments, uploads, AI meal logging, and WhatsApp integrations.",
         "Shipped responsive web applications with React, implementing global state management and asynchronous store actions with Redux and Redux Thunk.",
         "Supported push notifications, release workflows, and production deployments across mobile stores.",
