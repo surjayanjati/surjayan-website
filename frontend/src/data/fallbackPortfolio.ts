@@ -358,28 +358,28 @@ export const fallbackPortfolio: SiteContent = {
   ],
   planningShowcase: [
     {
-      id: "planning-reshop-flow",
-      projectName: "Reshope Fitness Platform",
-      title: "Solving Reshape Multi-modal Architecture",
-      description:
-        "**What it's about:**\nSolving a multi-modal sync architecture issue between support-backend and nutribook-backend.\n\n**What we changed:**\n• Extracted duplicate schemas/types into a shared repository.\n• Packaged it as a private GitHub packages repository.\n\n**How it improved:**\n• Eliminated API sync schema redundancy.\n• Reduced data tracking errors during releases.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/reshape-multimodal.jpg"
-    },
-    {
       id: "planning-ai-reports",
-      projectName: "AI Weekly Reports Engine",
-      title: "AI weekly report generation and sending flow",
+      projectName: "Weekly Reports Engine",
+      title: "Reshape AI weekly report generation and sending flow",
       description:
-        "**What it's about:**\nOrchestrating Azure Functions for the weekly user report engine.\n\n**What we changed:**\n• Set up event-driven database queries from MongoDB.\n• Integrated OpenAI API for custom report copy.\n• Generated custom visual charts on the fly.\n\n**How it improved:**\n• Completely automated the report creation from start to finish.\n• Optimized storage usage with Supabase S3 storage.",
+        "**What it's about:**\nBuilding a fully automated system to handle weekly user reports from start to finish, eliminating slow and error-prone manual data gathering and spreadsheet tasks.\n\n**What we changed:**\n• Created a cloud-based system that monitors data changes and aggregates metrics dynamically.\n• Automated weekly data consolidation workflows.\n\n**How it improved:**\n• Eliminated manual data gathering completely.\n• Prevented human error and accelerated delivery cycles.",
       imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/ai-weekly-report-flow.jpg"
     },
     {
-      id: "planning-automation",
-      projectName: "Workflow Automation Platform",
-      title: "Architecture sketches for service boundaries",
+      id: "planning-notifications",
+      projectName: "Notification Engine",
+      title: "Scalable Notification Processing and Delivery Flow",
       description:
-        "**What it's about:**\nSketches of architecture boundaries before building features.\n\n**What we changed:**\n• Defined strict service boundaries and interfaces.\n• Clarified data passing paths between modules.\n\n**How it improved:**\n• Prevented modular leaks in the database layer.\n• Saved days of coding time by identifying API bottlenecks early.",
+        "**What it's about:**\nHandling high-volume notification traffic reliably at scale without causing latency or server failure.\n\n**What we changed:**\n• Introduced queues to collect, prioritize, and distribute notification requests.\n• Separated processing pipelines for premium and non-premium users.\n• Batched tasks and processed them via dedicated background workers.\n• Implemented delivery status tracking, logging, and retry mechanisms.\n\n**How it improved:**\n• Allowed the system to send millions of notifications efficiently.\n• Prevented server overload and maintained consistent platform performance.\n• Enabled seamless recovery from temporary downstream delivery failures.",
       imageSrc: "/main.jpeg"
+    },
+    {
+      id: "planning-reshop-flow",
+      projectName: "Reshape Fitness Platform",
+      title: "Solving Reshape Multi-modal Architecture",
+      description:
+        "**What it's about:**\nResolving data model sync issues between support-backend and nutribook-backend.\n\n**What we changed:**\n• Extracted overlapping data models into a unified, shared repository.\n• Distributed and maintained the schemas as a versioned private GitHub package.\n\n**How it improved:**\n• Eliminated duplicate type definitions across service boundaries.\n• Reduced code redundancy and prevented tracking errors during deployments.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/reshape-multimodal.jpg"
     },
     {
       id: "planning-release",
