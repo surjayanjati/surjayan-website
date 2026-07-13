@@ -972,7 +972,7 @@
   border-radius: 1.45rem;
   border: 1px solid var(--card-border);
   background:
-    radial-gradient(circle at top left, rgba(255, 209, 102, 0.14), transparent 34%),
+    radial-gradient(circle at top left, rgba(255, 209, 102, 0.08), transparent 34%),
     linear-gradient(180deg, var(--surface-strong), var(--surface));
   box-shadow: 0 16px 34px var(--tag-bg);
   text-align: center;
@@ -1006,6 +1006,50 @@
   line-height: 1.75;
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+.sectionThoughtQuotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+.thoughtQuote {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+}
+
+.quoteText {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.quoteAuthor {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .sectionThoughtQuotes {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
 }
 
 .sectionRailHint {
