@@ -1203,7 +1203,26 @@
   gap: 0.8rem;
   align-content: start;
   padding-top: 1.2rem;
-  padding-right: 0.35rem;
+  padding-right: 0.5rem;
+  max-height: 27rem;
+  overflow-y: auto;
+}
+
+.planningShowcaseCardCopy::-webkit-scrollbar {
+  width: 5px;
+}
+
+.planningShowcaseCardCopy::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.planningShowcaseCardCopy::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 99px;
+}
+
+.planningShowcaseCardCopy::-webkit-scrollbar-thumb:hover {
+  background: var(--line);
 }
 
 .planningShowcaseCardCopy h3 {
@@ -1218,6 +1237,23 @@
   color: var(--ink-body);
   font-size: 1rem;
   line-height: 1.82;
+}
+
+.readMoreButton {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-left: 0.25rem;
+  color: var(--ink-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: opacity 150ms ease;
+}
+
+.readMoreButton:hover {
+  opacity: 0.75;
 }
 
 .imageLightboxBackdrop {

@@ -33,6 +33,7 @@ export function PlanningShowcaseSection({
   const [activeItem, setActiveItem] = useState<PlanningShowcaseItem | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [isModalActive, setIsModalActive] = useState(false);
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
   const closeTimeoutRef = useRef<number | null>(null);
 
   function closePreview() {
@@ -41,6 +42,13 @@ export function PlanningShowcaseSection({
       setActiveItem(null);
       closeTimeoutRef.current = null;
     }, 220);
+  }
+
+  function toggleExpand(id: string) {
+    setExpandedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
   }
 
   useEffect(() => {
@@ -121,6 +129,12 @@ export function PlanningShowcaseSection({
           const cardHeading = title || projectName;
           const imageAlt = cardHeading || "Planning visual";
 
+          const isLongDescription = item.description.length > 135;
+          const isExpanded = !!expandedCards[item.id];
+          const displayedDescription = isLongDescription && !isExpanded
+            ? `${item.description.slice(0, 120).trim()}...`
+            : item.description;
+
           return (
             <article key={item.id} className={styles.planningShowcaseCard}>
               <button
@@ -142,7 +156,20 @@ export function PlanningShowcaseSection({
 
               <div className={styles.planningShowcaseCardCopy}>
                 {cardHeading ? <h3>{cardHeading}</h3> : null}
-                {item.description.trim() ? <p>{item.description}</p> : null}
+                {item.description.trim() ? (
+                  <p>
+                    {displayedDescription}{" "}
+                    {isLongDescription && (
+                      <button
+                        type="button"
+                        className={styles.readMoreButton}
+                        onClick={() => toggleExpand(item.id)}
+                      >
+                        {isExpanded ? "Show less" : "see more..."}
+                      </button>
+                    )}
+                  </p>
+                ) : null}
               </div>
             </article>
           );
