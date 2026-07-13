@@ -4609,33 +4609,37 @@
     border: 0;
     box-shadow: none;
     min-height: 0;
-    padding: 0.25rem 0;
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem;
+    padding: 0.35rem 0;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.65rem;
     align-items: center;
+  }
+
+  .footerLinks a::after {
+    content: "→";
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    justify-self: end;
   }
 
   .footerIcon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.15rem;
-    height: 1.15rem;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
+    width: 1.85rem;
+    height: 1.85rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: var(--ink-strong);
     margin: 0;
   }
 
   .footerIcon svg {
-    display: none;
-  }
-
-  .footerIcon::before {
-    content: "→";
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--ink-soft);
+    display: block;
+    width: 0.95rem;
+    height: 0.95rem;
   }
 
   .footerShellCompact .footerMeta,
