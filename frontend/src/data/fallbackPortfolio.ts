@@ -362,7 +362,7 @@ export const fallbackPortfolio: SiteContent = {
       projectName: "Reshope Fitness Platform",
       title: "Solving Reshape Multi-modal Architecture",
       description:
-        "Designed a shared-modal repository released as a GitHub package to resolve sync issues between support-backend and nutribook-backend, reducing redundancy and tracking errors.",
+        "**What it's about:**\nSolving a multi-modal sync architecture issue between support-backend and nutribook-backend.\n\n**What we changed:**\n• Extracted duplicate schemas/types into a shared repository.\n• Packaged it as a private GitHub packages repository.\n\n**How it improved:**\n• Eliminated API sync schema redundancy.\n• Reduced data tracking errors during releases.",
       imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/reshape-multimodal.jpg"
     },
     {
@@ -370,7 +370,7 @@ export const fallbackPortfolio: SiteContent = {
       projectName: "AI Weekly Reports Engine",
       title: "AI weekly report generation and sending flow",
       description:
-        "Outlined the Azure Functions trigger orchestration, data pulling from MongoDB, OpenAI API integrations, chart generation, and storage flow before execution.",
+        "**What it's about:**\nOrchestrating Azure Functions for the weekly user report engine.\n\n**What we changed:**\n• Set up event-driven database queries from MongoDB.\n• Integrated OpenAI API for custom report copy.\n• Generated custom visual charts on the fly.\n\n**How it improved:**\n• Completely automated the report creation from start to finish.\n• Optimized storage usage with Supabase S3 storage.",
       imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/ai-weekly-report-flow.jpg"
     },
     {
@@ -378,7 +378,7 @@ export const fallbackPortfolio: SiteContent = {
       projectName: "Workflow Automation Platform",
       title: "Architecture sketches for service boundaries",
       description:
-        "Defined how modules should talk to each other before writing services, which made the final backend architecture much easier to scale and maintain.",
+        "**What it's about:**\nSketches of architecture boundaries before building features.\n\n**What we changed:**\n• Defined strict service boundaries and interfaces.\n• Clarified data passing paths between modules.\n\n**How it improved:**\n• Prevented modular leaks in the database layer.\n• Saved days of coding time by identifying API bottlenecks early.",
       imageSrc: "/main.jpeg"
     },
     {
@@ -386,7 +386,7 @@ export const fallbackPortfolio: SiteContent = {
       projectName: "Release and Delivery Workstreams",
       title: "Decision boards that reduced rework",
       description:
-        "Used planning boards to compare implementation options early, helping product and engineering move into delivery with fewer late-stage changes.",
+        "**What it's about:**\nUsing decision boards and design specs during planning.\n\n**What we changed:**\n• Drafted explicit specs comparing tech approaches before coding.\n• Aligned product and engineering stakeholders on choices.\n\n**How it improved:**\n• Cut down late-stage revision requests by more than half.\n• Accelerated shipping times by setting clear objectives.",
       imageSrc: "/main.jpeg"
     }
   ],

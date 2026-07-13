@@ -1232,11 +1232,21 @@
   letter-spacing: -0.02em;
 }
 
-.planningShowcaseCardCopy p {
+.planningShowcaseDescription {
   margin: 0;
   color: var(--ink-body);
   font-size: 1rem;
   line-height: 1.82;
+}
+
+.planningShowcaseDescription strong {
+  color: var(--ink-strong);
+  font-weight: 700;
+}
+
+.planningShowcaseDescription li {
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
 }
 
 .readMoreButton {
@@ -4215,7 +4225,7 @@
   .skillsCopy,
   .contactCopy,
   .planningShowcaseCopy,
-  .planningShowcaseCardCopy p {
+  .planningShowcaseDescription {
     font-size: 0.94rem;
     line-height: 1.68;
   }
