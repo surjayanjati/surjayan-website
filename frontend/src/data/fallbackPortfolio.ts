@@ -526,7 +526,7 @@ export const fallbackPortfolio: SiteContent = {
       browseAllCta: "Browse All Project Pages"
     },
     planningSection: {
-      quote: "The first step is to make it work. Then you optimize, then you scale.",
+      quote: "The first thing that engineers try to do is make it work. And then when you make it work, you optimize.",
       eyebrow: "",
       title: "",
       description: ""
