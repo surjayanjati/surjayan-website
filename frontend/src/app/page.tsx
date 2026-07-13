@@ -60,21 +60,6 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className={styles.sectionBand}>
-          <div className={styles.contentContainer}>
-            <div className={styles.sectionThoughtStrip}>
-              <span className={styles.sectionThoughtEyebrow}>Build Thinking</span>
-              <p>{sectionThoughts.about}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className={`${styles.sectionBand} ${styles.aboutBand}`}>
-          <div className={styles.contentContainer}>
-            <AboutSection section={sections.about} />
-          </div>
-        </div>
-
         <div className={`${styles.sectionBand} ${styles.highlightBand}`}>
           <div className={styles.contentContainer}>
             <div className={styles.planningProjectsStack}>
@@ -93,6 +78,21 @@ export default async function HomePage() {
                 browseAllCta={content.ui.projectsSection.browseAllCta}
               />
             </div>
+          </div>
+        </div>
+
+        <div className={styles.sectionBand}>
+          <div className={styles.contentContainer}>
+            <div className={styles.sectionThoughtStrip}>
+              <span className={styles.sectionThoughtEyebrow}>Build Thinking</span>
+              <p>{sectionThoughts.about}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className={`${styles.sectionBand} ${styles.aboutBand}`}>
+          <div className={styles.contentContainer}>
+            <AboutSection section={sections.about} />
           </div>
         </div>
 
