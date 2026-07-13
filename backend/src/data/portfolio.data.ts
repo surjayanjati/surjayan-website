@@ -41,13 +41,13 @@ export const portfolioData: SiteContent = {
         "My work sits between product thinking, UI craft, and reliable backend execution.",
       bio: [
         "I enjoy taking an idea from rough product direction into interfaces, APIs, workflows, and production releases that feel considered end to end.",
-        "That usually means combining React or React Native surfaces with Node.js services, cloud queues, storage pipelines, and practical AI-assisted features.",
+        "That usually means combining React surfaces with Node.js services, cloud queues, storage pipelines, and practical AI-assisted features.",
         "I care about clean delivery, maintainable systems, and products that still feel calm and easy to use as they grow."
       ],
       themes: [
         {
           title: "Frontend Craft",
-          items: ["React", "Next.js", "React Native", "Redux"]
+          items: ["React", "Next.js", "Redux"]
         },
         {
           title: "Backend Systems",
@@ -117,7 +117,6 @@ export const portfolioData: SiteContent = {
         "Express.js",
         "REST APIs",
         "React",
-        "React Native",
         "MongoDB",
         "SQL",
         "Firebase",
@@ -129,7 +128,7 @@ export const portfolioData: SiteContent = {
       achievements: [
         "Worked closely with leadership on product planning, backend architecture, and delivery strategy.",
         "Built APIs for campaigns, lead automation, payments, uploads, AI meal logging, and WhatsApp integrations.",
-        "Shipped responsive web and mobile experiences with React, React Native, and Redux.",
+        "Shipped responsive web experiences with React and Redux.",
         "Supported push notifications, release workflows, and production deployments across mobile stores.",
         "Built and maintained backend services and microservices for scalable production workflows.",
         "Managed serverless workflows with Azure Functions, queue-based processing, and cloud storage systems.",
@@ -145,7 +144,6 @@ export const portfolioData: SiteContent = {
       period: "March 2023 - May 2024",
       stack: [
         "React",
-        "React Native",
         "Node.js",
         "Express.js",
         "MongoDB",
@@ -157,7 +155,7 @@ export const portfolioData: SiteContent = {
       ],
       achievements: [
         "Built product features across web and mobile interfaces for the Reshape ecosystem and related internal tools.",
-        "Delivered responsive React and React Native flows focused on onboarding, tracking, and daily user engagement.",
+        "Delivered responsive React flows focused on onboarding, tracking, and daily user engagement.",
         "Worked with backend teams on API integration, data handling, microservices, and production-ready user journeys.",
         "Improved release quality through bug fixing, feature refinement, and close coordination with product stakeholders."
       ]
@@ -393,7 +391,7 @@ export const portfolioData: SiteContent = {
   skillGroups: [
     {
       category: "Frontend",
-      items: ["JavaScript", "TypeScript", "React", "Next.js", "React Native", "Redux"]
+      items: ["JavaScript", "TypeScript", "React", "Next.js", "Redux"]
     },
     {
       category: "Backend",
@@ -482,7 +480,7 @@ export const portfolioData: SiteContent = {
         },
         {
           label: "Primary stack",
-          value: "React, React Native, Node.js, Express.js, Microservices, deployment services"
+          value: "React, Node.js, Express.js, Microservices, deployment services"
         }
       ]
     },

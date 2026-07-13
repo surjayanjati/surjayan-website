@@ -111,8 +111,9 @@
 }
 
 .navLinkActive {
-  color: #ffffff;
-  background: linear-gradient(135deg, #111111, #000000);
+  color: var(--ink-strong);
+  background: rgba(0, 0, 0, 0.08);
+  font-weight: 600;
 }
 
 .headerCta,
@@ -302,8 +303,8 @@
 }
 
 .mobileDrawerLinkActive {
-  background: linear-gradient(135deg, #111111, #000000);
-  color: #ffffff;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--ink-strong);
 }
 
 .mobileDrawerCta {
