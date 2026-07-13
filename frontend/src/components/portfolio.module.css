@@ -4591,22 +4591,55 @@
   }
 
   .footerPageLinks {
-    display: grid;
-    gap: 0.55rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
   }
 
-  .footerPageLinks a,
-  .footerLinks a {
-    min-height: 2.9rem;
-    padding: 0.8rem 0.95rem;
-    border-radius: 1rem;
-    background: var(--surface);
-    border: 1px solid var(--card-border);
-    box-shadow: var(--shadow);
+  .footerPageLinks a {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    min-height: 0;
+    padding: 0.35rem 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-body);
   }
 
   .footerLinks a {
-    gap: 0.7rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    min-height: 0;
+    padding: 0.25rem 0;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .footerIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .footerIcon svg {
+    display: none;
+  }
+
+  .footerIcon::before {
+    content: "→";
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink-soft);
   }
 
   .footerShellCompact .footerMeta,
@@ -4623,9 +4656,7 @@
 
   .projectStoryCard,
   .projectInsightCard,
-  .contactDetailRow,
-  .footerPageLinks a,
-  .footerLinks a {
+  .contactDetailRow {
     border-radius: 1rem;
   }
 
