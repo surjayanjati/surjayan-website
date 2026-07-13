@@ -360,32 +360,32 @@ export const portfolioData: SiteContent = {
       projectName: "Weekly Reports Engine",
       title: "Reshape AI weekly report generation and sending flow",
       description:
-        "**What it's about:**\nBuilding a fully automated system to handle weekly user reports from start to finish, eliminating slow and error-prone manual data gathering and spreadsheet tasks.\n\n**What we changed:**\n• Created a cloud-based system that monitors data changes and aggregates metrics dynamically.\n• Automated weekly data consolidation workflows.\n\n**How it improved:**\n• Eliminated manual data gathering completely.\n• Prevented human error and accelerated delivery cycles.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/ai-weekly-report-flow.jpg"
+        "**What it's about:**\nAutomating the generation and timezone-aware dispatch of personalized fitness and nutrition reports for premium users on Sunday evenings.\n\n**What we changed:**\n• Replaced slow, manual weekly spreadsheet consolidation with a serverless Azure Functions flow.\n• Implemented timezone-aware cron triggers to ensure users receive reports on Sunday night relative to their local region.\n• Configured functions to pull raw weekly logs from MongoDB and push them to OpenAI API to formulate tailored wellness insights.\n• Added a chart generation service to compile visual trend graphics dynamically.\n• Saved generated files as secure JSON/PDF objects in Azure Blob Storage and dispatched them via SMTP mail servers.\n\n**How it improved:**\n• Fully automated the reporting workflow from start to finish, scaling easily to over 5,000 active premium users.\n• Handled transient API failures gracefully by placing tasks in Azure Storage Queues for automatic retries.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-ai-reports/1783960154088-weeklyreport-systemdesing-2.svg"
     },
     {
       id: "planning-notifications",
       projectName: "Notification Engine",
       title: "Scalable Notification Processing and Delivery Flow",
       description:
-        "**What it's about:**\nHandling high-volume notification traffic reliably at scale without causing latency or server failure.\n\n**What we changed:**\n• Introduced queues to collect, prioritize, and distribute notification requests.\n• Separated processing pipelines for premium and non-premium users.\n• Batched tasks and processed them via dedicated background workers.\n• Implemented delivery status tracking, logging, and retry mechanisms.\n\n**How it improved:**\n• Allowed the system to send millions of notifications efficiently.\n• Prevented server overload and maintained consistent platform performance.\n• Enabled seamless recovery from temporary downstream delivery failures.",
-      imageSrc: "/main.jpeg"
+        "**What it's about:**\nDesigning a high-throughput, multi-tenant notification system to process and deliver push notifications to iOS and Android users via Firebase (FCM).\n\n**What we changed:**\n• Set up a Node.js microservice architecture Dockerized for horizontal scaling under heavy traffic spikes.\n• Implemented a multi-database approach: PostgreSQL stores relational configurations, while MongoDB stores the extensive collection of outbox notification history logs.\n• Configured Azure Storage Queues (with built-in message locking) to batch and buffer outbound traffic safely, with direct migration support to Azure Service Bus if message sizes exceed limits.\n• Integrated Firebase Cloud Messaging (FCM) to handle message delivery to client devices, mapping token registries to user profile tables.\n• Created a timezone-aware scheduling engine delivering up to 3 daily automated notification alerts based on custom user preferences.\n\n**How it improved:**\n• Allowed the platform to dispatch millions of push notifications daily without degrading server performance.\n• Provided administrators with real-time analytics dashboards charting delivery metrics and success/failure graphs.\n• Handled push token expirations and device updates automatically to keep the token registry clean.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-notifications/1783960169546-notificationsendersystem-1.svg"
     },
     {
       id: "planning-reshop-flow",
       projectName: "Reshape Fitness Platform",
       title: "Solving Reshape Multi-modal Architecture",
       description:
-        "**What it's about:**\nResolving data model sync issues between support-backend and nutribook-backend.\n\n**What we changed:**\n• Extracted overlapping data models into a unified, shared repository.\n• Distributed and maintained the schemas as a versioned private GitHub package.\n\n**How it improved:**\n• Eliminated duplicate type definitions across service boundaries.\n• Reduced code redundancy and prevented tracking errors during deployments.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/reshape-multimodal.jpg"
+        "**What it's about:**\nResolving schema drift and synchronization issues between Support-Backend and Nutribook-Backend, which both rely on the same MongoDB collections and Sequelize model files.\n\n**What we changed:**\n• Extracted duplicate database schema configurations and model definitions from both independent repositories.\n• Consolidated them into a central, dedicated \"shared-modal\" repository.\n• Configured a GitHub Actions pipeline to publish the shared library as a private npm package (shared-modal @ 1.0.0).\n• Updated package.json in both backend codebase projects to pull the shared schemas as a dependency using a GitHub Auth Token.\n\n**How it improved:**\n• Guaranteed a single source of truth for all database queries and writes across service boundaries.\n• Eliminated code duplication and prevented database tracking errors during new feature releases.\n• Simplified schema updates: changes are made once in the shared package and bumped across backends via npm install.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-reshop-flow/1783960180824-shared-modal-1.png"
     },
     {
       id: "planning-release",
-      projectName: "Release and Delivery Workstreams",
-      title: "Decision boards that reduced rework",
+      projectName: "WhatsApp Integration",
+      title: "Multi-tenant WhatsApp campaigns and live chat webhooks",
       description:
-        "**What it's about:**\nUsing decision boards and design specs during planning.\n\n**What we changed:**\n• Drafted explicit specs comparing tech approaches before coding.\n• Aligned product and engineering stakeholders on choices.\n\n**How it improved:**\n• Cut down late-stage revision requests by more than half.\n• Accelerated shipping times by setting clear objectives.",
-      imageSrc: "/main.jpeg"
+        "**What it's about:**\nDesigning a secure, real-time messaging and broadcast pipeline to connect the Reshape platform with WhatsApp's Cloud API.\n\n**What we changed:**\n• Engineered an Express-based webhook listener to parse inbound WhatsApp text, media, and location payloads.\n• Developed a message queuing mechanism to guarantee chronological message delivery during high-concurrency campaigns.\n• Created database schemas in MongoDB tracking user profiles, chat conversations, template logs, and read status counts.\n• Set up a real-time pub-sub layer to sync messages instantly between users and the admin chat interface.\n• Built a campaign template engine allowing admins to upload custom user lists via CSV and send structured broadcasts.\n\n**How it improved:**\n• Enabled support agents to manage all user chats in real-time from a single dashboard.\n• Automated offline email alerts to notify administrators when users sent messages during off-hours.\n• Standardized marketing campaigns with template parameters, attachments, and tracking metrics.",
+      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-release/1783960207954-whatsapp-intregation-system-image-2.svg"
     }
   ],
   skillGroups: [
