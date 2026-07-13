@@ -129,10 +129,10 @@ export function PlanningShowcaseSection({
           const cardHeading = title || projectName;
           const imageAlt = cardHeading || "Planning visual";
 
-          const isLongDescription = item.description.length > 135;
+          const isLongDescription = item.description.length > 280;
           const isExpanded = !!expandedCards[item.id];
           const displayedDescription = isLongDescription && !isExpanded
-            ? `${item.description.slice(0, 120).trim()}...`
+            ? `${item.description.slice(0, 260).trim()}...`
             : item.description;
 
           return (

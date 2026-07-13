@@ -4272,6 +4272,8 @@
     gap: 0.65rem;
     padding-top: 0.65rem;
     padding-right: 0;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .planningShowcaseCardCopy h3 {
