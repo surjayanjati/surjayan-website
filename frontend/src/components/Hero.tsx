@@ -79,8 +79,11 @@ export function Hero({ profile, aboutBio, stats, ui, skillGroups }: HeroProps) {
         </div>
 
         <div className={styles.statGrid}>
-          {stats.map((stat) => (
-            <article key={stat.label} className={styles.statCard}>
+          {stats.map((stat, i) => (
+            <article
+              key={stat.label}
+              className={`${styles.statCard} ${i === 2 ? styles.statCardHiddenMobile : ""}`}
+            >
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
             </article>
