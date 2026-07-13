@@ -304,18 +304,29 @@ export function PlanningShowcaseSection({
         </blockquote>
       </div>
 
-      <div className={styles.planningShowcaseIntro}>
-        <div className={styles.sectionEyebrowRow}>
-          <span className={styles.sectionIndex}>{sectionIndex}</span>
-          <span className={styles.eyebrow}>{sectionLabel}</span>
-          <span className={styles.planningShowcaseMiniEyebrow}>{ui.eyebrow}</span>
-        </div>
+      {ui.title || ui.description ? (
+        <div className={styles.planningShowcaseIntro}>
+          <div className={styles.sectionEyebrowRow}>
+            <span className={styles.sectionIndex}>{sectionIndex}</span>
+            <span className={styles.eyebrow}>{sectionLabel}</span>
+            {ui.eyebrow ? <span className={styles.planningShowcaseMiniEyebrow}>{ui.eyebrow}</span> : null}
+          </div>
 
-        <h2 id="planning-showcase-title" className={styles.planningShowcaseHeading}>
-          {ui.title}
-        </h2>
-        <p className={styles.planningShowcaseCopy}>{ui.description}</p>
-      </div>
+          {ui.title ? (
+            <h2 id="planning-showcase-title" className={styles.planningShowcaseHeading}>
+              {ui.title}
+            </h2>
+          ) : null}
+          {ui.description ? <p className={styles.planningShowcaseCopy}>{ui.description}</p> : null}
+        </div>
+      ) : (
+        <div className={styles.planningShowcaseIntro} style={{ marginBottom: "1.5rem" }}>
+          <div className={styles.sectionEyebrowRow}>
+            <span className={styles.sectionIndex}>{sectionIndex}</span>
+            <span className={styles.eyebrow}>{sectionLabel}</span>
+          </div>
+        </div>
+      )}
 
       {items.length > 1 ? <SectionRailHint label="Planning boards" /> : null}
 

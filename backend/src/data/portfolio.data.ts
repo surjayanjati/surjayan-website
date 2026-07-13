@@ -524,11 +524,10 @@ export const portfolioData: SiteContent = {
       browseAllCta: "Browse All Project Pages"
     },
     planningSection: {
-      quote: "\"The cleanest builds usually begin as clear diagrams, thoughtful trade-offs, and decisions made before the first line of code.\"",
-      eyebrow: "Planning Before Build",
-      title: "Design first, code second. Structuring clear architecture before writing a single line.",
-      description:
-        "These snapshots show how I think through flows, architecture, sequencing, and delivery decisions early so the build phase moves faster with less rework."
+      quote: "The cleanest builds usually begin as clear diagrams, thoughtful trade-offs, and decisions made before the first line of code.",
+      eyebrow: "",
+      title: "",
+      description: ""
     },
     contactSection: {
       detailsTitle: "Contact Details",
