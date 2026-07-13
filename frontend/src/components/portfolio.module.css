@@ -4039,11 +4039,12 @@
   }
 
   .timelineStep {
-    gap: 0.95rem;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .timelineRail {
-    width: 1.7rem;
+    display: none;
   }
 
   .timelineCardHead {
