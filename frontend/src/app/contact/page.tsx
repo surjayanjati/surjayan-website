@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getSiteContent } from "@/lib/api";
 import styles from "@/components/portfolio.module.css";
@@ -129,17 +128,10 @@ export default async function ContactPage() {
           </div>
         </div>
 
-        <div className={`${styles.sectionBand} ${styles.contactBand}`}>
-          <div className={styles.contentContainer}>
-            <Footer
-              profile={content.profile}
-              section={sections.contact}
-              sections={sections}
-              ui={content.ui.footer}
-              homeLabel={content.ui.headerHomeLabel}
-              hideForm
-            />
-          </div>
+        <div className={styles.contentContainer} style={{ paddingBottom: "3rem", borderTop: "1px solid var(--line)", marginTop: "4rem" }}>
+          <p style={{ textAlign: "center", margin: "2rem 0 0", color: "var(--ink-muted)", fontSize: "0.82rem" }}>
+            {content.ui.footer.bottomNote}
+          </p>
         </div>
       </main>
     </>
