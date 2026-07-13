@@ -17,7 +17,12 @@ const themeInitScript = `
 (function() {
   try {
     var t = localStorage.getItem('theme');
-    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    var isDark = t === 'dark' || !t;
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
   } catch(e) {}
 })();
 `;
