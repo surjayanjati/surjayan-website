@@ -168,8 +168,8 @@ export const fallbackPortfolio: SiteContent = {
         "Shipped responsive web and mobile experiences with React, React Native, and Redux.",
         "Supported push notifications, release workflows, and production deployments across mobile stores.",
         "Built and maintained backend services and microservices for scalable production workflows.",
-        "Managed serverless workflows with Azure Functions, queue-based processing, and cloud storage systems.",
-        "Handled Azure deployment work for backend services, serverless functions, and production infrastructure updates.",
+        "Designed and managed event-driven cloud architectures on Azure, leveraging Azure Functions, Blob Storage, and Queue Storage for serverless, asynchronous task execution.",
+        "Implemented reliable message queue management and background processing pipelines using RabbitMQ and Azure Storage Queues to handle high-throughput workloads.",
         "Delivered AI-powered weekly reporting flows with charts, structured summaries, and PDF export."
       ]
     },
