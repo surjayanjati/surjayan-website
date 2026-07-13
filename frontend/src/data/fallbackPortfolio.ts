@@ -165,12 +165,11 @@ export const fallbackPortfolio: SiteContent = {
       achievements: [
         "Worked closely with leadership on product planning, backend architecture, and delivery strategy.",
         "Built APIs for campaigns, lead automation, payments, uploads, AI meal logging, and WhatsApp integrations.",
-        "Shipped responsive web and mobile experiences with React, React Native, and Redux.",
+        "Shipped responsive web and mobile experiences with React, React Native, and Redux, implementing global state management and asynchronous store actions with Redux Thunk.",
         "Supported push notifications, release workflows, and production deployments across mobile stores.",
         "Built and maintained backend services and microservices for scalable production workflows.",
         "Designed and managed event-driven cloud architectures on Azure, leveraging Azure Functions, Blob Storage, and Queue Storage for serverless, asynchronous task execution.",
-        "Implemented reliable message queue management and background processing pipelines using RabbitMQ and Azure Storage Queues to handle high-throughput workloads.",
-        "Delivered AI-powered weekly reporting flows with charts, structured summaries, and PDF export."
+        "Implemented reliable message queue management and background processing pipelines using RabbitMQ and Azure Storage Queues to handle high-throughput workloads."
       ]
     },
     {
