@@ -3,16 +3,79 @@
   --bg-deep: #f3f3f3;
   --surface: rgba(255, 255, 255, 0.92);
   --surface-strong: #ffffff;
-  --ink-strong: #0f0f0f;
-  --ink-soft: #4f4f4f;
-  --ink-body: #2f2f2f;
+  --ink-strong: #3a3a3a;
+  --ink-soft: #6b6b6b;
+  --ink-body: #525252;
   --accent: #1a1a1a;
   --accent-strong: #000000;
   --accent-soft: rgba(0, 0, 0, 0.06);
   --highlight: #2a2a2a;
   --line: rgba(0, 0, 0, 0.1);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  --cta-bg: linear-gradient(135deg, #1c1c1c, #000000);
+  --cta-text: #ffffff;
+  --cta-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --nav-pill-bg: rgba(248, 248, 248, 0.92);
+  --nav-pill-border: rgba(0, 0, 0, 0.06);
+  --nav-active-bg: rgba(0, 0, 0, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.96);
+  --input-border: rgba(0, 0, 0, 0.1);
+  --selection-bg: rgba(0, 0, 0, 0.14);
+  --overlay-bg: rgba(0, 0, 0, 0.45);
+  --tag-bg: rgba(0, 0, 0, 0.04);
+  --tag-border: rgba(0, 0, 0, 0.06);
+  --divider-gradient: linear-gradient(90deg, transparent, var(--line), transparent);
+  --body-gradient:
+    radial-gradient(circle at top left, rgba(0, 0, 0, 0.045), transparent 26%),
+    radial-gradient(circle at top right, rgba(0, 0, 0, 0.035), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, var(--bg) 48%, var(--bg-deep) 100%);
+  --loader-bg:
+    radial-gradient(circle at top left, rgba(0, 0, 0, 0.05), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  --loader-dot: #555555;
 }
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --bg-deep: #0a0a0a;
+  --surface: rgba(30, 30, 30, 0.92);
+  --surface-strong: #1e1e1e;
+  --ink-strong: #e0e0e0;
+  --ink-soft: #a0a0a0;
+  --ink-body: #c0c0c0;
+  --accent: #e0e0e0;
+  --accent-strong: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --highlight: #d0d0d0;
+  --line: rgba(255, 255, 255, 0.12);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  --cta-bg: linear-gradient(135deg, #ffffff, #e8e8e8);
+  --cta-text: #111111;
+  --cta-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+  --card-bg: rgba(30, 30, 30, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --nav-pill-bg: rgba(30, 30, 30, 0.92);
+  --nav-pill-border: rgba(255, 255, 255, 0.08);
+  --nav-active-bg: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(30, 30, 30, 0.96);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --selection-bg: rgba(255, 255, 255, 0.2);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+  --tag-bg: rgba(255, 255, 255, 0.06);
+  --tag-border: rgba(255, 255, 255, 0.1);
+  --divider-gradient: linear-gradient(90deg, transparent, var(--line), transparent);
+  --body-gradient:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.03), transparent 26%),
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.02), transparent 22%),
+    linear-gradient(180deg, #121212 0%, var(--bg) 48%, var(--bg-deep) 100%);
+  --loader-bg:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.04), transparent 26%),
+    linear-gradient(180deg, #121212 0%, #0a0a0a 100%);
+  --loader-dot: #cccccc;
+}
+
 
 * {
   box-sizing: border-box;
@@ -26,11 +89,10 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink-strong);
-  background:
-    radial-gradient(circle at top left, rgba(0, 0, 0, 0.045), transparent 26%),
-    radial-gradient(circle at top right, rgba(0, 0, 0, 0.035), transparent 22%),
-    linear-gradient(180deg, #ffffff 0%, var(--bg) 48%, var(--bg-deep) 100%);
+  background: var(--body-gradient);
+  background-color: var(--bg);
   font-family: "Avenir Next", "Manrope", "Segoe UI", sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 a {
@@ -65,7 +127,7 @@ ul {
 }
 
 ::selection {
-  background: rgba(0, 0, 0, 0.14);
+  background: var(--selection-bg);
 }
 
 .pageShell {
@@ -103,9 +165,8 @@ ul {
   display: grid;
   place-items: center;
   padding: 2rem;
-  background:
-    radial-gradient(circle at top left, rgba(0, 0, 0, 0.05), transparent 26%),
-    linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  background: var(--loader-bg);
+  background-color: var(--bg);
 }
 
 .pageLoaderInner {
@@ -127,7 +188,7 @@ ul {
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 999px;
-  background: #111111;
+  background: var(--loader-dot);
   animation: loaderPulse 1s ease-in-out infinite;
 }
 

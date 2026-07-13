@@ -57,11 +57,11 @@
   gap: 1.2rem;
   align-items: center;
   padding: 1rem 1.35rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   border-radius: 1.7rem;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 18px 45px var(--card-border);
 }
 
 .brandBlock {
@@ -87,8 +87,8 @@
   gap: 0.45rem;
   padding: 0.35rem;
   border-radius: 999px;
-  background: rgba(248, 248, 248, 0.92);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--nav-pill-bg);
+  border: 1px solid var(--card-border);
 }
 
 .navLink,
@@ -107,12 +107,12 @@
 
 .navLink:hover {
   color: var(--ink-strong);
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--card-border);
 }
 
 .navLinkActive {
   color: var(--ink-strong);
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--nav-active-bg);
   font-weight: 600;
 }
 
@@ -130,9 +130,9 @@
 }
 
 .headerCta {
-  color: #ffffff;
-  background: linear-gradient(135deg, #1c1c1c, #000000);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+  color: var(--cta-text);
+  background: var(--cta-bg);
+  box-shadow: 0 16px 32px var(--line);
 }
 
 .mobileMenuButton,
@@ -145,14 +145,14 @@
 .mobileMenuButton {
   min-height: 3.2rem;
   padding: 0 1rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--surface-strong);
   color: var(--ink-strong);
   align-items: center;
   gap: 0.8rem;
   justify-self: end;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 16px 32px var(--nav-active-bg);
 }
 
 .mobileMenuButtonLabel {
@@ -196,7 +196,7 @@
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(9, 9, 9, 0.36);
+  background: var(--overlay-bg);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease;
@@ -219,12 +219,12 @@
   align-content: start;
   gap: 0.9rem;
   padding: 0.95rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   border-radius: 1.7rem;
   background:
     radial-gradient(circle at top left, rgba(255, 209, 102, 0.12), transparent 30%),
-    rgba(255, 255, 255, 0.98);
-  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.18);
+    var(--surface-strong);
+  box-shadow: 0 28px 56px var(--line);
   overflow-y: auto;
   transform: translateX(calc(100% + 1rem));
   opacity: 0;
@@ -269,9 +269,9 @@
 .mobileDrawerClose {
   min-height: 2.85rem;
   padding: 0 0.9rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--tag-bg);
   color: var(--ink-strong);
   font-weight: 700;
 }
@@ -294,24 +294,24 @@
 
 .mobileDrawerLink,
 .mobileDrawerLinkActive {
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
 }
 
 .mobileDrawerLink {
-  background: rgba(250, 250, 250, 0.72);
+  background: var(--card-bg);
   color: var(--ink-soft);
 }
 
 .mobileDrawerLinkActive {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--nav-active-bg);
   color: var(--ink-strong);
 }
 
 .mobileDrawerCta {
   justify-content: center;
-  background: linear-gradient(135deg, #1c1c1c, #000000);
-  color: #ffffff;
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  box-shadow: 0 16px 30px var(--line);
 }
 
 .mobileDrawerForm {
@@ -319,8 +319,8 @@
   gap: 0.8rem;
   padding: 1rem;
   border-radius: 1.1rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
-  background: rgba(250, 250, 250, 0.78);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
 }
 
 .mobileDrawerFormHeader {
@@ -346,8 +346,8 @@
   width: 100%;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1a1a1a, #000000);
-  color: #ffffff;
+  background: var(--cta-bg);
+  color: var(--cta-text);
   font-weight: 800;
   cursor: pointer;
 }
@@ -419,7 +419,7 @@
 .footerLinks a:focus-visible,
 .footerSubmit:focus-visible,
 .heroLinks a:focus-visible {
-  outline: 2px solid rgba(0, 0, 0, 0.18);
+  outline: 2px solid var(--line);
   outline-offset: 3px;
 }
 
@@ -457,7 +457,7 @@
 .skillCard,
 .metricCard,
 .stickyPanel {
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background: var(--surface);
   box-shadow: var(--shadow);
   animation: fadeLift 620ms ease both;
@@ -495,7 +495,7 @@
   width: 14rem;
   height: 14rem;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  background: radial-gradient(circle, var(--surface-strong), transparent);
   opacity: 0.42;
   pointer-events: none;
   animation: floatGlow 14s ease-in-out infinite;
@@ -535,12 +535,12 @@
   min-height: 2.5rem;
   padding: 0 0.8rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #171717, #000000);
-  color: #ffffff;
+  background: var(--cta-bg);
+  color: var(--cta-text);
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 16px 28px var(--line);
 }
 
 .heroPanelBadge,
@@ -555,8 +555,8 @@
   width: fit-content;
   border-radius: 999px;
   padding: 0.48rem 0.86rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
-  background: rgba(250, 250, 250, 0.96);
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
   color: var(--ink-soft);
   text-transform: uppercase;
   font-size: 0.72rem;
@@ -566,7 +566,7 @@
 .heroLocation,
 .panelBadge {
   color: var(--ink-strong);
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--card-border);
 }
 
 .projectMeta span {
@@ -623,16 +623,16 @@
 }
 
 .primaryButton {
-  color: #ffffff;
-  background: linear-gradient(135deg, #1a1a1a, #000000);
+  color: var(--cta-text);
+  background: var(--cta-bg);
   box-shadow: 0 18px 32px rgba(0, 0, 0, 0.16);
   padding: 0 1.55rem;
 }
 
 .secondaryButton {
   color: var(--ink-strong);
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 0 1.4rem;
 }
 
@@ -654,8 +654,8 @@
 .educationList div {
   padding: 1rem;
   border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--surface-strong);
+  border: 1px solid var(--card-border);
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
@@ -667,13 +667,13 @@
 
 .heroLinks a:hover,
 .contactList a:hover {
-  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 18px 28px var(--card-border);
+  border-color: var(--line);
 }
 
 .heroLinks a:hover {
-  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 18px 28px var(--card-border);
+  border-color: var(--line);
 }
 
 .heroLinks span,
@@ -703,8 +703,8 @@
   min-height: 3.35rem;
   padding: 0.55rem 0.8rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--surface-strong);
+  border: 1px solid var(--card-border);
   gap: 0.65rem;
 }
 
@@ -822,9 +822,9 @@
   width: min(100%, 18.5rem);
   overflow: hidden;
   border-radius: 1.9rem;
-  background: linear-gradient(180deg, #f7f7f7 0%, #ececec 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 26px 48px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
+  border: 1px solid var(--nav-active-bg);
+  box-shadow: 0 26px 48px var(--line);
 }
 
 .heroPortrait img {
@@ -839,7 +839,7 @@
   display: grid;
   gap: 0.9rem;
   padding: 1.15rem 0 0.2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--nav-active-bg);
 }
 
 .heroMiniList,
@@ -858,8 +858,8 @@
 .heroMiniCard {
   padding: 1rem 1.05rem;
   border-radius: 1.15rem;
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--tag-bg);
+  border: 1px solid var(--card-border);
 }
 
 .section {
@@ -901,7 +901,7 @@
   bottom: 0.2rem;
   width: 2px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #111111, rgba(17, 17, 17, 0.12));
+  background: linear-gradient(180deg, var(--ink-strong), transparent);
 }
 
 .aboutHeading,
@@ -964,11 +964,11 @@
   margin: 0 auto;
   padding: 1.15rem 1.35rem 1.2rem;
   border-radius: 1.45rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background:
     radial-gradient(circle at top left, rgba(255, 209, 102, 0.14), transparent 34%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 248, 248, 0.94));
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.05);
+    linear-gradient(180deg, var(--surface-strong), var(--surface));
+  box-shadow: 0 16px 34px var(--tag-bg);
   text-align: center;
 }
 
@@ -983,8 +983,8 @@
   min-height: 2rem;
   padding: 0.38rem 0.78rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--tag-bg);
+  border: 1px solid var(--card-border);
   color: var(--ink-soft);
   font-size: 0.7rem;
   font-weight: 800;
@@ -1025,8 +1025,8 @@
   min-height: 2rem;
   padding: 0.38rem 0.74rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--tag-bg);
+  border: 1px solid var(--card-border);
   color: var(--ink-body);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1068,8 +1068,8 @@
   min-height: 2rem;
   padding: 0.42rem 0.8rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--tag-bg);
+  border: 1px solid var(--card-border);
   color: var(--ink-soft);
   font-size: 0.72rem;
   font-weight: 800;
@@ -1119,7 +1119,7 @@
   padding: 1.15rem;
   min-height: 100%;
   border-radius: 1.8rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background: rgba(255, 255, 255, 0.97);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1134,7 +1134,7 @@
   width: 3.2rem;
   height: 0.24rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, #111111, rgba(0, 0, 0, 0.12));
+  background: linear-gradient(90deg, var(--ink-strong), transparent);
 }
 
 .planningShowcaseImageButton {
@@ -1183,7 +1183,7 @@
   border-radius: 999px;
   background: rgba(17, 17, 17, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: var(--cta-text);
   pointer-events: none;
 }
 
@@ -1263,7 +1263,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  color: var(--cta-text);
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -1347,7 +1347,7 @@
   gap: 0.35rem;
   justify-items: center;
   text-align: center;
-  color: #ffffff;
+  color: var(--cta-text);
 }
 
 .planningShowcaseModalCaption strong {
@@ -1415,7 +1415,7 @@
 .projectIndexPanel,
 .projectIndexItem,
 .projectSpotlightPoint {
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -1435,7 +1435,7 @@
 .projectIndexItem:hover,
 .projectSpotlightPoint:hover {
   transform: translateY(-3px);
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: var(--line);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.11);
 }
 
@@ -1479,7 +1479,7 @@
   padding: clamp(1.7rem, 3.8vw, 2.35rem);
   background:
     radial-gradient(circle at top right, rgba(0, 0, 0, 0.045), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 245, 245, 0.96));
+    linear-gradient(180deg, var(--surface-strong), rgba(245, 245, 245, 0.96));
 }
 
 .projectSpotlightCard::after,
@@ -1744,10 +1744,10 @@
   width: 0.95rem;
   height: 0.95rem;
   border-radius: 999px;
-  background: #111111;
+  background: var(--ink-strong);
   box-shadow:
-    0 0 0 8px rgba(255, 255, 255, 0.96),
-    0 0 0 9px rgba(0, 0, 0, 0.06);
+    0 0 0 8px var(--surface-strong),
+    0 0 0 9px var(--card-border);
   animation: floatGlow 5.4s ease-in-out infinite;
 }
 
@@ -1802,7 +1802,7 @@
 .pageHeroContent:hover,
 .pageHeroAside:hover,
 .stickyPanel:hover {
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: var(--line);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.11);
 }
 
@@ -1815,7 +1815,7 @@
   height: 0.24rem;
   margin-bottom: 1rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, #111111, rgba(0, 0, 0, 0.12));
+  background: linear-gradient(90deg, var(--ink-strong), transparent);
 }
 
 .aboutThemeCard h3,
@@ -1857,8 +1857,8 @@
   min-height: 2rem;
   padding: 0.32rem 0.68rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--tag-bg);
+  border: 1px solid var(--card-border);
   color: var(--ink-soft);
   font-size: 0.78rem;
   font-style: normal;
@@ -1892,7 +1892,7 @@
     radial-gradient(circle at top left, rgba(143, 159, 255, 0.26), transparent 34%),
     radial-gradient(circle at bottom right, rgba(111, 255, 214, 0.18), transparent 32%),
     linear-gradient(160deg, #161616 0%, #090909 100%);
-  color: #ffffff;
+  color: var(--cta-text);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -2055,7 +2055,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  color: var(--cta-text);
   font-weight: 700;
   cursor: pointer;
   transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
@@ -2136,7 +2136,7 @@
 }
 
 .projectGalleryModalCopy h3 {
-  color: #ffffff;
+  color: var(--cta-text);
   font-size: clamp(1.8rem, 4vw, 3rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
@@ -2152,7 +2152,7 @@
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   background: rgba(17, 17, 17, 0.4);
-  color: #ffffff;
+  color: var(--cta-text);
   font-weight: 700;
   cursor: pointer;
 }
@@ -2171,7 +2171,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  color: var(--cta-text);
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -2274,7 +2274,7 @@
 }
 
 .projectGalleryModalFigure figcaption strong {
-  color: #ffffff;
+  color: var(--cta-text);
   font-size: 0.98rem;
 }
 
@@ -2341,7 +2341,7 @@
     radial-gradient(circle at top left, rgba(255, 209, 102, 0.22), transparent 30%),
     radial-gradient(circle at bottom right, rgba(111, 255, 214, 0.18), transparent 32%),
     linear-gradient(160deg, #171717 0%, #0b0b0b 100%);
-  color: #ffffff;
+  color: var(--cta-text);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -2399,7 +2399,7 @@
   padding: 0.44rem 0.78rem;
   border-radius: 0.9rem;
   background: rgba(0, 0, 0, 0.035);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--tag-bg);
   color: #3c3c3c;
   font-size: 0.84rem;
   font-weight: 650;
@@ -2457,15 +2457,15 @@
   min-height: 2.8rem;
   padding: 0 1rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--surface-strong);
+  border: 1px solid var(--nav-active-bg);
   font-weight: 700;
   transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .linkRow a:hover {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.12);
+  background: var(--tag-bg);
+  border-color: var(--line);
 }
 
 .textCta {
@@ -2569,7 +2569,7 @@
   gap: 0.55rem;
   padding: 1.35rem 1.2rem;
   border-radius: 1.5rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background: var(--surface);
   box-shadow: var(--shadow);
   text-align: left;
@@ -2578,7 +2578,7 @@
 
 .simpleProjectsCard:hover {
   transform: translateY(-3px);
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: var(--line);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.11);
 }
 
@@ -2632,7 +2632,7 @@
   width: fit-content;
   padding: 0.36rem 0.7rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--tag-bg);
   color: var(--ink-soft);
   font-size: 0.72rem;
   font-weight: 700;
@@ -2695,10 +2695,10 @@
   position: relative;
   overflow: hidden;
   border-radius: 1.7rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 244, 244, 0.98));
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.08);
+    linear-gradient(180deg, var(--surface-strong), rgba(244, 244, 244, 0.98));
+  box-shadow: 0 22px 46px var(--nav-active-bg);
 }
 
 .projectMediaFrameScreen {
@@ -2777,9 +2777,9 @@
 
 .projectStoryCard,
 .projectInsightCard {
-  border: 1px solid rgba(24, 21, 17, 0.08);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 248, 248, 0.98));
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--card-border);
+  background: linear-gradient(180deg, var(--surface-strong), rgba(248, 248, 248, 0.98));
+  box-shadow: 0 16px 34px var(--tag-bg);
 }
 
 .projectStoryCard {
@@ -2807,7 +2807,7 @@
 .stickyPanel {
   position: sticky;
   top: 7rem;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 38px var(--nav-active-bg);
 }
 
 .sidebarGroup {
@@ -2868,7 +2868,7 @@
 .contactProcessCard,
 .contactFormPanel,
 .contactMethodCard {
-  border: 1px solid rgba(24, 21, 17, 0.08);
+  border: 1px solid var(--card-border);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
@@ -2910,7 +2910,7 @@
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--card-border);
   color: var(--ink-strong);
   flex: 0 0 auto;
 }
@@ -2932,8 +2932,8 @@
   min-height: 2.15rem;
   padding: 0.42rem 0.82rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--tag-bg);
+  border: 1px solid var(--card-border);
   color: var(--ink-body);
   font-size: 0.82rem;
   font-weight: 650;
@@ -2954,7 +2954,7 @@
   padding: 1rem 1.05rem;
   border-radius: 1.1rem;
   background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--card-border);
 }
 
 .contactMiniLinks a:hover,
@@ -2963,7 +2963,7 @@
 .contactProcessCard:hover,
 .contactFormPanel:hover {
   transform: translateY(-3px);
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: var(--line);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.11);
 }
 
@@ -2991,15 +2991,15 @@
   width: 3.7rem;
   height: 3.7rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--surface-strong);
+  border: 1px solid var(--card-border);
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .contactIconOnlyLink:hover {
   transform: translateY(-3px);
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.08);
+  border-color: var(--line);
+  box-shadow: 0 18px 32px var(--nav-active-bg);
 }
 
 .contactEducationCard {
@@ -3009,8 +3009,8 @@
   max-width: none;
   padding: 0.9rem 1rem;
   border-radius: 1.2rem;
-  border: 1px solid rgba(24, 21, 17, 0.08);
-  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--card-border);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
@@ -3078,7 +3078,7 @@
   display: grid;
   gap: 0.35rem;
   padding: 0.35rem 0;
-  border-bottom: 1px solid rgba(24, 21, 17, 0.08);
+  border-bottom: 1px solid var(--card-border);
 }
 
 .contactDetailRow span {
@@ -3163,8 +3163,8 @@
   top: 7rem;
   padding: clamp(1.45rem, 3vw, 2rem);
   background:
-    radial-gradient(circle at top right, rgba(0, 0, 0, 0.05), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 245, 245, 0.96));
+    radial-gradient(circle at top right, var(--tag-bg), transparent 30%),
+    linear-gradient(180deg, var(--surface-strong), rgba(245, 245, 245, 0.96));
 }
 
 .contactPageForm {
@@ -3175,7 +3175,7 @@
 
 .contactPageForm .footerField input,
 .contactPageForm .footerField textarea {
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--surface-strong);
 }
 
 .contactProcessCard:nth-child(2),
@@ -3206,7 +3206,7 @@
   grid-template-columns: minmax(0, 0.9fr) minmax(220px, 0.7fr) minmax(320px, 1fr);
   gap: clamp(1.2rem, 2.3vw, 1.7rem);
   padding-top: 1.8rem;
-  border-top: 1px solid rgba(24, 21, 17, 0.08);
+  border-top: 1px solid var(--card-border);
 }
 
 .footerInfo,
@@ -3321,7 +3321,7 @@
   height: 2.55rem;
   border-radius: 999px;
   color: var(--ink-strong);
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--card-border);
 }
 
 .footerIcon svg {
@@ -3339,16 +3339,16 @@
 .footerField textarea {
   width: 100%;
   padding: 1rem 1.05rem;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--surface-strong);
   color: var(--ink-strong);
   resize: vertical;
 }
 
 .footerField input:focus,
 .footerField textarea:focus {
-  outline: 2px solid rgba(0, 0, 0, 0.12);
+  outline: 2px solid var(--line);
   border-color: rgba(0, 0, 0, 0.22);
 }
 
@@ -3357,8 +3357,8 @@
   padding: 0 1.45rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1a1a1a, #000000);
-  color: #ffffff;
+  background: var(--cta-bg);
+  color: var(--cta-text);
   font-weight: 800;
   cursor: pointer;
   justify-self: start;
@@ -3765,7 +3765,7 @@
     min-height: 100%;
     padding: 1.45rem;
     border-radius: 1.5rem;
-    border: 1px solid rgba(24, 21, 17, 0.08);
+    border: 1px solid var(--card-border);
     background:
       radial-gradient(circle at top left, rgba(255, 209, 102, 0.18), transparent 34%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.985), rgba(247, 247, 247, 0.98));
@@ -3781,7 +3781,7 @@
     height: 0.24rem;
     margin-bottom: 1rem;
     border-radius: 999px;
-    background: linear-gradient(90deg, #111111, rgba(0, 0, 0, 0.12));
+    background: linear-gradient(90deg, var(--ink-strong), transparent);
   }
 
   .aboutThemeCard::after {
@@ -3792,7 +3792,7 @@
     width: 11rem;
     height: 11rem;
     border-radius: 999px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+    background: radial-gradient(circle, var(--surface-strong), rgba(255, 255, 255, 0));
     opacity: 0.55;
     pointer-events: none;
   }
@@ -3815,7 +3815,7 @@
     padding: 0.42rem 0.72rem;
     border-radius: 0.82rem;
     background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--card-border);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     font-size: 0.8rem;
   }
@@ -4326,8 +4326,8 @@
     padding: 0.95rem 1rem;
     border-bottom: 0;
     border-radius: 1.1rem;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(24, 21, 17, 0.08);
+    background: var(--surface);
+    border: 1px solid var(--card-border);
     box-shadow: var(--shadow);
   }
 
@@ -4379,8 +4379,8 @@
     min-height: 2.9rem;
     padding: 0.8rem 0.95rem;
     border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(24, 21, 17, 0.08);
+    background: var(--surface);
+    border: 1px solid var(--card-border);
     box-shadow: var(--shadow);
   }
 
