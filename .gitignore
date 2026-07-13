@@ -1,9 +1,10 @@
 node_modules
 .next
+.open-next
+.wrangler
 dist
 .DS_Store
 .env
-testing-vm_key.pem
 frontend/.env.production
 coverage
 npm-debug.log*

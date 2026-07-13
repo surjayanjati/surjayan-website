@@ -8,6 +8,10 @@ async function start() {
   try {
     await connectToDatabase();
   } catch (error) {
+    if (env.nodeEnv === "production") {
+      throw error;
+    }
+
     console.warn("MongoDB is unavailable. Starting backend with bundled content only.", error);
   }
 

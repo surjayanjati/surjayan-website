@@ -29,15 +29,44 @@ function resolveApiBaseUrl() {
 
 const apiBaseUrl = resolveApiBaseUrl();
 
+const s3PublicUrl =
+  process.env.NEXT_PUBLIC_S3_PUBLIC_URL ||
+  process.env.S3_PUBLIC_URL ||
+  process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+  process.env.R2_PUBLIC_URL ||
+  "";
+
+const remotePatterns = [
+  {
+    protocol: "https" as const,
+    hostname: "res.cloudinary.com"
+  },
+  {
+    protocol: "https" as const,
+    hostname: "*.r2.dev"
+  },
+  {
+    protocol: "https" as const,
+    hostname: "*.supabase.co"
+  }
+];
+
+if (s3PublicUrl) {
+  try {
+    const hostname = new URL(s3PublicUrl).hostname;
+    if (hostname && hostname !== "*.r2.dev" && hostname !== "*.supabase.co") {
+      remotePatterns.push({
+        protocol: "https" as const,
+        hostname
+      });
+    }
+  } catch {}
+}
+
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com"
-      }
-    ]
+    remotePatterns
   },
   async rewrites() {
     return [

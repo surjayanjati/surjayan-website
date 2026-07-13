@@ -1,4 +1,5 @@
 import { Buffer } from "buffer";
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { env } from "../config/env";
 import { createHttpError } from "../utils/http-error";
 
@@ -21,56 +22,66 @@ function sanitizeSegment(value: string, fallback: string) {
 }
 
 class MediaStorageService {
-  private get isConfigured() {
-    return Boolean(env.cloudinaryCloudName && env.cloudinaryApiKey && env.cloudinaryApiSecret);
+  private s3Client: S3Client | null = null;
+
+  private getClient() {
+    if (this.s3Client) {
+      return this.s3Client;
+    }
+
+    if (!env.s3Endpoint || !env.s3AccessKeyId || !env.s3SecretAccessKey) {
+      throw createHttpError(
+        500,
+        "Media storage is not configured. Set S3_ENDPOINT, S3_ACCESS_KEY_ID, and S3_SECRET_ACCESS_KEY."
+      );
+    }
+
+    this.s3Client = new S3Client({
+      region: env.s3Region,
+      endpoint: env.s3Endpoint,
+      credentials: {
+        accessKeyId: env.s3AccessKeyId,
+        secretAccessKey: env.s3SecretAccessKey
+      },
+      // Force path style is recommended for Supabase/MinIO or generic S3 endpoints depending on configuration,
+      // but let's keep it default as undefined unless required.
+      forcePathStyle: true
+    });
+
+    return this.s3Client;
   }
 
   async uploadProjectImage(input: UploadProjectImageInput) {
-    if (!this.isConfigured) {
-      throw createHttpError(
-        500,
-        "Media storage is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET."
-      );
+    const client = this.getClient();
+
+    const folder = sanitizeSegment(`projects/${input.projectId}`, "projects/project");
+    const nameWithoutExt = input.fileName.replace(/\.[^.]+$/, "");
+    const ext = input.fileName.slice(nameWithoutExt.length);
+    const sanitizedName = sanitizeSegment(nameWithoutExt, "image");
+    
+    // Key will be: projects/project-id/123456789-image-name.jpg
+    const key = `${folder}/${Date.now()}-${sanitizedName}${ext}`;
+
+    try {
+      const command = new PutObjectCommand({
+        Bucket: env.s3BucketName,
+        Key: key,
+        Body: input.buffer,
+        ContentType: input.contentType
+      });
+
+      await client.send(command);
+
+      const publicBaseUrl = env.s3PublicUrl.endsWith("/") ? env.s3PublicUrl.slice(0, -1) : env.s3PublicUrl;
+      return {
+        url: `${publicBaseUrl}/${key}`
+      };
+    } catch (error) {
+      console.error("Failed to upload image to S3 storage:", error);
+      throw createHttpError(502, error instanceof Error ? error.message : "Media upload failed.");
     }
-
-    const uploadUrl = `https://api.cloudinary.com/v1_1/${env.cloudinaryCloudName}/image/upload`;
-    const folder = sanitizeSegment(`${env.cloudinaryFolder}/${input.projectId}`, "surjayan/projects/project");
-    const publicId = sanitizeSegment(input.fileName.replace(/\.[^.]+$/, ""), "image");
-    const formData = new FormData();
-    const authHeader = Buffer.from(
-      `${env.cloudinaryApiKey}:${env.cloudinaryApiSecret}`,
-      "utf8"
-    ).toString("base64");
-
-    formData.set("file", new Blob([new Uint8Array(input.buffer)], { type: input.contentType }), input.fileName);
-    formData.set("folder", folder);
-    formData.set("public_id", `${Date.now()}-${publicId}`);
-    formData.set("resource_type", "image");
-
-    const response = await fetch(uploadUrl, {
-      method: "POST",
-      headers: {
-        Authorization: `Basic ${authHeader}`
-      },
-      body: formData
-    });
-
-    const payload = (await response.json()) as {
-      secure_url?: string;
-      error?: { message?: string };
-    };
-
-    if (!response.ok || !payload.secure_url) {
-      throw createHttpError(
-        502,
-        payload.error?.message || `Media upload failed with status ${response.status}.`
-      );
-    }
-
-    return {
-      url: payload.secure_url
-    };
   }
 }
 
 export const mediaStorageService = new MediaStorageService();
+

@@ -8,9 +8,11 @@ services:
         required: false
       - path: ./backend/.env.docker
         required: true
+    ports:
+      - "5001:5001"
 
-  app:
-    image: ${DOCKER_USERNAME:-surjayanjati}/portfolio-app:${IMAGE_TAG:-latest}
+  frontend:
+    image: ${DOCKER_USERNAME:-surjayanjati}/portfolio-frontend:${IMAGE_TAG:-latest}
     build:
       context: ./frontend
     depends_on:
@@ -18,13 +20,5 @@ services:
     env_file:
       - path: ./frontend/.env.docker
         required: true
-
-  frontend:
-    image: ${DOCKER_USERNAME:-surjayanjati}/portfolio-frontend-proxy:${IMAGE_TAG:-latest}
-    build:
-      context: ./infra/nginx
-    depends_on:
-      - app
-      - backend
     ports:
-      - "3000:80"
+      - "3000:3000"
