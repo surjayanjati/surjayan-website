@@ -4677,6 +4677,8 @@
   height: 100%;
   overflow-y: auto;
   background: var(--surface-strong);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modalRight::-webkit-scrollbar {
@@ -4776,6 +4778,8 @@
     max-height: none;
     width: 95vw;
     border-radius: 1.35rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   
   .modalLeft {
@@ -4785,6 +4789,11 @@
   
   .modalImage {
     padding: 0.85rem;
+  }
+  
+  .modalRight {
+    overflow-y: visible;
+    height: auto;
   }
   
   .modalContent {

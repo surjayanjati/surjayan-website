@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ToastProvider } from "@/components/ToastProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
+        <ScrollReveal />
         <ThemeToggle />
         <ToastProvider />
       </body>
