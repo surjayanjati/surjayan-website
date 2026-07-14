@@ -30,9 +30,9 @@ function ExperienceCard({ experience }: { experience: Experience }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const achievements = experience.achievements;
-  const shouldTruncate = isMobile && achievements.length > 3;
+  const shouldTruncate = isMobile && achievements.length > 2;
   const displayedAchievements = shouldTruncate && !isExpanded
-    ? achievements.slice(0, 3)
+    ? achievements.slice(0, 2)
     : achievements;
 
   return (
