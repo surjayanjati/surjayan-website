@@ -3382,7 +3382,7 @@
 .footerMeta {
   display: grid;
   align-content: start;
-  gap: 1.25rem;
+  gap: 3.5rem;
 }
 
 .footerShellCompact .footerMeta {
