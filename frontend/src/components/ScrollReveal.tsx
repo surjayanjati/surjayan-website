@@ -11,14 +11,21 @@ export function ScrollReveal() {
 
     // Config of targets and animation classes
     const targets = [
-      { selector: `.${styles.heroBand}`, animation: "reveal-init" },
+      { selector: `.${styles.heroContent} > *`, animation: "reveal-init" },
+      { selector: `.${styles.heroPanel}`, animation: "reveal-init" },
       { selector: `.${styles.sectionThoughtStrip}`, animation: "reveal-left" },
-      { selector: `.${styles.experienceSection}`, animation: "reveal-init" },
+      { selector: `.${styles.aboutIntro}`, animation: "reveal-left" },
+      { selector: `.${styles.aboutCopy}`, animation: "reveal-init" },
+      { selector: `.${styles.aboutThemeCard}`, animation: "reveal-init" },
+      { selector: `.${styles.experienceIntro}`, animation: "reveal-left" },
+      { selector: `.${styles.timelineStep}`, animation: "reveal-init" },
       { selector: `.${styles.planningShowcaseIntro}`, animation: "reveal-left" },
       { selector: `.${styles.planningShowcaseCard}`, animation: "reveal-init" },
       { selector: `.${styles.projectsIntro}`, animation: "reveal-left" },
       { selector: `.${styles.projectCard}`, animation: "reveal-init" },
-      { selector: `.${styles.contactBand}`, animation: "reveal-init" }
+      { selector: `.${styles.contactIntro}`, animation: "reveal-left" },
+      { selector: `.${styles.contactGrid}`, animation: "reveal-init" },
+      { selector: `.${styles.footer}`, animation: "reveal-init" }
     ];
 
     const observerOptions = {
