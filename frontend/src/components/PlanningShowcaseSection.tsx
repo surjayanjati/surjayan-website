@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SectionRailHint } from "@/components/SectionRailHint";
 import { PlanningShowcaseItem, SiteUiContent } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
 
@@ -347,7 +346,6 @@ export function PlanningShowcaseSection({
         </div>
       )}
 
-      {items.length > 1 ? <SectionRailHint label="Planning boards" /> : null}
 
       <div className={styles.planningShowcaseGrid}>
         {items.map((item) => {

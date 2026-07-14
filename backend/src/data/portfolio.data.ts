@@ -166,10 +166,9 @@ export const portfolioData: SiteContent = {
         "Engineered downstream conversion tracking pipelines integrating Meta Conversions API (CAPI), mapping trial conversions back to ad-attributions to optimize ad-targeting scopes, helping scale organizational revenue by up to 3x.",
         "Built APIs for campaigns, lead automation, payments, uploads, AI meal logging, and WhatsApp integrations.",
         "Shipped responsive web applications with React, implementing global state management and asynchronous store actions with Redux and Redux Thunk.",
-        "Supported push notifications, release workflows, and production deployments across mobile stores.",
-        "Built and maintained backend services and microservices for scalable production workflows.",
-        "Designed and managed event-driven cloud architectures on Azure, leveraging Azure Functions, Blob Storage, and Queue Storage for serverless, asynchronous task execution.",
-        "Implemented reliable message queue management and background processing pipelines using RabbitMQ and Azure Storage Queues to handle high-throughput workloads."
+        "Created and maintained Node/Express backend APIs and microservices that run daily production workflows.",
+        "Set up and ran serverless tasks on Azure using Azure Functions, Blob Storage, and Queue Storage to run background processes asynchronously.",
+        "Set up background workers with RabbitMQ and Azure Storage Queues to process heavy workloads off the main server thread."
       ]
     },
     {
