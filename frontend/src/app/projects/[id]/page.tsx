@@ -87,12 +87,23 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
                   {projectLinks.length ? (
                     <div className={styles.linkRow}>
-                      {projectLinks.map((link) => (
-                        <a key={`${project.id}-${link.kind}-${link.href}`} href={link.href} target="_blank" rel="noreferrer">
-                          <ProjectLinkIcon kind={link.kind} />
-                          <span>{link.label}</span>
-                        </a>
-                      ))}
+                      {projectLinks.map((link) => {
+                        const isAppStoreOrPlayStore = link.kind === "playstore" || link.kind === "appstore";
+                        return (
+                          <a
+                            key={`${project.id}-${link.kind}-${link.href}`}
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={isAppStoreOrPlayStore ? styles.iconOnlyLink : undefined}
+                            title={isAppStoreOrPlayStore ? link.label : undefined}
+                            aria-label={link.label}
+                          >
+                            <ProjectLinkIcon kind={link.kind} />
+                            {!isAppStoreOrPlayStore && <span>{link.label}</span>}
+                          </a>
+                        );
+                      })}
                     </div>
                   ) : null}
                 </div>
