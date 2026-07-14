@@ -1495,7 +1495,7 @@
 
 .projectsScroller {
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   padding: 0.15rem 0 0.35rem;
   scrollbar-width: none;

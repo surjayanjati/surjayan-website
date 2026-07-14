@@ -13,12 +13,29 @@ interface ProjectGalleryPreviewProps {
   layout?: "rail" | "grid";
 }
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 780);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  return isMobile;
+}
+
 export function ProjectGalleryPreview({
   gallery,
   eyebrow = "Mobile Product Views",
   previewLimit = 3,
   layout = "rail"
 }: ProjectGalleryPreviewProps) {
+  const isMobile = useIsMobile();
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [isModalActive, setIsModalActive] = useState(false);
@@ -29,7 +46,7 @@ export function ProjectGalleryPreview({
     return null;
   }
 
-  const visibleGallery = gallery.slice(0, previewLimit);
+  const visibleGallery = gallery.slice(0, isMobile ? 1 : previewLimit);
   function openGalleryAt(index: number) {
     if (typeof window !== "undefined") {
       const previewImage = new window.Image();
@@ -126,7 +143,6 @@ export function ProjectGalleryPreview({
                     />
                   </div>
                 </button>
-                <figcaption>{item.title}</figcaption>
               </figure>
             ))}
           </div>
@@ -154,7 +170,6 @@ export function ProjectGalleryPreview({
                     />
                   </div>
                 </button>
-                <figcaption>{item.title}</figcaption>
               </figure>
             ))}
           </div>
