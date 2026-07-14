@@ -78,7 +78,6 @@ export default async function ProjectsPage() {
                 caseStudyCta={content.ui.projectsSection.caseStudyCta}
                 browseAllCta={content.ui.projectsSection.browseAllCta}
                 showBrowseAllCta={false}
-                stackOnMobile
               />
             </div>
           </div>
