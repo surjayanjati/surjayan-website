@@ -1,4 +1,15 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap');
+
 :root {
+  /* ── Typographic Scale ── */
+  --fs-hero: clamp(2.75rem, 6vw, 4.5rem);
+  --fs-display: clamp(2rem, 4vw, 3rem);
+  --fs-h1: clamp(1.75rem, 3vw, 2.25rem);
+  --fs-h2: clamp(1.35rem, 2.2vw, 1.75rem);
+  --fs-h3: clamp(1.1rem, 1.6vw, 1.35rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
   --bg: #ffffff;
   --bg-deep: #f3f3f3;
   --surface: rgba(255, 255, 255, 0.92);
@@ -91,7 +102,9 @@ body {
   color: var(--ink-strong);
   background: var(--body-gradient);
   background-color: var(--bg);
-  font-family: "Avenir Next", "Manrope", "Segoe UI", sans-serif;
+  font-family: "Satoshi", sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.7;
   transition: background-color 300ms ease, color 300ms ease;
 }
 
@@ -117,7 +130,7 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-family: "Satoshi", "Avenir Next Condensed", "Trebuchet MS", sans-serif;
+  font-family: "Satoshi", sans-serif;
   font-weight: 700;
   color: var(--ink-strong);
 }
