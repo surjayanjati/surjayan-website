@@ -230,6 +230,7 @@ ul {
 .reveal-init-base {
   opacity: 0;
   will-change: transform, opacity;
+  animation: none !important;
 }
 
 .reveal-init {
