@@ -19,10 +19,10 @@ interface ProjectsSectionProps {
 
 function getProjectCardHighlights(highlights: string[], isStackedLayout: boolean) {
   if (isStackedLayout) {
-    return highlights;
+    return highlights.slice(0, 3);
   }
 
-  return highlights.slice(0, 3);
+  return highlights.slice(0, 2);
 }
 
 export function ProjectsSection({
@@ -136,7 +136,6 @@ export function ProjectsSection({
                           </>
                         ) : null}
                         <p className={styles.projectTagline}>{project.tagline}</p>
-                        <p>{project.summary}</p>
 
                         <ul className={styles.detailList}>
                           {visibleHighlights.map((highlight, index) => (
