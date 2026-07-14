@@ -232,10 +232,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       </div>
                       <h3>{item.name}</h3>
                       <p className={styles.projectTagline}>{item.tagline}</p>
-                      <p>{item.summary}</p>
                       <div className={styles.linkRow}>
                         <Link className={styles.textCta} href={`/projects/${item.id}`}>
-                          {content.ui.projectsSection.caseStudyCta} <span aria-hidden="true">→</span>
+                          {content.ui.projectsSection.caseStudyCta === "View Details" ? "Read Case Study" : content.ui.projectsSection.caseStudyCta} <span aria-hidden="true">→</span>
                         </Link>
                       </div>
                     </article>

@@ -524,7 +524,7 @@ export const portfolioData: SiteContent = {
     },
     projectsSection: {
       galleryEyebrow: "Mobile Product Views",
-      caseStudyCta: "View Details",
+      caseStudyCta: "Read Case Study",
       browseAllCta: "Browse All Project Pages"
     },
     planningSection: {

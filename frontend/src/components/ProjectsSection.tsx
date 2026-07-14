@@ -19,10 +19,10 @@ interface ProjectsSectionProps {
 
 function getProjectCardHighlights(highlights: string[], isStackedLayout: boolean) {
   if (isStackedLayout) {
-    return highlights.slice(0, 3);
+    return highlights.slice(0, 4);
   }
 
-  return highlights.slice(0, 2);
+  return highlights.slice(0, 4);
 }
 
 export function ProjectsSection({
@@ -163,7 +163,7 @@ export function ProjectsSection({
 
                       <div className={`${styles.linkRow} ${styles.projectRailActions}`}>
                         <Link className={styles.textCta} href={`/projects/${project.id}`}>
-                          {caseStudyCta} <span aria-hidden="true">→</span>
+                          {caseStudyCta === "View Details" ? "Read Case Study" : caseStudyCta} <span aria-hidden="true">→</span>
                         </Link>
                         {projectLinks.map((link) => (
                           <a
