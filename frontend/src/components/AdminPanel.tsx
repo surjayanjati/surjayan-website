@@ -197,6 +197,312 @@ function createEmptyLabelValueItem(): LabelValueItem {
   };
 }
 
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+
+function parseMonthYear(str: string): string | null {
+  const parts = str.trim().split(/\s+/);
+  if (parts.length === 2) {
+    const monthName = parts[0];
+    const year = parts[1];
+    const monthIndex = MONTH_NAMES.findIndex(
+      (m) => m.toLowerCase().startsWith(monthName.toLowerCase())
+    );
+    if (monthIndex !== -1 && /^\d{4}$/.test(year)) {
+      const mm = String(monthIndex + 1).padStart(2, "0");
+      return `${year}-${mm}`;
+    }
+  }
+  return null;
+}
+
+function parsePeriodString(str: string) {
+  const normalized = (str || "").trim();
+  if (!normalized) {
+    return {
+      type: "calendar" as const,
+      startMonth: "",
+      endMonth: "",
+      isPresent: true,
+      isSingle: false,
+      customText: ""
+    };
+  }
+  
+  const parts = normalized.split(/\s*-\s*/);
+  if (parts.length === 1) {
+    const my = parseMonthYear(parts[0]);
+    if (my) {
+      return {
+        type: "calendar" as const,
+        startMonth: my,
+        endMonth: "",
+        isPresent: false,
+        isSingle: true,
+        customText: ""
+      };
+    }
+    return {
+      type: "custom" as const,
+      startMonth: "",
+      endMonth: "",
+      isPresent: false,
+      isSingle: false,
+      customText: normalized
+    };
+  } else if (parts.length === 2) {
+    const startMy = parseMonthYear(parts[0]);
+    if (!startMy) {
+      return {
+        type: "custom" as const,
+        startMonth: "",
+        endMonth: "",
+        isPresent: false,
+        isSingle: false,
+        customText: normalized
+      };
+    }
+    
+    if (parts[1].toLowerCase() === "present") {
+      return {
+        type: "calendar" as const,
+        startMonth: startMy,
+        endMonth: "",
+        isPresent: true,
+        isSingle: false,
+        customText: ""
+      };
+    }
+    
+    const endMy = parseMonthYear(parts[1]);
+    if (endMy) {
+      return {
+        type: "calendar" as const,
+        startMonth: startMy,
+        endMonth: endMy,
+        isPresent: false,
+        isSingle: false,
+        customText: ""
+      };
+    }
+  }
+  return {
+    type: "custom" as const,
+    startMonth: "",
+    endMonth: "",
+    isPresent: false,
+    isSingle: false,
+    customText: normalized
+  };
+}
+
+function formatMonthYear(val: string): string {
+  if (!val) return "";
+  const parts = val.split("-");
+  if (parts.length === 2) {
+    const y = parts[0];
+    const m = parseInt(parts[1], 10);
+    if (m >= 1 && m <= 12) {
+      return `${MONTH_NAMES[m - 1]} ${y}`;
+    }
+  }
+  return val;
+}
+
+interface PeriodPickerProps {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  className?: string;
+}
+
+function PeriodPicker({ label, value, onChange, className }: PeriodPickerProps) {
+  const parsed = useMemo(() => parsePeriodString(value), [value]);
+
+  const [type, setType] = useState<"calendar" | "custom">(parsed.type);
+  const [startMonth, setStartMonth] = useState(parsed.startMonth);
+  const [endMonth, setEndMonth] = useState(parsed.endMonth);
+  const [isPresent, setIsPresent] = useState(parsed.isPresent);
+  const [isSingle, setIsSingle] = useState(parsed.isSingle);
+  const [customText, setCustomText] = useState(parsed.customText);
+
+  useEffect(() => {
+    setType(parsed.type);
+    setStartMonth(parsed.startMonth);
+    setEndMonth(parsed.endMonth);
+    setIsPresent(parsed.isPresent);
+    setIsSingle(parsed.isSingle);
+    setCustomText(parsed.customText);
+  }, [parsed]);
+
+  const triggerChange = (
+    newType: "calendar" | "custom",
+    newStart: string,
+    newEnd: string,
+    newIsPresent: boolean,
+    newIsSingle: boolean,
+    newCustom: string
+  ) => {
+    if (newType === "custom") {
+      onChange(newCustom);
+    } else {
+      if (!newStart) {
+        onChange("");
+        return;
+      }
+      const startStr = formatMonthYear(newStart);
+      if (newIsSingle) {
+        onChange(startStr);
+      } else if (newIsPresent) {
+        onChange(`${startStr} - Present`);
+      } else {
+        const endStr = newEnd ? formatMonthYear(newEnd) : "";
+        if (endStr) {
+          onChange(`${startStr} - ${endStr}`);
+        } else {
+          onChange(startStr);
+        }
+      }
+    }
+  };
+
+  const handleTypeChange = (newType: "calendar" | "custom") => {
+    setType(newType);
+    if (newType === "calendar") {
+      const now = new Date();
+      const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const defaultStart = startMonth || currentMonth;
+      setStartMonth(defaultStart);
+      triggerChange(newType, defaultStart, endMonth, isPresent, isSingle, customText);
+    } else {
+      const currentString = generatePeriodString();
+      setCustomText(currentString);
+      triggerChange(newType, startMonth, endMonth, isPresent, isSingle, currentString);
+    }
+  };
+
+  const generatePeriodString = () => {
+    if (type === "custom") return customText;
+    if (!startMonth) return "";
+    const startStr = formatMonthYear(startMonth);
+    if (isSingle) return startStr;
+    if (isPresent) return `${startStr} - Present`;
+    if (!endMonth) return startStr;
+    return `${startStr} - ${formatMonthYear(endMonth)}`;
+  };
+
+  return (
+    <div className={`${styles.field} ${className ?? ""}`}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <span>{label}</span>
+        <div style={{ display: "flex", gap: "0.8rem", fontSize: "0.82rem" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: "0.25rem", cursor: "pointer" }}>
+            <input
+              type="radio"
+              checked={type === "calendar"}
+              onChange={() => handleTypeChange("calendar")}
+              style={{ accentColor: "#111" }}
+            />
+            Calendar Range
+          </label>
+          <label style={{ display: "flex", alignItems: "center", gap: "0.25rem", cursor: "pointer" }}>
+            <input
+              type="radio"
+              checked={type === "custom"}
+              onChange={() => handleTypeChange("custom")}
+              style={{ accentColor: "#111" }}
+            />
+            Custom Text
+          </label>
+        </div>
+      </div>
+
+      {type === "custom" ? (
+        <input
+          type="text"
+          value={customText}
+          placeholder="e.g. Featured Product Build"
+          onChange={(e) => {
+            setCustomText(e.target.value);
+            triggerChange("custom", startMonth, endMonth, isPresent, isSingle, e.target.value);
+          }}
+        />
+      ) : (
+        <div style={{ display: "grid", gap: "0.75rem", background: "rgba(0,0,0,0.02)", padding: "0.8rem", borderRadius: "0.8rem", border: "1px solid rgba(0,0,0,0.06)" }}>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", flex: 1, minWidth: "120px" }}>
+              <span style={{ fontSize: "0.74rem", opacity: 0.8 }}>Start Month</span>
+              <input
+                type="month"
+                value={startMonth}
+                style={{ padding: "0.4rem 0.6rem", borderRadius: "0.5rem", border: "1px solid rgba(0,0,0,0.1)", font: "inherit" }}
+                onChange={(e) => {
+                  setStartMonth(e.target.value);
+                  triggerChange("calendar", e.target.value, endMonth, isPresent, isSingle, customText);
+                }}
+              />
+            </label>
+
+            {!isSingle && (
+              <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", flex: 1, minWidth: "120px" }}>
+                <span style={{ fontSize: "0.74rem", opacity: 0.8 }}>End Month</span>
+                <input
+                  type="month"
+                  value={endMonth}
+                  disabled={isPresent}
+                  style={{ padding: "0.4rem 0.6rem", borderRadius: "0.5rem", border: "1px solid rgba(0,0,0,0.1)", font: "inherit", opacity: isPresent ? 0.5 : 1 }}
+                  onChange={(e) => {
+                    setEndMonth(e.target.value);
+                    triggerChange("calendar", startMonth, e.target.value, isPresent, isSingle, customText);
+                  }}
+                />
+              </label>
+            )}
+          </div>
+
+          <div style={{ display: "flex", gap: "1.2rem", flexWrap: "wrap", fontSize: "0.82rem", borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: "0.5rem" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "0.3rem", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={isSingle}
+                style={{ accentColor: "#111" }}
+                onChange={(e) => {
+                  const check = e.target.checked;
+                  setIsSingle(check);
+                  triggerChange("calendar", startMonth, endMonth, isPresent, check, customText);
+                }}
+              />
+              Single Month (No Range)
+            </label>
+
+            {!isSingle && (
+              <label style={{ display: "flex", alignItems: "center", gap: "0.3rem", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={isPresent}
+                  style={{ accentColor: "#111" }}
+                  onChange={(e) => {
+                    const check = e.target.checked;
+                    setIsPresent(check);
+                    triggerChange("calendar", startMonth, endMonth, check, isSingle, customText);
+                  }}
+                />
+                Ongoing (Present)
+              </label>
+            )}
+          </div>
+          
+          <div style={{ fontSize: "0.78rem", color: "#555", marginTop: "0.2rem" }}>
+            <strong>Preview:</strong> {generatePeriodString() || "(Empty)"}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface FieldProps {
   label: string;
   value: string;
@@ -1676,7 +1982,7 @@ export function AdminPanel() {
                         <Field label="Company" value={experience.company} onChange={(value) => updateContent((draft) => { draft.experiences[index].company = value; })} />
                         <Field label="Company Note" value={experience.companyNote ?? ""} onChange={(value) => updateContent((draft) => { draft.experiences[index].companyNote = value; })} />
                         <Field label="Location" value={experience.location} onChange={(value) => updateContent((draft) => { draft.experiences[index].location = value; })} />
-                        <Field label="Period" value={experience.period} onChange={(value) => updateContent((draft) => { draft.experiences[index].period = value; })} />
+                        <PeriodPicker className={styles.fullWidth} label="Period" value={experience.period} onChange={(value) => updateContent((draft) => { draft.experiences[index].period = value; })} />
                         <TagField
                           className={styles.fullWidth}
                           label="Stack"
@@ -1821,7 +2127,7 @@ export function AdminPanel() {
                                 <Field label="ID" value={project.id} onChange={(value) => updateContent((draft) => { draft.projects[index].id = value; })} />
                                 <Field label="Name" value={project.name} onChange={(value) => updateContent((draft) => { draft.projects[index].name = value; })} />
                                 <Field label="Category" value={project.category} onChange={(value) => updateContent((draft) => { draft.projects[index].category = value; })} />
-                                <Field label="Period" value={project.period} onChange={(value) => updateContent((draft) => { draft.projects[index].period = value; })} />
+                                <PeriodPicker className={styles.fullWidth} label="Period" value={project.period} onChange={(value) => updateContent((draft) => { draft.projects[index].period = value; })} />
                                 <Field label="Preview Eyebrow" value={project.galleryEyebrow ?? ""} onChange={(value) => updateContent((draft) => { draft.projects[index].galleryEyebrow = value; })} />
                                 <Field className={styles.fullWidth} label="Tagline" multiline rows={3} value={project.tagline} onChange={(value) => updateContent((draft) => { draft.projects[index].tagline = value; })} />
                                 <Field label="Role" value={project.role} onChange={(value) => updateContent((draft) => { draft.projects[index].role = value; })} />
