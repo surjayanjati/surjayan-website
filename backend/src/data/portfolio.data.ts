@@ -529,9 +529,9 @@ export const portfolioData: SiteContent = {
     },
     planningSection: {
       quote: "The first thing that engineers try to do is make it work. And then when you make it work, you optimize.",
-      eyebrow: "",
-      title: "",
-      description: ""
+      eyebrow: "System Design",
+      title: "System architecture, database schemas, and workflows.",
+      description: "A preview of how I plan features, design asynchronous tasks, integrate APIs, and coordinate releases before writing code."
     },
     contactSection: {
       detailsTitle: "Contact Details",
