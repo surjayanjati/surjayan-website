@@ -291,3 +291,31 @@ ul {
 .reveal-init-base:nth-child(6) { transition-delay: 400ms; }
 .reveal-init-base:nth-child(7) { transition-delay: 480ms; }
 .reveal-init-base:nth-child(8) { transition-delay: 560ms; }
+
+/* Responsive Typography Scale Overrides */
+@media (max-width: 780px) {
+  :root {
+    --fs-hero: clamp(2.35rem, 11vw, 3rem);
+    --fs-display: clamp(1.75rem, 8vw, 2.2rem);
+    --fs-h1: clamp(1.5rem, 6vw, 1.85rem);
+    --fs-h2: clamp(1.2rem, 5vw, 1.45rem);
+    --fs-h3: clamp(1rem, 4vw, 1.2rem);
+    --fs-body: 0.95rem;
+    --fs-sm: 0.85rem;
+    --fs-xs: 0.72rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --fs-hero: clamp(2rem, 10vw, 2.5rem);
+    --fs-display: clamp(1.6rem, 7vw, 1.9rem);
+    --fs-h1: clamp(1.35rem, 5vw, 1.55rem);
+    --fs-h2: clamp(1.1rem, 4vw, 1.25rem);
+    --fs-h3: clamp(0.95rem, 3.5vw, 1.1rem);
+    --fs-body: 0.92rem;
+    --fs-sm: 0.82rem;
+    --fs-xs: 0.7rem;
+  }
+}
+
