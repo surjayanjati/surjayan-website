@@ -93,8 +93,6 @@ export function Header({ currentPath, homeLabel, brandCaption, ctaLabel, drawerF
           <div className={styles.brandBlock}>
             <Link className={styles.brandLogo} href="/" aria-label="Home">
               <svg
-                width="36"
-                height="36"
                 viewBox="0 0 40 40"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
