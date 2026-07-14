@@ -13,20 +13,26 @@ interface ProjectGalleryPreviewProps {
   layout?: "rail" | "grid";
 }
 
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
+function useGalleryLimit(defaultLimit: number) {
+  const [limit, setLimit] = useState(defaultLimit);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 780);
+    const checkLimit = () => {
+      if (window.innerWidth <= 560) {
+        setLimit(2);
+      } else if (window.innerWidth <= 780) {
+        setLimit(3);
+      } else {
+        setLimit(defaultLimit);
+      }
     };
 
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+    checkLimit();
+    window.addEventListener("resize", checkLimit);
+    return () => window.removeEventListener("resize", checkLimit);
+  }, [defaultLimit]);
 
-  return isMobile;
+  return limit;
 }
 
 export function ProjectGalleryPreview({
@@ -35,7 +41,7 @@ export function ProjectGalleryPreview({
   previewLimit = 3,
   layout = "rail"
 }: ProjectGalleryPreviewProps) {
-  const isMobile = useIsMobile();
+  const limit = useGalleryLimit(previewLimit);
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [isModalActive, setIsModalActive] = useState(false);
@@ -46,7 +52,7 @@ export function ProjectGalleryPreview({
     return null;
   }
 
-  const visibleGallery = gallery.slice(0, isMobile ? 1 : previewLimit);
+  const visibleGallery = gallery.slice(0, limit);
   function openGalleryAt(index: number) {
     if (typeof window !== "undefined") {
       const previewImage = new window.Image();
