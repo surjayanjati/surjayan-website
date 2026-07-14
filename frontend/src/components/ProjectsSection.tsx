@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProjectGalleryPreview } from "@/components/ProjectGalleryPreview";
+import { ProjectLinkIcon } from "@/components/ProjectLinkIcon";
 import { normalizeProjectLink } from "@/lib/projectLinks";
 import { Project, SectionContent } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
@@ -172,7 +173,8 @@ export function ProjectsSection({
                             target="_blank"
                             rel="noreferrer"
                           >
-                            {link.label}
+                            <ProjectLinkIcon kind={link.kind} />
+                            <span>{link.label}</span>
                           </a>
                         ))}
                       </div>

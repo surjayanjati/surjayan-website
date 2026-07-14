@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ProjectLinkIcon } from "@/components/ProjectLinkIcon";
 import { ProjectMediaStrip } from "@/components/ProjectMediaStrip";
 import { normalizeProjectLink } from "@/lib/projectLinks";
 import { getSiteContent } from "@/lib/api";
@@ -88,7 +89,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     <div className={styles.linkRow}>
                       {projectLinks.map((link) => (
                         <a key={`${project.id}-${link.kind}-${link.href}`} href={link.href} target="_blank" rel="noreferrer">
-                          {link.label}
+                          <ProjectLinkIcon kind={link.kind} />
+                          <span>{link.label}</span>
                         </a>
                       ))}
                     </div>
