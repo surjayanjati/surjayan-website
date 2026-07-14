@@ -2,7 +2,7 @@ import { ProjectLinkKind } from "@/types/portfolio";
 import styles from "./portfolio.module.css";
 
 interface ProjectLinkIconProps {
-  kind: ProjectLinkKind;
+  kind?: ProjectLinkKind;
 }
 
 export function ProjectLinkIcon({ kind }: ProjectLinkIconProps) {
