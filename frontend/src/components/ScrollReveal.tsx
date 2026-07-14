@@ -18,7 +18,7 @@ export function ScrollReveal() {
       { selector: `.${styles.aboutCopy}`, animation: "reveal-init" },
       { selector: `.${styles.aboutThemeCard}`, animation: "reveal-init" },
       { selector: `.${styles.experienceIntro}`, animation: "reveal-left" },
-      { selector: `.${styles.timelineStep}`, animation: "reveal-init" },
+      { selector: `.${styles.timelineStep}`, animation: "reveal-alternate" },
       { selector: `.${styles.planningShowcaseIntro}`, animation: "reveal-left" },
       { selector: `.${styles.planningShowcaseCard}`, animation: "reveal-init" },
       { selector: `.${styles.projectsIntro}`, animation: "reveal-left" },
