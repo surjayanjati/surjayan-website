@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" rx="24" fill="#0B1120"/>
+  <rect x="24" y="24" width="1152" height="672" rx="18" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <text x="60" y="76" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">WhatsApp Cloud API &amp; Real-Time Broadcast Pipeline</text>
+  <text x="60" y="106" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Express Webhook Listener · Message Queue · MongoDB · Pub/Sub Admin Chat &amp; CSV Broadcasts</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+
+  <rect x="60" y="170" width="220" height="120" rx="14" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+  <text x="170" y="218" text-anchor="middle" fill="#22C55E" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EXTERNAL API</text>
+  <text x="170" y="244" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">WhatsApp Cloud API</text>
+  <text x="170" y="268" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Text, Media &amp; Location</text>
+
+  <line x1="280" y1="230" x2="353" y2="230" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="360" y="170" width="240" height="120" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <text x="480" y="218" text-anchor="middle" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">INGESTION</text>
+  <text x="480" y="244" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Express Webhook</text>
+  <text x="480" y="268" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Signature &amp; Payload Parse</text>
+
+  <line x1="600" y1="230" x2="673" y2="230" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="680" y="170" width="220" height="120" rx="14" fill="#1E293B" stroke="#FBBF24" stroke-width="2"/>
+  <text x="790" y="218" text-anchor="middle" fill="#FBBF24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">ORDERING</text>
+  <text x="790" y="244" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Message Queue</text>
+  <text x="790" y="268" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Chronological Delivery</text>
+
+  <line x1="900" y1="230" x2="963" y2="230" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="970" y="170" width="170" height="120" rx="14" fill="#1E293B" stroke="#818CF8" stroke-width="2"/>
+  <text x="1055" y="218" text-anchor="middle" fill="#818CF8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PERSISTENCE</text>
+  <text x="1055" y="244" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">MongoDB</text>
+  <text x="1055" y="268" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Chats &amp; Read Status</text>
+
+  <line x1="1055" y1="290" x2="1055" y2="412" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="820" y="420" width="320" height="120" rx="14" fill="#1E293B" stroke="#F472B6" stroke-width="2"/>
+  <text x="980" y="468" text-anchor="middle" fill="#F472B6" font-family="system-ui, sans-serif" font-size="13" font-weight="700">REAL-TIME SYNC</text>
+  <text x="980" y="494" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Pub/Sub Messaging Layer</text>
+  <text x="980" y="518" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Live Agent-User Sync</text>
+
+  <line x1="820" y1="480" x2="737" y2="480" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="420" y="420" width="310" height="120" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+  <text x="575" y="468" text-anchor="middle" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">SUPPORT CONSOLE</text>
+  <text x="575" y="494" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Admin Chat &amp; Campaigns</text>
+  <text x="575" y="518" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">CSV Upload + Templates</text>
+
+  <line x1="420" y1="480" x2="347" y2="480" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="60" y="420" width="280" height="120" rx="14" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/>
+  <text x="200" y="468" text-anchor="middle" fill="#A78BFA" font-family="system-ui, sans-serif" font-size="13" font-weight="700">AUTOMATION</text>
+  <text x="200" y="494" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Offline Email Alerts</text>
+  <text x="200" y="518" text-anchor="middle" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">After-Hours Escalation</text>
+
+  <text x="60" y="646" fill="#64748B" font-family="system-ui, sans-serif" font-size="13">Reshape Technologies · Real-Time WhatsApp Support &amp; Broadcast Architecture</text>
+</svg>

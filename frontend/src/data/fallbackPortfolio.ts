@@ -3,22 +3,22 @@ import { SiteContent } from "@/types/portfolio";
 export const fallbackPortfolio: SiteContent = {
   profile: {
     name: "Surjayan Jati",
-    title: "Software Developer",
-    location: "",
-    availability: "Available for product builds, platform work, and modern frontend refreshes.",
+    title: "Senior Full-Stack Software Engineer",
+    location: "Kolkata, India",
+    availability: "Available for product builds, platform work, and AI-powered full-stack systems.",
     greeting: "Hi, Surjayan Jati here.",
     summary:
-      "Full-stack developer with 3+ years of experience building polished web and mobile products, dependable APIs, backend services, deployment services, and microservices for production teams.",
+      "Full-Stack Software Engineer with 4+ years of experience building and supporting web and mobile product ecosystems across frontend, backend, cloud infrastructure, and AI-powered workflows. Hands-on experience developing React applications and admin dashboards, Node.js/Express.js and Python/FastAPI services, REST APIs, gRPC services, microservices, and serverless systems.",
     links: [
       {
         label: "Phone",
-        value: "8240765325",
+        value: "+91 8240765325",
         href: "tel:+918240765325"
       },
       {
         label: "Email",
-        value: "surjojati@gmail.com",
-        href: "mailto:surjojati@gmail.com"
+        value: "surjayanwork@gmail.com",
+        href: "mailto:surjayanwork@gmail.com"
       },
       {
         label: "LinkedIn",
@@ -33,38 +33,38 @@ export const fallbackPortfolio: SiteContent = {
     ],
     skillGroups: [
       {
-        category: "Frontend Craft",
-        items: ["React", "Next.js", "Redux", "Microfrontend"]
+        category: "Frontend Development",
+        items: ["React.js", "Next.js", "Redux", "Microfrontends", "Responsive Web Applications", "Admin Dashboards"]
       },
       {
-        category: "Backend Systems",
+        category: "Backend Development",
         items: [
+          "TypeScript",
           "Node.js",
           "Express.js",
-          "REST APIs",
+          "Python",
+          "FastAPI",
+          "REST API Development",
+          "gRPC",
           "Microservices",
-          "MongoDB",
-          "SQL",
-          "Azure Functions",
-          "Serverless Architecture"
+          "Azure Functions"
         ]
       },
       {
-        category: "Cloud Work",
-        items: [
-          "Azure Deployment",
-          "Azure Storage",
-          "Azure queue",
-          "ACA",
-          "S3",
-          "EC2",
-          "Azure Service Bus",
-          "Azure Pub Sub"
-        ]
+        category: "Databases & Vector Search",
+        items: ["MongoDB", "PostgreSQL", "Pinecone", "Vector Databases"]
       },
       {
-        category: "Tools",
-        items: ["Firebase", "Redis", "Rabbitmq", "Docker", "Expo"]
+        category: "Cloud & DevOps",
+        items: ["Microsoft Azure", "AWS", "Amazon S3", "Docker", "CI/CD", "Kubernetes (Basic)", "Cloud Deployments"]
+      },
+      {
+        category: "Messaging & Integrations",
+        items: ["Redis", "Firebase", "RabbitMQ", "Razorpay", "RevenueCat", "Meta Ads API", "Agora"]
+      },
+      {
+        category: "AI & LLM Engineering",
+        items: ["Retrieval-Augmented Generation (RAG)", "LangChain", "LangGraph", "OpenAI LLMs", "Vector Search", "Tool Calling", "MCP"]
       }
     ]
   },
@@ -77,34 +77,34 @@ export const fallbackPortfolio: SiteContent = {
         "My work sits between product thinking, UI craft, and reliable backend execution.",
       bio: [
         "I enjoy taking an idea from rough product direction into interfaces, APIs, workflows, and production releases that feel considered end to end.",
-        "That usually means combining React or React Native surfaces with Node.js services, cloud queues, storage pipelines, and practical AI-assisted features.",
+        "That usually means combining React surfaces with Node.js services, cloud queues, storage pipelines, and practical AI-assisted features.",
         "I care about clean delivery, maintainable systems, and products that still feel calm and easy to use as they grow."
       ],
       themes: [
         {
           title: "Frontend Craft",
-          items: ["React", "Next.js", "React Native", "Redux"]
+          items: ["React.js", "Next.js", "Redux", "Microfrontends"]
         },
         {
           title: "Backend Systems",
           items: [
+            "TypeScript",
             "Node.js",
             "Express.js",
+            "Python",
+            "FastAPI",
             "REST APIs",
-            "Microservices",
-            "MongoDB",
-            "SQL",
-            "Azure Functions",
-            "Queues"
+            "gRPC",
+            "Microservices"
           ]
         },
         {
-          title: "Cloud Delivery",
-          items: ["Azure Deployment", "AWS Deployment", "Amazon S3", "Blob Storage", "CI/CD", "GitHub Actions"]
+          title: "Cloud & AI",
+          items: ["Microsoft Azure", "AWS", "Docker", "CI/CD", "RAG", "LangChain", "LangGraph", "OpenAI LLMs"]
         },
         {
-          title: "Shipping Work",
-          items: ["Firebase", "RabbitMQ", "Play Store", "App Store"]
+          title: "Data & Integrations",
+          items: ["MongoDB", "PostgreSQL", "Pinecone", "Redis", "RabbitMQ", "Razorpay", "RevenueCat", "Agora"]
         }
       ]
     },
@@ -143,88 +143,105 @@ export const fallbackPortfolio: SiteContent = {
   },
   experiences: [
     {
-      id: "respage",
-      role: "Sr. Software Engineer - (Respage Technologies)",
-      company: "",
+      id: "reshape-technologies",
+      role: "Senior Software Engineer",
+      company: "Reshape Technologies",
       location: "Jaipur, India",
-      period: "March 2023 - Present",
+      period: "May 2024 – Sep 2026",
       stack: [
         "Node.js",
         "Express.js",
+        "Python",
+        "FastAPI",
         "REST APIs",
+        "gRPC",
         "React",
-        "React Native",
-        "MongoDB",
-        "SQL",
-        "Firebase",
-        "Microservices",
+        "Redux",
+        "RAG",
+        "Vector Search",
+        "Razorpay",
+        "Meta Ads API",
         "Azure Functions",
-        "Azure Deployment",
-        "RabbitMQ"
+        "Azure"
       ],
       achievements: [
-        "Worked closely with leadership on product planning, backend architecture, and delivery strategy.",
-        "Engineered downstream conversion tracking pipelines integrating Meta Conversions API (CAPI), mapping trial conversions back to ad-attributions to optimize ad-targeting scopes, helping scale organizational revenue by up to 3x.",
-        "Built APIs for campaigns, lead automation, payments, uploads, AI meal logging, and WhatsApp integrations.",
-        "Shipped responsive web and mobile experiences with React, React Native, and Redux, implementing global state management and asynchronous store actions with Redux Thunk.",
-        "Supported push notifications, release workflows, and production deployments across mobile stores.",
-        "Built and maintained backend services and microservices for scalable production workflows.",
-        "Designed and managed event-driven cloud architectures on Azure, leveraging Azure Functions, Blob Storage, and Queue Storage for serverless, asynchronous task execution.",
-        "Implemented reliable message queue management and background processing pipelines using RabbitMQ and Azure Storage Queues to handle high-throughput workloads."
+        "Collaborated with the CEO and CTO on product roadmap planning, system design diagrams, and API architecture across core mobile and admin platforms.",
+        "Engineered a conversion-tracking pipeline integrating Razorpay webhooks with Meta Ads APIs, contributing to a 3.5x increase in trial user sign-ups.",
+        "Optimized nutrition logging with Retrieval-Augmented Generation (RAG) pipelines and vector search, improving meal-logging speed by 30%.",
+        "Developed REST APIs, gRPC services, and Express.js/FastAPI microservices, alongside responsive React/Redux admin dashboards for authentication, payments, file uploads, and core operations.",
+        "Managed Azure production deployments, CI/CD workflows, storage accounts, and queue management."
       ]
     },
     {
       id: "nomatic-techworks",
-      role: "Software Engineer - (Nomatic Techworks)",
-      company: "",
-      location: "Jaipur, India",
-      period: "March 2023 - May 2024",
+      role: "Software Engineer",
+      company: "Nomatic Techworks Private Limited",
+      location: "Remote, India",
+      period: "Mar 2023 – Apr 2024",
       stack: [
         "React",
-        "React Native",
         "Node.js",
         "Express.js",
-        "MongoDB",
-        "SQL",
-        "Redux",
-        "Firebase",
+        "Serverless",
         "REST APIs",
-        "Microservices"
+        "MongoDB",
+        "PostgreSQL",
+        "Cloud Architecture"
       ],
       achievements: [
-        "Built product features across web and mobile interfaces for the Reshape ecosystem and related internal tools.",
-        "Delivered responsive React and React Native flows focused on onboarding, tracking, and daily user engagement.",
-        "Worked with backend teams on API integration, data handling, microservices, and production-ready user journeys.",
-        "Improved release quality through bug fixing, feature refinement, and close coordination with product stakeholders."
+        "Owned the backend roadmap and serverless system architecture for Homeowner, a Canadian real-estate management platform supporting multi-property workflows.",
+        "Led a three-person engineering team to architect and deliver a payment-expenditure analytics system for IRCTC North India (Rajasthan region), streamlining regional financial reporting.",
+        "Built and maintained core backend and frontend applications using serverless cloud architecture and React."
+      ]
+    },
+    {
+      id: "adosy-digital",
+      role: "Web Developer & SEO Executive",
+      company: "Adosy Digital Solutions",
+      location: "Remote / Kolkata",
+      period: "Sep 2021 – Oct 2022",
+      stack: [
+        "PHP",
+        "Node.js",
+        "Express.js",
+        "React.js",
+        "REST APIs",
+        "CRM",
+        "Technical SEO"
+      ],
+      achievements: [
+        "Completed a six-month internship followed by seven months full-time, developing internal and client backend services using PHP and Node.js/Express.js.",
+        "Built REST APIs and responsive React.js websites for real-estate clients, and contributed core modules to the company's internal CRM product.",
+        "Managed on-page and technical SEO campaigns across multiple client accounts to improve search visibility and organic traffic."
       ]
     }
   ],
   projects: [
     {
       id: "reshope-fitness",
-      name: "Reshope Fitness Platform",
-      category: "AI-Powered Fitness Product",
-      period: "Featured Product Build",
-      tagline: "A connected fitness product where AI-assisted meal logging, coaching workflows, and reporting had to feel dependable in production.",
+      name: "Reshape App Backend, Website & Admin Panel",
+      category: "Reshape Technologies",
+      period: "May 2024 – Sep 2026",
+      tagline: "Product website, backend services, and admin panel for background AI meal processing, RevenueCat payments, real-time chat, and user monitoring across 70k+ users.",
       role: "Full-stack product development",
       collaboration: "Product, backend, web, and mobile delivery",
       status: "Live product ecosystem",
       summary:
-        "Built backend and product features for a fitness platform focused on meal tracking, workout monitoring, AI-assisted coaching, and trainer-facing workflows.",
+        "Developed the product website, backend services, and admin panel for background AI meal processing, cron jobs, RevenueCat payments, real-time chat, Firebase notifications, and automated WhatsApp/email workflows; built a user-monitoring system tracking activity, workout progress, and engagement across 70k+ users.",
       highlights: [
-        "Integrated OpenAI and Azure-backed AI capabilities into meal and coaching workflows.",
-        "Supported both trainer and user experiences across web and mobile touchpoints.",
-        "Connected reporting, structured data flows, and storage pipelines into the wider product system."
+        "Built background AI meal processing, cron jobs, RevenueCat payment workflows, and Firebase notifications.",
+        "Developed real-time chat and automated WhatsApp/email workflows for user engagement and support.",
+        "Engineered a user-monitoring system tracking activity, workout progress, and engagement across 70k+ users."
       ],
       outcomes: [
-        "Helped make AI-assisted product features practical inside everyday coaching workflows.",
-        "Supported a consistent product experience across trainer tools and end-user journeys.",
-        "Kept reporting and storage flows dependable enough for recurring production use."
+        "Scaled core backend and admin operations reliably across 70k+ active users.",
+        "Unified web, mobile, and trainer-facing workflows on a single dependable platform.",
+        "Automated recurring engagement and notification pipelines in production."
       ],
       stats: [
-        { label: "Role", value: "Full-stack delivery" },
-        { label: "Platform", value: "Web + mobile" },
-        { label: "Focus", value: "AI, reporting, cloud workflows" }
+        { label: "Scale", value: "70k+ users" },
+        { label: "Platform", value: "Web, Mobile & Admin" },
+        { label: "Focus", value: "AI meal processing, payments, chat" }
       ],
       detailSections: [
         {
@@ -237,26 +254,29 @@ export const fallbackPortfolio: SiteContent = {
         {
           title: "What I Built",
           content: [
-            "I worked across backend services and product-facing features to support meal logging, reporting, structured workflows, and the cloud systems needed to keep those flows reliable.",
-            "The implementation included LLM-assisted capabilities, storage-backed processing, and coordination between trainer-facing and user-facing product areas."
+            "I developed the product website, backend services, and admin panel supporting background AI meal processing, cron jobs, RevenueCat payments, real-time chat, Firebase notifications, and automated WhatsApp/email workflows.",
+            "I also built a user-monitoring system tracking activity, workout progress, and engagement across 70k+ users."
           ]
         },
         {
           title: "Why It Matters",
           content: [
-            "The strongest part of this project was not a single feature. It was making advanced product behavior feel usable and maintainable for a real production environment.",
-            "That required balancing product polish with practical backend decisions, especially around orchestration, data handling, and recurring reporting needs."
+            "The strongest part of this project was making advanced AI and real-time product behavior feel usable and maintainable at scale.",
+            "That required balancing product polish with practical backend decisions around orchestration, queues, payments, and monitoring."
           ]
         }
       ],
       technology: [
-        "Azure Functions",
+        "Node.js",
+        "Express.js",
         "React",
         "Redux",
         "MongoDB",
-        "SQL",
-        "Azure Storage Queues",
-        "Azure Storage Account"
+        "PostgreSQL",
+        "RevenueCat",
+        "Firebase",
+        "Azure Functions",
+        "Azure Storage Queues"
       ],
       links: [
         {
@@ -272,124 +292,214 @@ export const fallbackPortfolio: SiteContent = {
           href: "https://trainer.reshopapp.ai"
         }
       ],
-      gallery: []
+      gallery: [],
+      architectureGallery: [
+        {
+          title: "Background AI Meal Logging Architecture",
+          alt: "Event-driven AI meal logging architecture using RabbitMQ, Outbox Pattern, OpenAI Vision, and FCM",
+          src: "/planning/ai-meal-logging-architecture.svg"
+        },
+        {
+          title: "Scalable Notification Engine",
+          alt: "Multi-tenant notification delivery flow using Azure Queues and Firebase FCM",
+          src: "/planning/notification-engine-architecture.svg"
+        },
+        {
+          title: "Shared-Model Multi-Service Architecture",
+          alt: "Shared database model package architecture across Support-Backend and Nutribook-Backend",
+          src: "/planning/shared-model-architecture.svg"
+        },
+        {
+          title: "WhatsApp Cloud API & Broadcast Pipeline",
+          alt: "Real-time WhatsApp Cloud API webhook, queue, and Pub/Sub admin chat architecture",
+          src: "/planning/whatsapp-integration-architecture.svg"
+        }
+      ]
     },
     {
       id: "ai-reporting",
-      name: "AI Weekly Reports Engine",
-      category: "Internal Product System",
-      period: "Operational Reporting Build",
-      tagline: "A reporting workflow that turned recurring product data into visual, AI-assisted summaries and downloadable outputs.",
-      role: "Backend workflow and reporting delivery",
-      collaboration: "Automation, reporting, and product operations",
+      name: "AI-Based Progress Report System",
+      category: "Reshape Technologies",
+      period: "Jul 2024 – Sep 2024",
+      tagline: "LangChain/OpenAI LLM reporting service generating personalized AI insights and weekly visual PDF reports via an asynchronous Azure Queue pipeline.",
+      role: "Backend workflow and AI reporting",
+      collaboration: "Automation, AI reporting, and product operations",
       status: "Production automation workflow",
       summary:
-        "Designed AI-powered weekly reporting flows that packaged structured insights into readable summaries, charts, and downloadable PDFs for recurring business use.",
+        "Built a LangChain/OpenAI LLM reporting service that generated personalized AI insights and weekly visual reports for steps, food, water, workouts, and micronutrients; designed an asynchronous Azure Queue pipeline to compile and deliver downloadable PDF reports through batch email.",
       highlights: [
-        "Generated recurring report outputs for operational product use cases.",
-        "Connected backend orchestration with PDF creation and cloud-backed storage.",
-        "Focused on dependable delivery rather than one-off manual report generation."
+        "Built a LangChain/OpenAI LLM reporting service generating personalized AI insights across steps, food, water, workouts, and micronutrients.",
+        "Designed an asynchronous Azure Queue pipeline to compile weekly visual reports into downloadable PDFs.",
+        "Automated reliable batch email delivery for recurring weekly progress reports."
       ],
       outcomes: [
-        "Reduced the friction of producing repeatable report packages for internal teams.",
-        "Made report outputs easier to read, share, and download.",
-        "Created a stronger foundation for scaling recurring reporting without manual effort."
+        "Delivered personalized, visual weekly health reports automatically at scale.",
+        "Decoupled heavy LLM and PDF generation from request threads using Azure Queues.",
+        "Created a repeatable reporting architecture for ongoing user engagement."
       ],
       stats: [
-        { label: "System Type", value: "Automated reporting" },
-        { label: "Outputs", value: "Charts + PDFs" },
-        { label: "Core Need", value: "Reliable recurring delivery" }
+        { label: "AI Stack", value: "LangChain + OpenAI" },
+        { label: "Outputs", value: "Visual Charts + PDFs" },
+        { label: "Pipeline", value: "Async Azure Queue" }
       ],
       detailSections: [
         {
           title: "The Need",
           content: [
-            "Teams needed recurring weekly reports that could summarize information clearly and consistently without relying on ad hoc manual preparation each time.",
-            "The challenge was less about producing a document once and more about building a repeatable system that could keep running smoothly."
+            "Users and coaches needed recurring weekly progress reports that summarized steps, food, water, workouts, and micronutrients clearly without manual preparation.",
+            "The challenge was building an automated, fault-tolerant system that could generate personalized insights and visual PDFs reliably."
           ]
         },
         {
           title: "Delivery Approach",
           content: [
-            "I designed flows that combined backend processing, generated summaries, visual report elements, and downloadable PDF output into one delivery path.",
-            "The workflow also needed to play well with storage and orchestration so reports could be generated and distributed predictably."
+            "I built a LangChain/OpenAI LLM reporting service paired with an asynchronous Azure Queue pipeline to compile charts and downloadable PDF reports.",
+            "Batch email workflows handled scheduled distribution so reports arrived consistently."
           ]
         },
         {
           title: "End Result",
           content: [
-            "The final system turned recurring reporting into a productized operation rather than a manual task, which made it easier for teams to trust and reuse the output.",
-            "It also demonstrated how AI-assisted summaries can add value when they are wrapped inside a clear, repeatable reporting structure."
+            "The final system turned weekly progress reporting into a fully automated, personalized product experience.",
+            "It demonstrated how LLM-generated insights become far more valuable when wrapped in reliable asynchronous cloud orchestration."
+          ]
+        }
+      ],
+      technology: [
+        "LangChain",
+        "OpenAI LLMs",
+        "Node.js",
+        "Azure Functions",
+        "Azure Queue",
+        "PDF Generation",
+        "Batch Email"
+      ],
+      links: [],
+      architectureGallery: [
+        {
+          title: "AI-Based Weekly Progress Report Pipeline",
+          alt: "LangChain and OpenAI weekly report generation with Azure Storage Queue and batch email",
+          src: "/planning/weekly-reports-architecture.svg"
+        }
+      ]
+    },
+    {
+      id: "homeowner-app",
+      name: "Homeowner App & Serverless Backend",
+      category: "Nomatic Techworks",
+      period: "Oct 2023 – Apr 2024",
+      tagline: "Canadian real-estate management platform with property, lease, expense, and tenant workflows plus a RAG-powered AI chatbot for rental agreements.",
+      role: "Backend owner & serverless architect",
+      collaboration: "Product, mobile, and serverless backend delivery",
+      status: "Live on Google Play",
+      summary:
+        "Built property, lease, expense, and tenant-management workflows with automated rent and task reminders; developed document delivery and a RAG-powered AI chatbot to query uploaded rental agreements and extract key clauses.",
+      highlights: [
+        "Owned the serverless backend architecture for multi-property, lease, expense, and tenant-management workflows.",
+        "Implemented automated rent and task reminders alongside secure document delivery.",
+        "Built a RAG-powered AI chatbot allowing users to query uploaded rental agreements and extract key clauses."
+      ],
+      outcomes: [
+        "Streamlined multi-property management for landlords and tenants in a single platform.",
+        "Reduced manual lease review effort through instant RAG-based clause extraction.",
+        "Delivered a scalable serverless backend with minimal operational overhead."
+      ],
+      stats: [
+        { label: "Role", value: "Backend Architecture Owner" },
+        { label: "Domain", value: "Real-Estate Management" },
+        { label: "AI Feature", value: "RAG Lease Chatbot" }
+      ],
+      detailSections: [
+        {
+          title: "Product Context",
+          content: [
+            "Homeowner needed to simplify multi-property management in Canada across leases, expenses, tenant communication, and rental documents.",
+            "Users also needed a faster way to understand complex rental agreements without manually reading every page."
+          ]
+        },
+        {
+          title: "What I Built",
+          content: [
+            "I owned the backend roadmap and serverless architecture, building property, lease, expense, and tenant workflows with automated rent and task reminders.",
+            "I also developed document delivery pipelines and a RAG-powered AI chatbot to query uploaded rental agreements and extract key clauses."
+          ]
+        },
+        {
+          title: "Why It Matters",
+          content: [
+            "Combining serverless workflows with practical RAG document querying turned a standard property tracker into an intelligent assistant for landlords and tenants."
+          ]
+        }
+      ],
+      technology: [
+        "Serverless",
+        "Node.js",
+        "React",
+        "RAG",
+        "Vector Search",
+        "OpenAI LLMs",
+        "PostgreSQL"
+      ],
+      links: []
+    },
+    {
+      id: "iness-platform",
+      name: "Iness Backend & Admin Panel",
+      category: "Nomatic Techworks",
+      period: "Mar 2023 – Sep 2023",
+      tagline: "Digital health and e-commerce platform with product catalogs, cart checkout, social feed, Agora live video workouts, and Razorpay payments.",
+      role: "Full-stack backend & admin engineering",
+      collaboration: "Mobile, web, and real-time video integrations",
+      status: "Live on Web & App Store",
+      summary:
+        "Built a digital health and e-commerce platform with product catalogs, cart checkout, and a social feed; integrated Agora live video for virtual workouts, Razorpay payments, session management, and automated user alerts.",
+      highlights: [
+        "Built e-commerce product catalogs, cart checkout, Razorpay payments, and session management.",
+        "Developed a social feed and automated user alert workflows.",
+        "Integrated Agora live video streaming for interactive virtual workout sessions."
+      ],
+      outcomes: [
+        "Combined digital health coaching, live virtual workouts, and e-commerce in one cohesive backend.",
+        "Enabled seamless in-app purchases and live trainer-led sessions."
+      ],
+      stats: [
+        { label: "Domain", value: "Digital Health & E-Commerce" },
+        { label: "Live Video", value: "Agora Integration" },
+        { label: "Payments", value: "Razorpay" }
+      ],
+      detailSections: [
+        {
+          title: "Platform Scope",
+          content: [
+            "Iness required a unified backend and admin panel capable of powering both e-commerce transactions and live virtual fitness experiences.",
+            "The system needed to handle catalogs, checkout, social interactions, and real-time video sessions smoothly."
+          ]
+        },
+        {
+          title: "What I Built",
+          content: [
+            "I built the backend services and admin panel covering product catalogs, cart checkout, social feed, Razorpay payments, session management, and automated user alerts.",
+            "I also integrated Agora live video to power virtual workout sessions."
           ]
         }
       ],
       technology: [
         "Node.js",
-        "Azure Functions",
-        "PDF Generation",
-        "Queues",
-        "REST APIs"
-      ],
-      links: []
-    },
-    {
-      id: "b2b-automation",
-      name: "B2B Automation APIs",
-      category: "Platform Engineering",
-      period: "Scalable API Delivery",
-      tagline: "A set of platform APIs supporting campaigns, leads, uploads, payments, and integrations across business workflows.",
-      role: "API design and backend engineering",
-      collaboration: "Business systems, integrations, and cloud readiness",
-      status: "Production platform services",
-      summary:
-        "Developed scalable APIs for business flows including campaign workflows, lead automation, payment handling, uploads, and external integrations.",
-      highlights: [
-        "Built service layers supporting multiple product modules and operational workflows.",
-        "Balanced maintainability, integration speed, and readiness for production growth.",
-        "Worked across API design, storage choices, and deployment-oriented backend implementation."
-      ],
-      outcomes: [
-        "Created reusable backend foundations for several business-critical flows.",
-        "Improved how product modules shared backend capabilities instead of duplicating logic.",
-        "Made the system easier to extend for future integrations and operational features."
-      ],
-      stats: [
-        { label: "Scope", value: "Multi-module APIs" },
-        { label: "Domain", value: "B2B workflow automation" },
-        { label: "Stack", value: "Node, queues, storage" }
-      ],
-      detailSections: [
-        {
-          title: "Platform Challenge",
-          content: [
-            "Business workflows such as campaigns, leads, uploads, and payments often grow in different directions unless the backend is shaped deliberately.",
-            "The goal here was to support those flows with APIs that stayed adaptable and maintainable instead of turning into a collection of narrow one-off endpoints."
-          ]
-        },
-        {
-          title: "System Design",
-          content: [
-            "I worked on service design, data handling, and backend implementation so the platform could support multiple modules while still being practical for ongoing delivery.",
-            "That included integrating external systems, shaping data models, and supporting queue or storage-backed processing where needed."
-          ]
-        },
-        {
-          title: "Engineering Value",
-          content: [
-            "This project reflects the kind of backend work I enjoy most: making complex business operations feel structured, reusable, and ready for product growth.",
-            "It also shows how I think beyond endpoint delivery into maintainability, platform coherence, and long-term extension points."
-          ]
-        }
-      ],
-      technology: [
         "Express.js",
+        "React",
+        "Agora",
+        "Razorpay",
         "MongoDB",
-        "SQL",
-        "WhatsApp Integration",
-        "RabbitMQ",
-        "Azure Blob Storage"
+        "Redis"
       ],
-      links: []
+      links: [],
+      architectureGallery: [
+        {
+          title: "Social Feed & Fan-Out Distribution",
+          alt: "High-throughput social feed distribution using RabbitMQ workers and Redis cache",
+          src: "/planning/social-feed-architecture.svg"
+        }
+      ]
     }
   ],
   planningShowcase: [
@@ -399,7 +509,7 @@ export const fallbackPortfolio: SiteContent = {
       title: "Reshape AI weekly report generation and sending flow",
       description:
         "**What it's about:**\nAutomating the generation and timezone-aware dispatch of personalized fitness and nutrition reports for premium users on Sunday evenings.\n\n**What we changed:**\n• Replaced slow, manual weekly spreadsheet consolidation with a serverless Azure Functions flow.\n• Implemented timezone-aware cron triggers to ensure users receive reports on Sunday night relative to their local region.\n• Configured functions to pull raw weekly logs from MongoDB and push them to OpenAI API to formulate tailored wellness insights.\n• Added a chart generation service to compile visual trend graphics dynamically.\n• Saved generated files as secure JSON/PDF objects in Azure Blob Storage and dispatched them via SMTP mail servers.\n\n**How it improved:**\n• Fully automated the reporting workflow from start to finish, scaling easily to over 5,000 active premium users.\n• Handled transient API failures gracefully by placing tasks in Azure Storage Queues for automatic retries.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-ai-reports/1783960154088-weeklyreport-systemdesing-2.svg"
+      imageSrc: "/planning/weekly-reports-architecture.svg"
     },
     {
       id: "planning-1783965887920",
@@ -407,7 +517,7 @@ export const fallbackPortfolio: SiteContent = {
       title: "Background AI Meal Logging System Architecture",
       description:
         "**What it's about:**\nTransitioning the AI meal analysis from a synchronous, poll-heavy API model to a reliable, event-driven background processing pipeline using queues and workers.\n\n**What we changed:**\n• Replaced frontend HTTP polling with an asynchronous, background worker processing queue powered by RabbitMQ.\n• Implemented the Outbox Pattern in the backend to guarantee reliable event dispatching even in the event of partial database failures.\n• Configured a pipeline where the frontend uploads images to Azure Blob Storage and dispatches a lightweight metadata payload containing image keys and user prompts.\n• Developed a dedicated meal analysis worker service that consumes messages, calls OpenAI multi-modal vision APIs to parse macro/micronutrients, and extracts ingredients lists.\n• Integrated Firebase Cloud Messaging (FCM) to trigger background push notifications, alerting the user immediately once their meal statistics are calculated and ready for logging.\n\n**How it improved:**\n• Eradicated API timeouts and reduced server CPU spikes by offloading computationally heavy image and AI operations to isolated background workers.\n• Improved mobile user experience: users can upload a meal photo, immediately close the app or navigate away, and receive a push notification when their metrics are ready.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-1783965887920/1783965908613-prcoessin-background-ai-meal-log.svg"
+      imageSrc: "/planning/ai-meal-logging-architecture.svg"
     },
     {
       id: "planning-notifications",
@@ -415,7 +525,7 @@ export const fallbackPortfolio: SiteContent = {
       title: "Scalable Notification Processing and Delivery Flow",
       description:
         "**What it's about:**\nDesigning a high-throughput, multi-tenant notification system to process and deliver push notifications to iOS and Android users via Firebase (FCM).\n\n**What we changed:**\n• Set up a Node.js microservice architecture Dockerized for horizontal scaling under heavy traffic spikes.\n• Implemented a multi-database approach: PostgreSQL stores relational configurations, while MongoDB stores the extensive collection of outbox notification history logs.\n• Configured Azure Storage Queues (with built-in message locking) to batch and buffer outbound traffic safely, with direct migration support to Azure Service Bus if message sizes exceed limits.\n• Integrated Firebase Cloud Messaging (FCM) to handle message delivery to client devices, mapping token registries to user profile tables.\n• Created a timezone-aware scheduling engine delivering up to 3 daily automated notification alerts based on custom user preferences.\n\n**How it improved:**\n• Allowed the platform to dispatch millions of push notifications daily without degrading server performance.\n• Provided administrators with real-time analytics dashboards charting delivery metrics and success/failure graphs.\n• Handled push token expirations and device updates automatically to keep the token registry clean.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-notifications/1783960169546-notificationsendersystem-1.svg"
+      imageSrc: "/planning/notification-engine-architecture.svg"
     },
     {
       id: "planning-reshop-flow",
@@ -423,7 +533,7 @@ export const fallbackPortfolio: SiteContent = {
       title: "Solving Reshape Multi-modal Architecture",
       description:
         "**What it's about:**\nResolving schema drift and synchronization issues between Support-Backend and Nutribook-Backend, which both rely on the same MongoDB collections and Sequelize model files.\n\n**What we changed:**\n• Extracted duplicate database schema configurations and model definitions from both independent repositories.\n• Consolidated them into a central, dedicated \"shared-modal\" repository.\n• Configured a GitHub Actions pipeline to publish the shared library as a private npm package (shared-modal @ 1.0.0).\n• Updated package.json in both backend codebase projects to pull the shared schemas as a dependency using a GitHub Auth Token.\n\n**How it improved:**\n• Guaranteed a single source of truth for all database queries and writes across service boundaries.\n• Eliminated code duplication and prevented database tracking errors during new feature releases.\n• Simplified schema updates: changes are made once in the shared package and bumped across backends via npm install.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-reshop-flow/1783960180824-shared-modal-1.png"
+      imageSrc: "/planning/shared-model-architecture.svg"
     },
     {
       id: "planning-release",
@@ -431,7 +541,7 @@ export const fallbackPortfolio: SiteContent = {
       title: "WhatsApp Integration ",
       description:
         "**What it's about:**\nDesigning a secure, real-time messaging and broadcast pipeline to connect the Reshape platform with WhatsApp's Cloud API.\n\n**What we changed:**\n• Engineered an Express-based webhook listener to parse inbound WhatsApp text, media, and location payloads.\n• Developed a message queuing mechanism to guarantee chronological message delivery during high-concurrency campaigns.\n• Created database schemas in MongoDB tracking user profiles, chat conversations, template logs, and read status counts.\n• Set up a real-time pub-sub layer to sync messages instantly between users and the admin chat interface.\n• Built a campaign template engine allowing admins to upload custom user lists via CSV and send structured broadcasts.\n\n**How it improved:**\n• Enabled support agents to manage all user chats in real-time from a single dashboard.\n• Automated offline email alerts to notify administrators when users sent messages during off-hours.\n• Standardized marketing campaigns with template parameters, attachments, and tracking metrics.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-release/1783960207954-whatsapp-intregation-system-image-2.svg"
+      imageSrc: "/planning/whatsapp-integration-architecture.svg"
     },
     {
       id: "planning-1783966049193",
@@ -439,18 +549,18 @@ export const fallbackPortfolio: SiteContent = {
       title: "Social Feed &  Distribution System",
       description:
         "**What it's about:**\nDesigning a high-throughput social feed and distribution pipeline capable of fanning out user activity posts (text, images, and videos) to friends' feeds in real-time with sub-second latency.\n\n**What we changed:**\n• Set up a hybrid database model utilizing PostgreSQL for structured relations (posts, comments, likes, and friendships) and MongoDB for flexible social profiles and app configuration documents.\n• Integrated RabbitMQ to distribute post creation events asynchronously to background workers for timeline generation.\n• Implemented a Fan-out-on-write strategy: when a user publishes a post, background workers lookup their active friends list and write the post reference directly into friends' pre-cached feeds.\n• Utilized Redis as a caching layer to store pre-generated feeds for quick timeline retrieval without hitting primary databases on every load.\n• Configured media uploads (images and videos) directly to Azure Storage accounts, passing reference links through the database.\n• Supported fine-grained visibility rules (open to all, friends-only, or private) evaluated dynamically during worker distribution.\n\n**How it improved:**\n• Allowed feeds to load instantly on client devices by decoupling post publishing from feed reading.\n• Maintained consistent, low-latency performance for timeline views even as user networks grow.",
-      imageSrc: "https://daodlmhjfxasqlhhuyix.supabase.co/storage/v1/object/public/surjayan/projects/planning-1783966049193/1783966131556-feed-system-image-2.svg"
+      imageSrc: "/planning/social-feed-architecture.svg"
     }
   ],
   education: [
     {
-      degree: "B.Sc. (Hons)",
+      degree: "Bachelor of Science (B.Sc. Honours in Economics) · 2017 – 2021",
       institution: "Calcutta University"
     }
   ],
   ui: {
     headerHomeLabel: "Home",
-    headerBrandCaption: "Full-stack developer",
+    headerBrandCaption: "Senior Full-Stack Engineer",
     headerCta: "Let's Talk",
     homeHero: {
       primaryCta: "View Projects",
@@ -499,11 +609,11 @@ export const fallbackPortfolio: SiteContent = {
       notes: [
         {
           label: "Experience",
-          value: "3+ years across product engineering and platform delivery"
+          value: "4+ years across product engineering and platform delivery"
         },
         {
           label: "Primary stack",
-          value: "React, React Native, Node.js, Express.js, Microservices, deployment services"
+          value: "React, Next.js, Node.js, Python/FastAPI, Microservices, Azure & AWS"
         }
       ]
     },

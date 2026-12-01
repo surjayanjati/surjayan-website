@@ -146,6 +146,7 @@ export function ProjectGalleryPreview({
                       height={720}
                       sizes="(max-width: 780px) 44vw, 220px"
                       className={styles.projectGalleryImage}
+                      unoptimized
                     />
                   </div>
                 </button>
@@ -173,6 +174,7 @@ export function ProjectGalleryPreview({
                       height={640}
                       sizes="(max-width: 780px) 62vw, 180px"
                       className={styles.projectGalleryImage}
+                      unoptimized
                     />
                   </div>
                 </button>

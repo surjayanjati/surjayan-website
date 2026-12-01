@@ -130,6 +130,7 @@ export function ProjectMediaStrip({
                       ? styles.projectMediaImageArchitecture
                       : styles.projectMediaImageScreen
                   }`}
+                  unoptimized
                 />
               </div>
             </button>

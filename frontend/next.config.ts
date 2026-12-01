@@ -66,6 +66,7 @@ if (s3PublicUrl) {
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
+    unoptimized: true,
     remotePatterns,
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment"
