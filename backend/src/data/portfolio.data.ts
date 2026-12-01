@@ -282,17 +282,33 @@ export const portfolioData: SiteContent = {
         {
           kind: "playstore",
           label: "Play Store",
-          value: "NutriHook on Play Store",
-          href: "https://play.google.com/store/apps/details?id=com.nomadtech.nutrihook&hl=en_IN"
+          value: "Reshape on Google Play",
+          href: "https://play.google.com/store/apps/details?id=com.nomatictech.nutribook&hl=en_IN"
         },
         {
           kind: "web",
           label: "Web",
-          value: "trainer.reshopapp.ai",
-          href: "https://trainer.reshopapp.ai"
+          value: "trainer.reshapeapp.ai",
+          href: "https://trainer.reshapeapp.ai/"
         }
       ],
-      gallery: [],
+      gallery: [
+        {
+          title: "Reshape App on Google Play",
+          alt: "Reshape: Fat Loss & AI Coach listing on Google Play Store",
+          src: "/projects/reshape-playstore.png"
+        },
+        {
+          title: "Reshape App Screens",
+          alt: "Reshape mobile app preview screenshots on Google Play",
+          src: "/projects/reshape-playstore-previews.png"
+        },
+        {
+          title: "Reshape Trainer Web Panel",
+          alt: "Reshape Trainer web platform at trainer.reshapeapp.ai",
+          src: "/projects/reshape-trainer-web.png"
+        }
+      ],
       architectureGallery: [
         {
           title: "Background AI Meal Logging Architecture",
@@ -440,7 +456,32 @@ export const portfolioData: SiteContent = {
         "OpenAI LLMs",
         "PostgreSQL"
       ],
-      links: []
+      links: [
+        {
+          kind: "playstore",
+          label: "Google Play",
+          value: "HomeOwner on Google Play",
+          href: "https://play.google.com/store/apps/details?id=com.arptix.homeowner"
+        },
+        {
+          kind: "web",
+          label: "Website",
+          value: "thehomeowner.ca",
+          href: "https://www.thehomeowner.ca/"
+        }
+      ],
+      gallery: [
+        {
+          title: "HomeOwner on Google Play",
+          alt: "HomeOwner: Landlord Assistant listing on Google Play Store",
+          src: "/projects/homeowner-playstore.png"
+        },
+        {
+          title: "HomeOwner Web Platform",
+          alt: "HomeOwner Canadian real-estate management website",
+          src: "/projects/homeowner-web.png"
+        }
+      ]
     },
     {
       id: "iness-platform",
@@ -492,7 +533,32 @@ export const portfolioData: SiteContent = {
         "MongoDB",
         "Redis"
       ],
-      links: [],
+      links: [
+        {
+          kind: "web",
+          label: "Website",
+          value: "iness.fitness",
+          href: "https://iness.fitness/"
+        },
+        {
+          kind: "appstore",
+          label: "App Store",
+          value: "Iness on App Store",
+          href: "https://apps.apple.com/in/app/iness-wellness-partner/id6749477397"
+        }
+      ],
+      gallery: [
+        {
+          title: "Iness Official Website",
+          alt: "Iness digital health and wellness platform website",
+          src: "/projects/iness-web.png"
+        },
+        {
+          title: "Iness on Apple App Store",
+          alt: "Iness – Wellness Partner listing on Apple App Store",
+          src: "/projects/iness-appstore.png"
+        }
+      ],
       architectureGallery: [
         {
           title: "Social Feed & Fan-Out Distribution",
