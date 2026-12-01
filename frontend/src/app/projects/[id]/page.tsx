@@ -151,17 +151,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className={styles.sectionBand}>
           <div className={styles.contentContainer}>
             <section className={styles.projectCaseStudyLayout}>
-              {projectScreens.length ? (
-                <div className={styles.projectMediaSection}>
-                  <div className={styles.projectSectionIntro}>
-                    <span className={styles.projectSectionEyebrow}>Product Screens</span>
-                    <h2>Shipped flows and key views.</h2>
-                    <p>Core product screens that make the walkthrough easier to understand.</p>
-                  </div>
-                  <ProjectMediaStrip items={projectScreens} kind="screen" />
-                </div>
-              ) : null}
-
               <div className={styles.projectCaseStudyStack}>
                 <div className={styles.projectStoryStack}>
                   {project.detailSections.map((section) => (

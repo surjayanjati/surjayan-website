@@ -123,11 +123,6 @@ export function ProjectGalleryPreview({
           layout === "rail" ? styles.projectGalleryPanelRail : ""
         }`}
       >
-        <div className={styles.projectGalleryHeader}>
-          <span className={styles.projectGalleryEyebrow}>{eyebrow}</span>
-          <strong>{gallery.length} screens</strong>
-        </div>
-
         {layout === "grid" ? (
           <div className={styles.projectGalleryGrid}>
             {gallery.map((item, index) => (
