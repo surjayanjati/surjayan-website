@@ -840,11 +840,11 @@
   display: flex;
   justify-content: center;
   margin-top: 0.1rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.35rem;
 }
 
 .heroPortrait {
-  width: min(100%, 18.5rem);
+  width: min(100%, 15.5rem);
   overflow: hidden;
   border-radius: 1.9rem;
   background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
@@ -4245,13 +4245,13 @@
 
 .heroSkillsSection {
   display: grid;
-  gap: 1.1rem;
-  padding: 1.45rem 0.2rem 0.5rem;
+  gap: 0.65rem;
+  padding: 0.85rem 0.1rem 0.2rem;
   border-top: 1px solid var(--line);
 }
 
 .heroSkillsTitle {
-  font-size: var(--fs-h3);
+  font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink-strong);
@@ -4259,18 +4259,18 @@
 
 .heroSkillsContainer {
   display: grid;
-  gap: 1.45rem;
+  gap: 0.72rem;
 }
 
 .heroSkillGroup {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.32rem;
 }
 
 .heroSkillCategory {
-  font-size: var(--fs-xs);
+  font-size: 0.65rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -4278,15 +4278,16 @@
 .heroSkillChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.58rem;
+  gap: 0.32rem;
 }
 
 .heroSkillChip {
   display: inline-flex;
   align-items: center;
-  font-size: var(--fs-xs);
+  font-size: 0.7rem;
+  line-height: 1.2;
   font-weight: 400;
-  padding: 0.35rem 0.75rem;
+  padding: 0.2rem 0.52rem;
   border-radius: 999px;
   background: var(--tag-bg);
   border: 1px solid var(--card-border);
