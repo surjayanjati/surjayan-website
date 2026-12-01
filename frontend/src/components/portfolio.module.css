@@ -1169,6 +1169,48 @@
   color: var(--ink-body);
 }
 
+.horizontalScrollerWrap {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.horizontalScrollerControls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.scrollArrowButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--surface-strong);
+  color: var(--ink-strong);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.scrollArrowButton:hover:not(:disabled) {
+  background: var(--nav-active-bg);
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+
+.scrollArrowButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.scrollArrowButton svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 .planningShowcaseGrid {
   display: grid;
   grid-auto-flow: column;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HorizontalScroller } from "@/components/HorizontalScroller";
 import { ProjectGalleryPreview } from "@/components/ProjectGalleryPreview";
 import { ProjectLinkIcon } from "@/components/ProjectLinkIcon";
 import { normalizeProjectLink } from "@/lib/projectLinks";
@@ -52,7 +53,11 @@ export function ProjectsSection({
           {projectCopy ? <p className={styles.projectsCopy}>{projectCopy}</p> : null}
         </div>
 
-        <div className={`${styles.projectsScroller} ${styles.projectsGrid}`}>
+        <HorizontalScroller
+          className={`${styles.projectsScroller} ${styles.projectsGrid}`}
+          ariaLabel="Projects"
+          disabled={isStackedLayout}
+        >
           <div
             className={`${styles.projectsRail} ${
                 isStackedLayout
@@ -183,7 +188,7 @@ export function ProjectsSection({
               );
             })}
           </div>
-        </div>
+        </HorizontalScroller>
 
         {showBrowseAllCta ? (
           <div className={styles.sectionActionRow}>
